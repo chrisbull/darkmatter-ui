@@ -51,4 +51,4 @@
 - [x] Generate `registry.json` item payloads. Install all 14 blocks independently via URL and alias; repeat with custom paths and confirm a patched package leaves an edited sidebar byte-for-byte unchanged.
 - [x] Run `pnpm turbo run lint typecheck test build` and `pnpm exec playwright test`. Require clean builds, 60 working exports and no duplicate dependencies or hydration warnings.
 - [ ] Check WCAG 2.2 AA, keyboard and screen-reader use, reduced motion and both themes at 375, 1024 and 1440 px. Document compatibility, upgrades and remaining limitations.
-- [ ] Obtain Codex review before merging through `dev` to private `main`. Inspect licenses, history, packed files and registry output; stop before public GitHub, npm or site publication.
+- [ ] Obtain Codex review before merging to `main`. Inspect licenses, history, packed files and registry output; stop before public GitHub, npm or site publication.

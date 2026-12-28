@@ -23,12 +23,12 @@ Docs that disagree with the code are a bug: fix them when you find them.
 
 ## Where development happens
 - New development starts in a cloud session that clones this repo from GitHub. Work on your own branch there and push often: the machine goes away.
-- A merge on GitHub does not reach a running local copy by itself: pull `dev` there and restart the app. Say so in your report.
+- A merge on GitHub does not reach a running local copy by itself: pull `main` there and restart the app. Say so in your report.
 
 ## How to work
-- In a local checkout, work in a git worktree on your own branch made from `dev`, never in the main checkout or on `main`:
-  `git worktree add .worktrees/<topic> -b <topic> dev`. Remove the worktree and its branch once the work is merged or dropped.
-- When the work is done and tests pass, merge it into `dev`, then `dev` into `main`, and push both to GitHub without asking. Never force-push.
+- In a local checkout, work in a git worktree on your own branch made from `main`, never in the main checkout:
+  `git worktree add .worktrees/<topic> -b <topic> main`. Remove the worktree and its branch once the work is merged or dropped.
+- When the work is done and tests pass, merge it straight into `main` and push `main` to GitHub without asking. There is no `dev` step. Never force-push.
 - Pick sensible options yourself (names, defaults, either of two equal choices) and say in one line what you picked.
   Ask only when truly blocked: a sign-in, a payment, or a step that cannot be undone.
 - Keep the repo root clean: no stray files or folders. Scratch work goes in a temp folder you delete when done.
