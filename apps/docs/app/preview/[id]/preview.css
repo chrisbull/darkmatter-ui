@@ -1,0 +1,12 @@
+.sidebar-preview {
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  .sidebar-preview {
+    color-scheme: dark;
+  }
+}
+.sidebar-preview > .dm-theme {
+  color-scheme: inherit;
+  min-height: 100dvh;
+}

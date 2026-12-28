@@ -1,0 +1,26 @@
+---
+title: DataTable
+description: "Sort projects, change columns and preview eligible selections on the current page."
+---
+
+## Drag and drop
+
+Drag a heading onto another heading to move the column. Click to sort or use the divider to resize. Display offers keyboard move buttons. Rows never change order from a drag. Hold briefly on touch. Escape or dropping outside cancels.
+
+## Keyboard
+
+Tab to a heading and press Enter to sort. Left and Right resize a focused divider. Enter resets its width.
+
+## Props
+
+- `label: string`
+- `workspaceKey: string`
+- `rows: readonly T[]`
+- `columns: readonly Column<T>[]`
+- `getRowId: (row: T) => string`
+- `pageSize?: number`
+- `trailing?: ReactNode` adds a header action.
+- `resetExternalFilters?: () => void` marks an active host filter and clears it alongside the table filters.
+- `renderDetail?: (row: T) => ReactNode` returns expanded content or `null` for a closed row.
+
+Changing the page, query, `workspaceKey` or `permissionKey` clears selection and closes open row menus, even when IDs repeat.

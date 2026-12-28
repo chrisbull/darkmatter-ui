@@ -1,0 +1,16 @@
+---
+title: AuditLog
+description: "Review redacted changes by actor, event type and inclusive local date range."
+---
+
+## Keyboard
+
+Use arrows in Event dates and Enter for each endpoint. Tab to Details and press Enter to expand.
+
+## Props
+
+`events: readonly AuditEvent[]`, `presets?: DateRangePickerProps["presets"]`. Supply offset-qualified ISO timestamps and explicitly redacted `label`, `before` and `after` text only. Never send raw records to the browser.
+
+Supply `workspaceKey: string` and change `permissionKey?: string` when the viewer or permissions change. `state?: 'loading' | 'error' | 'denied'` replaces the content. `onRetry?: () => void | Promise<void>` retries a failed load.
+
+Pass `emptyAction?: ReactNode` for an empty log. Try Preview empty log, then Refresh. Use Close changes in an expanded row even if Display hides the Changes column.

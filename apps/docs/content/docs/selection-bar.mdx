@@ -1,0 +1,22 @@
+---
+title: SelectionBar
+description: "Show the selection count next to a bulk action and a way to clear it."
+---
+
+## Keyboard
+
+Tab to Archive or Clear selection and press Enter. Select again restores the sample.
+
+`usePageSelection(scope, eligible, ids, set)` limits actions to eligible files. `useBulkActions(scope, eligible, selected, set, actions)` keeps only failures selected. Press Enter on Archive, then Retry to finish the last file.
+
+## Props
+
+- `count: number`
+- `onClear: () => void`
+- `busy?: boolean`
+- `retry?: { count: number, run: () => void }`
+
+## Hook API
+
+- `usePageSelection(scope: string, eligible: readonly string[], input: readonly string[], onChange: (ids: string[]) => void): { selected: string[]; changed: boolean; checked: boolean | "indeterminate"; select: (ids: string[]) => void }`
+- `useBulkActions(scope: string, eligible: readonly string[], selected: readonly string[], onChange: (ids: string[]) => void, actions: readonly SelectionAction[], rowIds?: readonly string[]): { busy: boolean; run: (actionId: string, targets?: readonly string[], intent?: ActionIntent) => Promise<void>; canRun: (action: string, ids: string[], intent: ActionIntent) => boolean; retry: { action: string; origin: "bulk" | "row"; ids: string[]; count: number; run: () => Promise<void> } | undefined }`

@@ -1,0 +1,21 @@
+---
+title: ViewToolbar
+description: "Preview filters and display settings before saving a personal project view."
+---
+
+## Keyboard
+
+Enter opens Filter. Choose In review to narrow the list. Escape dismisses a menu. Cancel changes restores the saved view.
+
+`useViewState(key, defaults)` supplies the toolbar controller. Change the key when switching datasets to prevent an old preview carrying over.
+
+## Props
+
+- `controller: ViewController`
+- `label: string`
+- `fields: readonly ViewField[]`
+- `properties?: readonly Option[]`
+
+## Hook API
+
+- `useViewState(key: string, defaults: ViewState, options?: ViewOptions, query?: Partial<ViewQuery>): { value: ViewState; views: readonly SavedView[]; change: (next: ViewState, base?: { key: string; draft: ViewState; original: ViewState; name: string; scope: SavedView['scope'] }) => void; save: (input: string, scope: SavedView['scope']) => void; open: (view: SavedView) => void; name: string; scope: 'personal' | 'workspace'; canShare: boolean; cancel: () => void; resetDisplay: () => void; clear: () => void }`

@@ -1,0 +1,15 @@
+---
+title: InlineEdit
+description: "Edit a title in place and keep the draft available if a save fails."
+---
+
+## Keyboard
+
+Enter starts and saves a single line. Escape discards edits. Try saving a blank title, then correct it and retry.
+
+## Props
+
+- `label: string`
+- `defaultValue?: string`
+- `onSave: (text: string) => void | Promise<void>`
+- `multiline?: boolean`

@@ -1,0 +1,15 @@
+---
+title: MultiSelect
+description: "Collect several tags and create missing ones locally."
+---
+
+## Keyboard
+
+Type a new tag and choose Create with Enter. Backspace on an empty query removes the last tag.
+
+## Props
+
+- `label: string`
+- `options: readonly Choice[]`
+- `onChange?: (ids: readonly string[]) => void`
+- `onCreate?: (text: string) => Promise<Choice>`

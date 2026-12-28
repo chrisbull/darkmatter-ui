@@ -1,0 +1,11 @@
+{
+  "name": "Darkmatter UI",
+  "description": "Reusable React controls and editable blocks for SaaS and admin workspaces.",
+  "icon": "\ud83c\udf0c",
+  "port": 3040,
+  "envFile": ".env",
+  "commands": {
+    "start": "./run.sh",
+    "stop": "./run.sh stop"
+  }
+}

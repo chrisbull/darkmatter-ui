@@ -1,0 +1,23 @@
+---
+title: SplitPane
+description: "Resize a list and its detail view, or switch panes when only one fits."
+---
+
+## Keyboard
+
+Focus the divider and press Left or Right to resize. Enter resets the width. In a narrow view use Switch pane.
+
+The second divider uses `usePaneResize(width, bounds, commit)` directly. Press Home or End to reach a bound, or Enter to reset it.
+
+## Props
+
+- `first: React.ReactNode`
+- `second: React.ReactNode`
+- `label: string`
+- `active?: "first" | "second"`
+- `initialWidth?: number`
+
+## Hook API
+
+- `usePaneResize(width: number, bounds: { min: number; max: number; initial: number; collapse?: number }, commit: (width: number, collapse: boolean) => void): { width: number; divider: Divider }`
+- `type Divider = { role: string; tabIndex: number; 'aria-orientation': 'vertical'; 'aria-valuemin': number; 'aria-valuemax': number; 'aria-valuenow': number; onPointerDown: React.PointerEventHandler<HTMLElement>; onPointerMove: React.PointerEventHandler<HTMLElement>; onPointerUp: React.PointerEventHandler<HTMLElement>; onLostPointerCapture: () => void; onPointerCancel: () => void; onKeyDown: React.KeyboardEventHandler<HTMLElement>; onDoubleClick: () => void }`

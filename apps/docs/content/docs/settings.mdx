@@ -1,0 +1,16 @@
+---
+title: Settings
+description: "Search preferences, edit labels and reorganize workflow statuses."
+---
+
+## Keyboard
+
+Tab through sections and press Enter. On a phone use Back. Choose Continue with edits to carry changes between sections and save them together. Escape keeps unsaved edits in the discard prompt.
+
+## Props
+
+`value: Preferences`, `colors: readonly (Option & { swatch: string })[]`, `groups: readonly Option[]`, `canEdit: boolean`, `onSave?: (value: Preferences) => void | Promise<void>`, `onDirtyChange?: (dirty: boolean) => void`. Use the dirty flag to guard host navigation before unmount. Return the accepted value as new props.
+
+Supply `workspaceKey: string` and change `permissionKey?: string` when the viewer or permissions change. `state?: 'loading' | 'error' | 'denied'` replaces the content. `onRetry?: () => void | Promise<void>` retries a failed load.
+
+Keep IDs stable across refreshes. Retry merges edited fields onto current host values. If an edited row disappears, restore it or explicitly discard the draft.

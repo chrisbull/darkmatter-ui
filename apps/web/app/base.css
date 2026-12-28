@@ -1,0 +1,21 @@
+/* Shared scaffolding: reset, pinned scenes, still version, review bar */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:88px}
+html:not(.still){scroll-behavior:smooth}
+body{margin:0;overflow-x:clip;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,p,ul,ol,figure,dl,dd,pre{margin:0;padding:0}
+ul,ol{list-style:none}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-align:inherit}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+h1,h2,h3{text-wrap:balance}
+p{text-wrap:pretty}
+.wrap{width:min(1240px,100% - clamp(40px,8vw,120px));margin-inline:auto}
+.skip{position:absolute;left:16px;top:-60px;z-index:99;padding:12px 16px;background:#fff;color:#000;border-radius:8px}
+.skip:focus{top:12px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.scene{position:relative}
+.pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.still .scene{height:auto!important}
+.still .pin{position:relative;height:auto;overflow:visible}
+.still *,.still *::before,.still *::after{animation:none!important;transition:none!important}

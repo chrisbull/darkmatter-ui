@@ -1,0 +1,16 @@
+---
+title: FileDropzone
+description: "Stage text notes locally and reject files above the size limit. Nothing uploads."
+---
+
+## Keyboard
+
+Tab to the file picker and press Enter. Tab to a staged file’s remove button to discard it.
+
+## Props
+
+- `label: string`
+- `files: readonly File[]`
+- `onChange: (files: File[]) => void`
+- `maxBytes?: number`
+- `accept?: string`

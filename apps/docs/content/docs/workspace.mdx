@@ -1,0 +1,24 @@
+---
+title: Workspace
+description: "Open a complete issue tracker with local sample records, views and an inbox."
+---
+
+## Drag and drop
+
+In Release blockers, select issues across groups, then drag one selected title to a status in List or Board. A selected source moves the eligible selection; an unselected source moves alone. Use Actions for the same change without dragging. Hold briefly on touch. Escape or dropping outside cancels.
+
+## Keyboard
+
+Focus the live preview first or open the full preview. Ctrl or Command + K opens search. Down moves through matches, Enter opens one and Escape returns to your previous task.
+
+## Props
+
+- `host?: Host`
+- `storageKey?: string`
+- `shortcuts?: boolean`
+- `theme?: Theme`
+- `onThemeChange?: (theme: Theme) => void`
+
+Each View all results starts a fresh search. Back returns to the original control. If a status change hides a row, focus moves to its neighbor or the empty heading.
+
+Saved drafts and files survive loading and errors. Access denial or changing `host.space.id` or `host.permissionKey` clears them.

@@ -1,0 +1,15 @@
+---
+title: Calendar
+description: "Pick a local calendar day while keeping unavailable dates out of the selection."
+---
+
+## Keyboard
+
+Left and Right move by day, Up and Down by week. Enter chooses the focused date.
+
+## Props
+
+- `label: string`
+- `initialDay?: string`
+- `isDisabled?: (day: string) => boolean`
+- `onChange?: (day: string) => void`

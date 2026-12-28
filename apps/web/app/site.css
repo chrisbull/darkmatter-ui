@@ -1,0 +1,163 @@
+/* The kit's own colours, light and dark */
+
+.lt,
+:root {
+  --sf: #f9f9fa;
+  --pn: #fff;
+  --sh: #f2f2f4;
+  --tx: #2e2e30;
+  --mu: #646469;
+  --st: #d8d8d9;
+  --ln: #e8e8ea;
+  --ac: #5654cb;
+  --ab: #5654cb;
+  --at: #fff;
+  --ok: #1f7a55;
+  --wa: #8c5a00;
+  --da: #b4253a;
+  --hv: #ececee;
+  color-scheme: light;
+}
+
+.dk {
+  --sf: #121213;
+  --pn: #1c1c1c;
+  --sh: #09090a;
+  --tx: #f1f1f2;
+  --mu: #a5a5ab;
+  --st: #2f2f30;
+  --ln: #262627;
+  --ac: #a6a5ff;
+  --ab: #615ed6;
+  --at: #fff;
+  --ok: #84d9b0;
+  --wa: #f4bd74;
+  --da: #ff8998;
+  --hv: #262628;
+  color-scheme: dark;
+}
+
+:root {
+  --sans: var(--font-schibsted),'Helvetica Neue',Arial,sans-serif;
+  --ui: system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+
+html {
+  background: #121213;
+}
+
+body {
+  background: #121213;
+  color: #f1f1f2;
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.5;
+  font-weight: 450;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+h1,
+h2 {
+  font-weight: 650;
+  letter-spacing: -.05em;
+  line-height: .96;
+}
+
+h2 {
+  font-size: clamp(38px,5.4vw,80px);
+}
+
+.lead {
+  font-size: clamp(18px,1.55vw,22px);
+  line-height: 1.45;
+  max-width: min(33em,100%);
+  color: var(--mu);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 10px;
+  background: var(--ab);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.btn:hover {
+  filter: brightness(1.12);
+}
+
+.btn.o {
+  background: none;
+  color: var(--tx);
+  box-shadow: inset 0 0 0 1.5px var(--st);
+}
+
+.btn.o:hover {
+  background: var(--hv);
+  filter: none;
+}
+
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.lg {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  font-weight: 700;
+  font-size: 19px;
+  letter-spacing: -.03em;
+}
+
+.lg i {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--tx);
+  position: relative;
+  overflow: hidden;
+}
+
+.lg i::after {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: var(--sf);
+  left: 11px;
+  top: 1.5px;
+}
+
+section {
+  position: relative;
+}
+
+.pad {
+  padding-block: clamp(90px,14vh,170px);
+}
+
+/* Page not found */
+
+.lost {
+  min-height: 100svh;
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 28px;
+  padding-block: 60px;
+}

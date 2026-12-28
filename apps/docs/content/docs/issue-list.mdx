@@ -1,0 +1,24 @@
+---
+title: IssueList
+description: "Group issues by status, select rows and open a record by title."
+---
+
+## Drag and drop
+
+Drag a title to a status group, including an empty or folded header. Other groupings do not accept drops. A selected source moves the eligible selection; an unselected source moves alone. Use Actions for the same change without dragging. Hold briefly on touch. Escape or dropping outside cancels.
+
+## Keyboard
+
+Up and Down move between rows. Enter opens a title and Space toggles its checkbox.
+
+## Props
+
+- `issues: readonly Issue[]`
+- `statuses: readonly Status[]`
+- `selected: readonly string[]`
+- `onSelection: (ids: string[]) => void`
+- `onOpen: (issue: Issue) => void`
+- `display: Display`
+- `onStatus?: (ids: string[], statusId: string) => void`
+
+Change `statusScope` when switching workspaces, permissions or data sets. It resets open actions and inline drafts, including pending child creation. Keep it stable for ordinary refreshes.

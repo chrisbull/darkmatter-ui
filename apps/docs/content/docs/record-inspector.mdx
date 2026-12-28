@@ -1,0 +1,18 @@
+---
+title: RecordInspector
+description: "Inspect a record, change its status and reveal older activity without losing your place."
+---
+
+## Keyboard
+
+Enter opens Inspect record. Tab to the status picker or Load more. Escape returns focus to the opener.
+
+## Props
+
+- `issue: Issue`
+- `actions: IssueActions`
+- `close: () => void`
+- `restoreFocus?: () => void`
+- `onLoadMore?: (id: string) => void`
+
+Change `actions.statusScope` when switching workspaces, permissions or data sets. It resets open actions and inline drafts, including pending child creation. Keep it stable for ordinary refreshes.

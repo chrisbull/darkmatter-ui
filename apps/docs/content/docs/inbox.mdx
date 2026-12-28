@@ -1,0 +1,14 @@
+---
+title: Inbox
+description: "Read updates beside their subject lines and archive finished messages."
+---
+
+## Keyboard
+
+Up and Down move between subjects. Enter opens the reader. Mark read keeps focus in the reader. Escape returns to the subject. Archive moves to the next subject or the empty heading.
+
+## Props
+
+- `messages: readonly Message[]`
+- `onRead?: (id: string) => void`
+- `onArchive?: (id: string) => void`

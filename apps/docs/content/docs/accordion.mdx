@@ -1,0 +1,14 @@
+---
+title: Accordion
+description: "Let readers inspect one map note at a time."
+---
+
+## Keyboard
+
+Tab between note headings. Enter expands one and closes the previous note.
+
+## Props
+
+- `items: readonly { id: string, label: string, content: React.ReactNode }[]`
+- `multiple?: boolean`
+- `onChange?: (ids: readonly string[]) => void`

@@ -1,0 +1,14 @@
+---
+title: ActivityFeed
+description: "List changes in reverse time order and fetch older events on demand."
+---
+
+## Keyboard
+
+Tab to Load more and press Enter to reveal the earlier event. The event list is not a set of buttons.
+
+## Props
+
+- `events: readonly ActivityEvent[]`
+- `onLoadMore?: () => void`
+- `loading?: boolean`

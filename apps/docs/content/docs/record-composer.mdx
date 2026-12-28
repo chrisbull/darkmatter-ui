@@ -1,0 +1,15 @@
+---
+title: RecordComposer
+description: "Expand a draft, add labels and stage files locally before creating a record."
+---
+
+## Keyboard
+
+Open Compose record with Enter. Escape closes the innermost picker first. Save draft to resume your edits after closing.
+
+## Props
+
+- `initial: Draft`
+- `statuses: readonly Status[]`
+- `onSave: (draft: Draft) => void | Promise<void>`
+- `onClose: () => void`

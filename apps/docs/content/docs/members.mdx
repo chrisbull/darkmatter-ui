@@ -1,0 +1,16 @@
+---
+title: Members
+description: "Filter access, simulate invitations and review suspensions locally."
+---
+
+## Keyboard
+
+Use arrows in role and status filters. Tab to Suspend and press Escape to cancel.
+
+## Props
+
+`rows: readonly Member[]`, `roles: readonly Option[]`, `readOnly?: boolean`, `canInvite?: boolean`. Supply `canSuspend` and `canChangeRole` per active row. Optional `onInvite(email, role)`, `onSuspend(id)` and `onRoleChange(id, role)` receive strings and return void or a Promise of void. Authorize every call on the host and replace rows after success.
+
+Supply `workspaceKey: string` and change `permissionKey?: string` when the viewer or permissions change. `state?: 'loading' | 'error' | 'denied'` replaces the content. `onRetry?: () => void | Promise<void>` retries a failed load.
+
+Unrelated row refreshes keep page, sort, saved views and in-flight invitations. A changed target or revoked capability cancels the associated prompt.

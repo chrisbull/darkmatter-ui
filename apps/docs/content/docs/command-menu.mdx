@@ -1,0 +1,23 @@
+---
+title: CommandMenu
+description: "Search a list of named actions and run the highlighted command."
+---
+
+## Keyboard
+
+Open Find action, type a filter and use Up or Down to choose. Enter runs the command. Escape restores focus to Find action.
+
+Choose View all results and type a direction. `useCommandSearch(query, search)` passes an AbortSignal to the search function. `useCommandSelection(rows, choose)` wraps Up and Down and runs the highlighted row on Enter.
+
+## Props
+
+- `commands: readonly Command[]`
+- `open: boolean`
+- `onOpenChange: (open: boolean) => void`
+- `onExpand: (query: string) => void`
+- `restoreFocus: () => void`
+
+## Hook API
+
+- `useCommandSearch<T>(query: string, search?: (query: string, signal: AbortSignal) => Promise<readonly T[]>): { pending: boolean; error: boolean; rows: readonly T[]; retry: () => void }`
+- `useCommandSelection<T>(items: readonly T[], run: (item: T) => void): { selected: number; setIndex: React.Dispatch<React.SetStateAction<number>>; onKeyDown: (event: React.KeyboardEvent) => void }`

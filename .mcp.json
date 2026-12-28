@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "darkmatter-ui": {
+      "type": "stdio",
+      "command": "./run.sh",
+      "args": ["mcp"]
+    }
+  }
+}

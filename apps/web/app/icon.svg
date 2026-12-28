@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+  <style>
+    .a { fill: #2e2e30 }
+    .b { fill: #f9f9fa }
+    @media (prefers-color-scheme: dark) { .a { fill: #f1f1f2 } .b { fill: #121213 } }
+  </style>
+  <clipPath id="c"><circle cx="12" cy="12" r="12"/></clipPath>
+  <circle class="a" cx="12" cy="12" r="12"/>
+  <circle class="b" cx="18.5" cy="9" r="7.5" clip-path="url(#c)"/>
+</svg>

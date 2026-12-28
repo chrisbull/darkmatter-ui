@@ -1,0 +1,59 @@
+/* Closing scene, last links and footer */
+
+.end {
+  padding: clamp(110px,18vh,210px) 0 clamp(90px,14vh,160px);
+  background: #f9f9fa;
+  color: #2e2e30;
+  overflow: clip;
+}
+
+.end .ball {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 170vmax;
+  height: 170vmax;
+  margin-left: -85vmax;
+  border-radius: 50%;
+  background: #121213;
+  transform: translateY(calc(var(--p)*-190vmax));
+}
+
+.end .wrap {
+  position: relative;
+  color: #fff;
+  mix-blend-mode: difference;
+}
+
+.end h2 {
+  font-size: clamp(56px,10.6vw,170px);
+  line-height: .87;
+  letter-spacing: -.062em;
+}
+
+.ea {
+  padding: 0 0 clamp(70px,11vh,120px);
+}
+
+footer {
+  padding: 28px 0 110px;
+  border-top: 1px solid var(--st);
+  color: var(--mu);
+  font-size: 16px;
+}
+
+footer .wrap,
+footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  justify-content: space-between;
+}
+
+footer a {
+  text-decoration: none;
+}
+
+footer a:hover {
+  color: var(--tx);
+}

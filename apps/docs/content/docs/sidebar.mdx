@@ -1,0 +1,28 @@
+---
+title: Sidebar
+description: "Navigate between collections, switch spaces and resize or pin the navigation."
+---
+
+## Keyboard
+
+In a narrow preview use Open navigation. At desktop width, pin or resize the sidebar. Focus the divider and use Left or Right to resize. Enter restores the initial width. On small screens Escape closes navigation.
+
+`useSidebarSize(storageKey?: string)` returns the width, pinned state and divider handlers. Omit the key to avoid persisting changes.
+
+## Props
+
+- `items: readonly Destination[]`
+- `current: string`
+- `onNavigate: (id: string) => void`
+- `size: ReturnType<typeof useSidebarSize>`
+- `spaces: readonly Space[]`
+- `space: string`
+- `onSpaceChange: (id: string) => void`
+- `onSearch: () => void`
+- `drawer: boolean`
+- `onDrawerChange: (open: boolean) => void`
+
+## Hook API
+
+- `useSidebarSize(storageKey?: string): { pinned: boolean; folded: string[]; width: number; divider: Divider; toggle: () => void; toggleGroup: (id: string) => void }`
+- `type Divider = { role: string; tabIndex: number; 'aria-orientation': 'vertical'; 'aria-valuemin': number; 'aria-valuemax': number; 'aria-valuenow': number; onPointerDown: React.PointerEventHandler<HTMLElement>; onPointerMove: React.PointerEventHandler<HTMLElement>; onPointerUp: React.PointerEventHandler<HTMLElement>; onLostPointerCapture: () => void; onPointerCancel: () => void; onKeyDown: React.KeyboardEventHandler<HTMLElement>; onDoubleClick: () => void }`

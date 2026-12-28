@@ -1,0 +1,14 @@
+{
+  "$schema": "https://turborepo.dev/schema.json",
+  "cacheDir": ".turbo/cache",
+  "globalDependencies": ["app.json"],
+  "tasks": {
+    "build": { "dependsOn": ["^build"] },
+    "@darkmatter-ui/react#build": { "dependsOn": ["^build"], "outputs": ["dist/**"] },
+    "@private/blocks#build": { "dependsOn": ["^build"], "cache": false },
+    "@private/docs#build": { "dependsOn": ["^build"], "cache": false },
+    "//#lint": { "cache": false },
+    "@private/blocks#test": { "dependsOn": ["^build"], "cache": false },
+    "typecheck": { "dependsOn": ["^build"] }
+  }
+}

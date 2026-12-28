@@ -1,0 +1,24 @@
+---
+title: IssueBoard
+description: "Move issues between status columns by dragging or using Actions."
+---
+
+## Drag and drop
+
+Drag a card by its title or body to a status column, even an empty one. A selected source moves the eligible selection; an unselected source moves alone. Use Actions for the same change without dragging. Hold briefly on touch. Escape or dropping outside cancels.
+
+## Keyboard
+
+Use Left and Right to reach adjacent columns. Tab to the status button and choose a new column with arrows and Enter.
+
+## Props
+
+- `issues: readonly Issue[]`
+- `statuses: readonly Status[]`
+- `selected: readonly string[]`
+- `onSelection: (ids: string[]) => void`
+- `onOpen: (issue: Issue) => void`
+- `display: Display`
+- `onStatus?: (ids: string[], statusId: string) => void`
+
+Change `statusScope` when switching workspaces, permissions or data sets. It resets open actions and inline drafts, including pending child creation. Keep it stable for ordinary refreshes.

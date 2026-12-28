@@ -1,0 +1,55 @@
+/* Install */
+
+.ins {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) minmax(0,1.15fr);
+  gap: clamp(30px,6vw,96px);
+  align-items: center;
+}
+
+.ins .lead {
+  margin-top: 20px;
+}
+
+.code {
+  border: 1px solid var(--st);
+  border-radius: 14px;
+  background: var(--sh);
+  overflow: hidden;
+}
+
+.code pre {
+  padding: 24px;
+  overflow-x: auto;
+  font: 400 15px/1.75 ui-monospace,Menlo,Consolas,monospace;
+}
+
+.code pre em {
+  font-style: normal;
+  color: var(--mu);
+}
+
+.code div {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 14px 14px;
+}
+
+.code button {
+  height: 44px;
+  padding: 0 16px;
+  border-radius: 9px;
+  border: 1px solid var(--st);
+  font-weight: 550;
+  font-size: 16px;
+}
+
+.code button:hover {
+  background: var(--hv);
+}
+
+@media (max-width: 900px) {
+  .ins {
+    grid-template-columns: minmax(0,1fr);
+  }
+}

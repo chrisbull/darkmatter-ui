@@ -1,0 +1,28 @@
+{
+  "name": "darkmatter-ui",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.21.0",
+  "scripts": {
+    "dev": "pnpm --filter @darkmatter-ui/react build && node registry/build.mjs && pnpm --filter @private/docs dev --port $(node -p \"require('./app.json').port\")",
+    "build": "turbo run build",
+    "test": "vitest run && DM_SUITES=react,next pnpm exec playwright test",
+    "test:react": "DM_SUITES=react pnpm exec playwright test",
+    "typecheck": "turbo run typecheck",
+    "test:docs": "DM_SUITES=docs pnpm exec playwright test --project=docs",
+    "test:pixels": "DM_SUITES=docs pnpm exec playwright test 'pixel.*spec.js'",
+    "test:next": "DM_SUITES=next pnpm exec playwright test",
+    "test:distribution": "pnpm turbo run build --filter=@private/blocks && node fixtures/next/distribution.mjs",
+    "lint": "oxlint --threads=4 --ignore-pattern=apps/web/ --deny-warnings .",
+    "ci": "pnpm install --frozen-lockfile && pnpm exec playwright install chromium firefox webkit && pnpm turbo run lint typecheck test build && node release/check.mjs && DM_BUILT=1 DM_SUITES=react,next,docs pnpm exec playwright test && node fixtures/next/distribution.mjs"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.65.1",
+    "oxlint": "1.98.0",
+    "shadcn": "4.24.1",
+    "turbo": "2.11.17",
+    "vitest": "5.1.2",
+    "yaml": "2.9.1"
+  }
+}

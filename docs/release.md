@@ -1,0 +1,47 @@
+# Release inventory
+
+**Source public, package unreleased.** The repository is public. No license has been granted and nothing is on npm. MIT is a target for eligible original work only, not a license grant. The controls and layouts implement the documented behavior independently, including replacements for 15 restricted motion integrations. No restricted primitives, unverified component copies, third-party fonts or screenshots are included. Confirm ownership and public reuse rights for adapted workspace styling, interaction patterns, all source and assets; resolve any uncertain upstream attribution or replace the material. Obtain approved terms and separate permission before publishing the package or registry.
+
+## What gets installed
+
+- `r/0.1.0/controls.tgz`: [exact 61-member list](../release/packed.txt), relative to `package/`. Manifest, README, notices, 28 ESM modules and their declarations, stylesheet and CSS declaration. No bundled dependencies, source maps, tests, application or block code.
+- `registry.json` and `r/0.1.0/`: 14 public block definitions and five shared items (admin-ui, block-styles, drag, record-fields, issue-tools), plus local package metadata and the archive. [The graph](../registry/items.mjs) defines the exact filenames, dependency closure and editable targets. Items contain source and imports, not dependency implementations. Synthetic tasks, inbox, members and audit examples use fictional records and reserved addresses. No backend is required.
+- [Pinned dependencies and full notices](../packages/react/NOTICES.md): 12 external Radix packages (MIT) and Lucide React (ISC with Feather-derived MIT material). Blocks also import Lucide. Retain both icon notices, including the upstream list, in redistributed copies and bundles. Host peers React and React DOM 19 were checked at 19.3.1 (MIT). They are not bundled. Tooling such as TypeScript, Turbo, shadcn CLI, Vitest and Playwright is for builds or checks. Next, Fumadocs and the docs stack are not controls dependencies. Re-audit transitive packages, bundled assets and notices for any site or app distribution; this direct inventory does not clear those outputs.
+
+## Evidence and limits
+
+With the notices included, forced local CI passed all seven build and verification tasks, with zero lint findings, 29 Vitest tests, 170 Playwright cases and 60 control exports. The matrix passed 56 unique installations (14 blocks × direct URL or alias × default or custom paths). A separate customized workspace passed production search after a packed 0.1.0 → 0.1.1 fixture upgrade; the edited sidebar was byte-for-byte unchanged. The patch is synthetic, not a release. An independent clean export passed all seven tasks, 27 Vitest tests and all eight installed Next matrix cases with loopback enabled. These counts precede the source-selection regression tests. Repeat `pnpm run ci` against the final candidate. [Manual keyboard, assistive technology and device checks](accessibility.md) remain open; automation does not establish conformance.
+
+## Reproduce locally
+
+`node release/export.mjs <new-directory>` from an installed workspace writes only the [reviewed paths](../release/source.txt) to a new directory under an existing physical parent. It derives only the display name and port for `app.json` and generates a minimal `.gitignore` so lint skips dependencies, build output and `.data/` browser reports. The verifier compares maintained filenames with the reviewed list before copying. Update the list deliberately: an omitted module or unreviewed addition blocks export. No history, private provenance, launcher, agent configuration, build products or dependency tree is copied. Use a clean parent outside the workspace without ancestor dependencies. Keep this review copy private and disposable.
+
+In that directory run `pnpm install --frozen-lockfile`, `pnpm build`, then `node release/check.mjs`, or run `pnpm run ci`. The check verifies a fresh selection, installed licenses, private guards, archive members and every registry byte against local sources. Never distribute an installed or built checkout. A path inventory and pattern checks are not proof of rights or absence of sensitive data; independently inspect the final selection before authorization.
+
+## External block dependency
+
+Only `issue-tools` and `data-table` request `@dnd-kit/core@6.3.1`. Retain this notice in redistributed copies or bundles. The registry ships imports, not the implementation.
+
+```text
+MIT License
+
+Copyright (c) 2021, Claudéric Demers
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+```

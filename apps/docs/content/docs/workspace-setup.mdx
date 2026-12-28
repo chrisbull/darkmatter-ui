@@ -1,0 +1,14 @@
+---
+title: WorkspaceSetup
+description: "Create a workspace and choose a region. Try the slug `taken` to simulate a rejection."
+---
+
+## Keyboard
+
+Enter submits. Correct the slug in place, then Tab to Open workspace after success.
+
+## Props
+
+`prefix: string`, `regions?: readonly Option[]`, `canCreate: boolean`, `onCreate?: (draft: WorkspaceDraft) => void | Promise<void>`, `onContinue: () => void | Promise<void>`. The host checks availability and owns routing.
+
+Supply `workspaceKey: string` and change `permissionKey?: string` when the viewer or permissions change. `state?: 'loading' | 'error' | 'denied'` replaces the content. `onRetry?: () => void | Promise<void>` retries a failed load.
