@@ -91,6 +91,23 @@ test('selection rejects extra files, links and changed emitted bytes', async () 
   }
 });
 
+test('only the controls package is publishable, and it carries public npm details', () => {
+  const pkg = json('packages/react/package.json');
+  expect(pkg.private).toBeUndefined();
+  expect(pkg.publishConfig).toEqual({ access: 'public' });
+  expect(pkg.repository).toEqual({
+    type: 'git', url: 'git+https://github.com/chrisbull/darkmatter-ui.git', directory: 'packages/react',
+  });
+  expect(pkg.description && pkg.homepage && pkg.bugs && pkg.keywords.length).toBeTruthy();
+  for (const dir of ['', 'registry/', 'apps/docs/', 'fixtures/next/', 'fixtures/react/']) {
+    expect(json(`${dir}package.json`).private, dir).toBe(true);
+  }
+  // npm shows this README outside the repository, so relative links would break.
+  const readme = readFileSync('packages/react/README.md', 'utf8');
+  expect(readme).not.toMatch(/\]\((?!https:\/\/|#)/);
+  expect(readme).not.toMatch(/^Private/m);
+});
+
 test('history-free selection strips bootstrap settings and private files', async () => {
   expect(existsSync('release/source.mjs')).toBe(true);
   const { candidate } = await import('../release/source.mjs');

@@ -1,12 +1,21 @@
 # Release inventory
 
-**Source public, package unreleased.** The repository is public. The original work is licensed under [MIT](../LICENSE). Nothing is on npm. Dependencies keep their own licenses. The controls and layouts implement the documented behavior independently, including replacements for 15 restricted motion integrations. No restricted primitives, unverified component copies, third-party fonts or screenshots are included. Resolve any uncertain upstream attribution or replace the material. Get separate permission before publishing the package or registry.
+**Source public, package unreleased.** The repository is public. The original work is licensed under [MIT](../LICENSE). Nothing is on npm. Dependencies keep their own licenses. The controls and layouts implement the documented behavior independently, including replacements for 15 restricted motion integrations. No restricted primitives, unverified component copies, third-party fonts or screenshots are included. Resolve any uncertain upstream attribution or replace the material. Each npm publish needs the owner's go-ahead. The registry of blocks is not published.
 
 ## What gets installed
 
 - `r/0.1.0/controls.tgz`: [exact 62-member list](../release/packed.txt), relative to `package/`. Manifest, README, license, notices, 28 ESM modules and their declarations, stylesheet and CSS declaration. No bundled dependencies, source maps, tests, application or block code.
 - `registry.json` and `r/0.1.0/`: 14 public block definitions and five shared items (admin-ui, block-styles, drag, record-fields, issue-tools), plus local package metadata and the archive. [The graph](../registry/items.mjs) defines the exact filenames, dependency closure and editable targets. Items contain source and imports, not dependency implementations. Synthetic tasks, inbox, members and audit examples use fictional records and reserved addresses. No backend is required.
 - [Pinned dependencies and full notices](../packages/react/NOTICES.md): 12 external Radix packages (MIT) and Lucide React (ISC with Feather-derived MIT material). Blocks also import Lucide. Retain both icon notices, including the upstream list, in redistributed copies and bundles. Host peers React and React DOM 19 were checked at 19.3.1 (MIT). They are not bundled. Tooling such as TypeScript, Turbo, shadcn CLI, Vitest and Playwright is for builds or checks. Next, Fumadocs and the docs stack are not controls dependencies. Re-audit transitive packages, bundled assets and notices for any site or app distribution; this direct inventory does not clear those outputs.
+
+## Publish the controls
+
+Only `@darkmatter-ui/react` is publishable; every other manifest stays private. npm versions are close to permanent, so publish the exact archive the release check verified, never the package folder:
+
+1. From a clean checkout of `main`, run `pnpm run ci`.
+2. Get the owner's go-ahead for this version.
+3. Signed in to npm with two-factor authentication as a member of the `darkmatter-ui` organization, run `npm publish ./apps/docs/public/r/0.1.0/controls.tgz --access public`.
+4. Install it from npm in an empty project, then update the README, changelog and this page to say it is published.
 
 ## Evidence and limits
 
@@ -16,7 +25,7 @@ With the notices included, forced local CI passed all seven build and verificati
 
 `node release/export.mjs <new-directory>` from an installed workspace writes only the [reviewed paths](../release/source.txt) to a new directory under an existing physical parent. It derives only the display name and port for `app.json` and generates a minimal `.gitignore` so lint skips dependencies, build output and `.data/` browser reports. The verifier compares maintained filenames with the reviewed list before copying. Update the list deliberately: an omitted module or unreviewed addition blocks export. No history, private provenance, launcher, agent configuration, build products or dependency tree is copied. Use a clean parent outside the workspace without ancestor dependencies. Keep this review copy private and disposable.
 
-In that directory run `pnpm install --frozen-lockfile`, `pnpm build`, then `node release/check.mjs`, or run `pnpm run ci`. The check verifies a fresh selection, installed licenses, private guards, archive members and every registry byte against local sources. Never distribute an installed or built checkout. A path inventory and pattern checks are not proof of rights or absence of sensitive data; independently inspect the final selection before authorization.
+In that directory run `pnpm install --frozen-lockfile`, `pnpm build`, then `node release/check.mjs`, or run `pnpm run ci`. The check verifies a fresh selection, installed licenses, private guards on every other manifest, archive members and every registry byte against local sources. Never distribute an installed or built checkout. A path inventory and pattern checks are not proof of rights or absence of sensitive data; independently inspect the final selection before authorization.
 
 ## External block dependency
 

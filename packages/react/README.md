@@ -1,6 +1,12 @@
 # @darkmatter-ui/react
 
-Private React 19 package. Provide React and React DOM in the host, and import `@darkmatter-ui/react/styles.css` once. No Next.js, Tailwind, global reset or required provider. Use a client component for event handlers and state.
+60 React controls with scoped light and dark themes, for SaaS and admin workspaces. [MIT licensed](https://github.com/chrisbull/darkmatter-ui/blob/main/LICENSE).
+
+```sh
+npm install @darkmatter-ui/react react@19 react-dom@19
+```
+
+ESM only, with TypeScript types. Provide React and React DOM 19 in the host, and import `@darkmatter-ui/react/styles.css` once. No Next.js, Tailwind, global reset or required provider. Use a client component for event handlers and state.
 
 ```tsx
 import '@darkmatter-ui/react/styles.css';
@@ -64,7 +70,7 @@ Portals mount under the nearest provider; place it outside clipping and transfor
 
 ## Complete control set
 
-See the [pinned import inventory](../../fixtures/react/inventory.mjs) and [working TypeScript examples](../../fixtures/react/examples.tsx). Use `ComponentProps<typeof Control>` for each exact prop type. Unless controlled, `defaultValue`, `defaultPressed` or `defaultOpen` sets the initial state. Native inputs retain native `onChange` events. Import the stylesheet once.
+See the [pinned import inventory](https://github.com/chrisbull/darkmatter-ui/blob/main/fixtures/react/inventory.mjs) and [working TypeScript examples](https://github.com/chrisbull/darkmatter-ui/blob/main/fixtures/react/examples.tsx). Use `ComponentProps<typeof Control>` for each exact prop type. Unless controlled, `defaultValue`, `defaultPressed` or `defaultOpen` sets the initial state. Native inputs retain native `onChange` events. Import the stylesheet once.
 
 - `Preferences`: `ButtonGroup` labels related buttons. `Toggle` uses Space; `ToggleGroup` takes `options` and selected IDs, arrows move focus and Space toggles. `Field` wraps one labelable input, injecting its ID and help/error references. `InputGroup` places adornments around the input. `InputOTP` is one numeric-text field (paste or autofill, default six digits); `NumberInput` uses native min/max/step and supports empty text. `Label`, `Textarea`, `Select`, `RadioGroup`, `Switch` and `Slider` use standard browser keyboard paths. Pass a visible label or accessible name.
 - `Preferences` also shows `Link`, `Breadcrumb`, `Pagination` (one-based), `Card`, `ScrollArea`, `Separator`, `AspectRatio`, `Table`, `Typography`, `Alert`, `Empty`, `Spinner` and `Progress`. Use semantic children for tables and explicit `as` for heading levels. Tab to a `Collapsible` or `Accordion` header and press Enter or Space; `multiple` allows independent sections.

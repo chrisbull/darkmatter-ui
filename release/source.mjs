@@ -57,7 +57,13 @@ function select(root) {
       files.set(path, Buffer.from(JSON.stringify({ name, port }, null, 2) + '\n'));
     } else {
       const data = checkedText(root, path);
-      if (path.endsWith('package.json')) requireSafe(JSON.parse(data).private === true);
+      if (path.endsWith('package.json')) {
+        const pkg = JSON.parse(data);
+        // Only the controls package may be published; every other manifest stays private.
+        if (path === 'packages/react/package.json') {
+          requireSafe(pkg.name === '@darkmatter-ui/react' && !('private' in pkg) && pkg.publishConfig?.access === 'public');
+        } else requireSafe(pkg.private === true);
+      }
       if (/^(?:packages|registry\/blocks|apps\/docs\/(?:examples|content))\//.test(path)) {
         requireSafe(!data.includes('@animate-ui/'));
       }

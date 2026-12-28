@@ -5,7 +5,7 @@ test('ships typed ESM and opt-in CSS without bundling React or requiring a frame
   const file = new URL('../packages/react/package.json', import.meta.url);
   const pkg = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
   expect(pkg).toMatchObject({
-    name: '@darkmatter-ui/react', private: true, type: 'module',
+    name: '@darkmatter-ui/react', type: 'module',
     peerDependencies: { react: '^19.0.0', 'react-dom': '^19.0.0' },
     exports: {
       '.': { import: expect.stringMatching(/\.js$/), types: expect.stringMatching(/\.d\.ts$/) },

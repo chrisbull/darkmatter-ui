@@ -1,9 +1,29 @@
 {
   "name": "@darkmatter-ui/react",
   "version": "0.1.0",
-  "private": true,
+  "description": "60 React 19 controls with scoped light and dark themes, for SaaS and admin workspaces.",
+  "keywords": [
+    "react",
+    "react-components",
+    "ui",
+    "components",
+    "design-system",
+    "radix-ui",
+    "dark-mode",
+    "typescript"
+  ],
+  "homepage": "https://github.com/chrisbull/darkmatter-ui/tree/main/packages/react#readme",
+  "bugs": "https://github.com/chrisbull/darkmatter-ui/issues",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/chrisbull/darkmatter-ui.git",
+    "directory": "packages/react"
+  },
   "license": "MIT",
   "type": "module",
+  "publishConfig": {
+    "access": "public"
+  },
   "files": [
     "dist",
     "LICENSE",

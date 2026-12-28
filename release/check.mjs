@@ -69,7 +69,7 @@ async function check() {
     payload(prefix + item.name + '.json', item);
   }
   verifyTree(root, expected);
-  console.log(`Verified ${count} packed files, ${index.items.length} items, index and metadata; release disabled.`);
+  console.log(`Verified ${count} packed files, ${index.items.length} items, index and metadata; nothing published.`);
 }
 
 check().catch(() => {
