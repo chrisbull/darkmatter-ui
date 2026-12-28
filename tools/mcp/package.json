@@ -1,6 +1,7 @@
 {
   "name": "@private/catalog-mcp",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "test": "node --test smoke.test.mjs"

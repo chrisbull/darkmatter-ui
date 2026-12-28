@@ -1,3 +1,4 @@
+LICENSE
 NOTICES.md
 README.md
 dist/avatar.d.ts

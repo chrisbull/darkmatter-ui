@@ -1,6 +1,7 @@
 {
   "name": "@private/docs",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "dependencies": {
     "@darkmatter-ui/react": "workspace:*",

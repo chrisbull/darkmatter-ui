@@ -6,7 +6,7 @@ import { safePath, read } from './safety.mjs';
 
 const rootFiles = new Set([
   '.gitignore', 'app.json', 'package.json', 'pnpm-lock.yaml', 'pnpm-workspace.yaml', 'turbo.json',
-  'playwright.config.js', 'vitest.config.js', 'README.md', 'CONTRIBUTING.md', 'SECURITY.md',
+  'playwright.config.js', 'vitest.config.js', 'LICENSE', 'packages/react/LICENSE', 'README.md', 'CONTRIBUTING.md', 'SECURITY.md',
   'CHANGELOG.md', 'docs/accessibility.md', 'docs/release.md',
 ]);
 

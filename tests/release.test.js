@@ -11,6 +11,19 @@ test('pack includes the reviewed external notices, including Feather', () => {
   }
 });
 
+test('ships the MIT license with the source, the package and every manifest', async () => {
+  const text = readFileSync('LICENSE', 'utf8');
+  expect(text).toMatch(/^MIT License\n\nCopyright \(c\) 2026 Chris Bull\n/);
+  expect(readFileSync('packages/react/LICENSE', 'utf8')).toBe(text);
+  expect(readFileSync('release/packed.txt', 'utf8').split('\n')).toContain('LICENSE');
+  for (const dir of ['', 'packages/react/', 'registry/', 'apps/docs/', 'apps/web/', 'fixtures/next/', 'fixtures/react/', 'tools/mcp/']) {
+    // The source-only review copy omits the website and catalog tools.
+    if (existsSync(`${dir}package.json`)) expect(json(`${dir}package.json`).license, dir).toBe('MIT');
+  }
+  const files = (await import('../release/source.mjs')).candidate();
+  expect(files.has('LICENSE') && files.has('packages/react/LICENSE')).toBe(true);
+});
+
 test('local CI verifies emitted files before installing them without requiring Git history', () => {
   const { ci } = json('package.json').scripts;
   expect(ci).toMatch(/test build && node release\/check.mjs && DM_BUILT/);

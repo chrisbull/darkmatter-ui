@@ -1,6 +1,7 @@
 {
   "name": "darkmatter-ui",
   "private": true,
+  "license": "MIT",
   "type": "module",
   "packageManager": "pnpm@12.21.0",
   "scripts": {

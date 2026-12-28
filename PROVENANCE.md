@@ -1,12 +1,12 @@
 # Source inventory
 
-This is an extraction record, not a license grant. No code from the unverified component directory has been copied. The source column is relative to the source app’s UI directory, inspected read-only on 2026-12-19. The 34 files map to 33 `@darkmatter-ui/react` families and one editable `sidebar` block. `IconButton` draws on Button and the toolbar’s naming and tooltip behavior; it has no separate source file.
+This is an extraction record. The [MIT license](LICENSE) covers the original work. No code from the unverified component directory has been copied. The source column is relative to the source app’s UI directory, inspected read-only on 2026-12-19. The 34 files map to 33 `@darkmatter-ui/react` families and one editable `sidebar` block. `IconButton` draws on Button and the toolbar’s naming and tooltip behavior; it has no separate source file.
 
 ## License and change policy
 
 - **Verify** — No per-file license notice was found. Check ownership and match any shadcn source to a specific [MIT-licensed revision](https://github.com/shadcn-ui/ui/blob/main/LICENSE.md) before reuse. Preserve the applicable notices. If rights are unclear, implement the public behavior independently.
 - **Replace** — These 15 files directly import `@animate-ui/react/primitives/radix-ui`. The [Animate UI license](https://github.com/imskyleen/animate-ui/blob/main/LICENSE.md) is restricted for this use. Do not copy, depend on or bundle that implementation. Build independently with permissive primitives (Radix, MIT) and CSS. Use only verified, owned wrapper code. Sidebar must use the replacements for Sheet and Tooltip, not the original dependency chain.
-- Eligible original work targets MIT, not a public release. Before reusing any source, record its revision, verified license and required notices, actual edits and test paths here. The last two columns are planned changes and checks, not evidence of shipped controls. `tests/provenance.test.js` checks the map and replacement set without a local source checkout.
+- Original work is MIT licensed. Before reusing any source, record its revision, verified license and required notices, actual edits and test paths here. The last two columns are planned changes and checks, not evidence of shipped controls. `tests/provenance.test.js` checks the map and replacement set without a local source checkout.
 
 ## Implemented: first 13 controls and themes
 
@@ -86,7 +86,7 @@ Read-only inspection of the same authorized source app (2026-12-19). These are o
 
 ## Implemented: remaining 41 npm families
 
-Original package code, eligible MIT target. No further private source access or copied third-party snippets. The Verify rows above remain unverified: use native elements rather than assuming a license. All Replace rows avoid restricted code. No new dependencies or bundled assets. Existing external Radix dependencies retain the notices recorded above. Behavior comes from the approved inventory, existing local controls, tokens and ADR 0002. Synthetic examples and tests: `fixtures/react/examples.tsx`, `controls.spec.js` and `inventory.mjs` in an isolated installed consumer.
+Original package code, MIT licensed. No further private source access or copied third-party snippets. The Verify rows above remain unverified: use native elements rather than assuming a license. All Replace rows avoid restricted code. No new dependencies or bundled assets. Existing external Radix dependencies retain the notices recorded above. Behavior comes from the approved inventory, existing local controls, tokens and ADR 0002. Synthetic examples and tests: `fixtures/react/examples.tsx`, `controls.spec.js` and `inventory.mjs` in an isolated installed consumer.
 
 - `forms.tsx`: native Label, Textarea, Select, Switch, Slider, RadioGroup; ButtonGroup, Toggle, ToggleGroup, Field, InputGroup, InputOTP and NumberInput compose native controls and the local Button/Input. `disclosure.tsx`: Pagination, Collapsible and Accordion share local button behavior.
 - `display.tsx`: native Breadcrumb, Link, Card, ScrollArea, Separator, AspectRatio, Table, Typography, Alert, Empty, Spinner and Progress; original namespaced CSS.
@@ -99,8 +99,8 @@ The shell, MDX guides and synthetic examples are original, adapting the installe
 
 ## Optional administration
 
-`workspace-setup`, `settings`, `members`, `audit-log`, shared `admin-ui` and `admin.css` are original implementations for this private kit (MIT target, not released). They compose the existing scoped React controls, native forms, local calendar dates and editable table. The toolbar slot, reset hook and detail row extend that table rather than copying its selection logic. The four examples use fictional local fixtures. No new third-party code, dependencies, assets or services. Coverage: [registry closure](tests/workspace.test.js), [installed admin host](fixtures/next/admin.spec.js), [catalog workflows](apps/docs/catalog.spec.js).
+`workspace-setup`, `settings`, `members`, `audit-log`, shared `admin-ui` and `admin.css` are original implementations for this kit (MIT). They compose the existing scoped React controls, native forms, local calendar dates and editable table. The toolbar slot, reset hook and detail row extend that table rather than copying its selection logic. The four examples use fictional local fixtures. No new third-party code, dependencies, assets or services. Coverage: [registry closure](tests/workspace.test.js), [installed admin host](fixtures/next/admin.spec.js), [catalog workflows](apps/docs/catalog.spec.js).
 
 ## Distribution review
 
-The [13 pinned external dependencies and notices](packages/react/NOTICES.md) were compared with installed LICENSE files, including Lucide's full ISC and Feather MIT terms. React and React DOM 19.3.1 are host peers with MIT notices. See the [artifact inventory](docs/release.md) for boundaries, tests and outstanding checks. Internal extraction authority is not verified public redistribution permission. The Verify rows are not grants: retain independent implementations and do not ship unverified source. Ownership of adapted material, final terms, downstream bundles and public use still require review. This record stays out of the review copy.
+The [13 pinned external dependencies and notices](packages/react/NOTICES.md) were compared with installed LICENSE files, including Lucide's full ISC and Feather MIT terms. React and React DOM 19.3.1 are host peers with MIT notices. See the [artifact inventory](docs/release.md) for boundaries, tests and outstanding checks. The Verify rows are not grants: retain independent implementations and do not ship unverified source. Review downstream bundles before publishing the package. This record stays out of the review copy.

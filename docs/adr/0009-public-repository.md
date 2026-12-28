@@ -6,4 +6,4 @@
 
 **Options considered.** A second, public copy would have to be kept in sync. Publishing the old history would keep the notes on show.
 
-**Consequences.** Commits before this one are gone from the branches. The code has no license yet, so others may read it but not reuse it. Publishing the package to npm still needs its own approval.
+**Consequences.** Commits before this one are gone from the branches. The owner chose the MIT license on 2026-12-28, so others may reuse the original work with its notice. Publishing the package to npm still needs its own approval.

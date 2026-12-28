@@ -1,6 +1,7 @@
 .gitignore
 CHANGELOG.md
 CONTRIBUTING.md
+LICENSE
 README.md
 SECURITY.md
 app.json
@@ -216,6 +217,7 @@ fixtures/react/verify.mjs
 fixtures/scratch.mjs
 fixtures/setup.mjs
 package.json
+packages/react/LICENSE
 packages/react/NOTICES.md
 packages/react/README.md
 packages/react/package.json
