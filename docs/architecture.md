@@ -94,6 +94,8 @@ For a new editable block, add its graph entry and public name to `registry/items
 
 `tools/mcp/server.mjs` uses the official Node SDK over stdio. At startup it indexes `catalog.ts` except the introduction, classifies block roots with `registry/items.mjs`, and reads the corresponding MDX and TSX through the release path and content checks. `search_components` filters that index. `get_component` uses the same `snippet()` as the docs; `get_installation` uses the app port, shadcn pin, control package and registry version. Requests cannot select files or run commands. Restart to pick up changes.
 
+`tools/readme-graphic/capture.mjs` draws the README picture. It screenshots the board, command menu, date picker and inspector from the running docs app in both themes, then lays them out with the website’s headline, bent grid and lens. The four PNGs live in `.github/`, outside the source-only review copy.
+
 The project `.mcp.json` calls `./run.sh mcp`, which replaces the shell with the server before app or port handling. Both launchers (`setup.sh` and `run.sh`) prefer an executable `.data/runtime/bin/node` supplied by the operator, otherwise leaving PATH unchanged. The ignored runtime, launchers, project configuration and separately locked tool package are outside the release source list. See [ADR 0006](adr/0006-catalog-mcp.md) and the [setup and smoke test](../README.md#ask-an-assistant-about-the-catalog).
 
 ## Release checks

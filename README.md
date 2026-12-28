@@ -1,5 +1,12 @@
 # Darkmatter UI
 
+<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset=".github/readme-phone-dark.png">
+  <source media="(max-width: 600px)" srcset=".github/readme-phone-light.png">
+  <source media="(prefers-color-scheme: dark)" srcset=".github/readme-wide-dark.png">
+  <img src=".github/readme-wide-light.png" alt="Darkmatter UI: an issue board, command menu, date picker and issue inspector, with a round lens showing the same screen in the opposite theme.">
+</picture>
+
 A React kit with [60 shared controls](packages/react/README.md) and 14 editable [workspace and admin blocks](registry/blocks). The local app opens on a working issue list. Switch to Board, read the inbox or follow **Docs** for installation. All records are fictional and reset on reload. No account, database or sibling checkout is required.
 
 Released under the [MIT license](LICENSE). The package is not on npm yet.
@@ -28,7 +35,7 @@ Press Ctrl+C to stop the dev server. The local port comes from `app.json`. Resta
 - `apps/web`: the public website
 - `packages/react`: the controls package
 - `registry`: the editable blocks and install payloads
-- `fixtures`, `tests`, `release`, `tools`: consumer checks, unit tests, release checks and the catalog MCP server
+- `fixtures`, `tests`, `release`, `tools`: consumer checks, unit tests, release checks, the catalog MCP server and the [README graphic](#redraw-the-readme-graphic) script
 
 ## Ask an assistant about the catalog
 
@@ -153,3 +160,13 @@ PIXEL_SHOTS="$PWD/.data/pixel-shots" pnpm test:pixels --project=pixels-chromium 
 ```
 
 Open the new images under `.data/pixel-shots/chromium/button/` and compare the relevant states in both themes. The tests assert measurements and interactions, not a match against saved screenshots. `pnpm test:react` checks painted details of the packed controls and `pnpm test:next` checks installed block states separately. `pnpm run ci` includes all three checks without requiring saved images.
+
+## Redraw the README graphic
+
+The picture at the top is made from screenshots of the running app, so redraw it when the workspace, command menu, date picker or inspector changes its look. With `pnpm run dev` running:
+
+```sh
+node tools/readme-graphic/capture.mjs
+```
+
+It writes four images to `.github/`: wide and phone, each in light and dark. It needs network access for the headline font. Set `CHROMIUM_PATH` to use a browser that is already installed. The control and block counts are typed in the script.
