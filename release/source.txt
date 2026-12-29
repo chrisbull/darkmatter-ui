@@ -286,6 +286,7 @@ release/archive.mjs
 release/check.mjs
 release/export.mjs
 release/packed.txt
+release/publish.mjs
 release/safety.mjs
 release/source.mjs
 release/source.txt

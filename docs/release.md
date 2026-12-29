@@ -12,9 +12,9 @@
 
 Only `@darkmatter-ui/react` is publishable; every other manifest stays private. npm versions are close to permanent, so publish the exact archive the release check verified, never the package folder:
 
-1. From a clean checkout of `main`, run `pnpm run ci`.
-2. Get the owner's go-ahead for this version.
-3. Signed in to npm with two-factor authentication as a member of the `darkmatter-ui` organization, run `npm publish ./apps/docs/public/r/0.1.0/controls.tgz --access public`.
+1. Get the owner's go-ahead for this version.
+2. Sign in with `npm login` as a member of the `darkmatter-ui` organization, with two-factor authentication on.
+3. On an up-to-date `main`, run `pnpm release`. It stops unless `main` is clean, matches GitHub and has a version that npm doesn't have yet. It then runs `pnpm run ci` and publishes the verified archive. Approve the npm prompt when it appears. `pnpm release --dry-run` does the same without publishing.
 4. Install it from npm in an empty project, then update the README, changelog and this page to say it is published.
 
 ## Evidence and limits

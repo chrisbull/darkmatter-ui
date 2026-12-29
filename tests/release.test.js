@@ -108,6 +108,20 @@ test('only the controls package is publishable, and it carries public npm detail
   expect(readme).not.toMatch(/^Private/m);
 });
 
+test('a release stops on local changes, stale code, a reused version or an unclear npm answer', async () => {
+  const { blockers, publishedVersions } = await import('../release/publish.mjs');
+  const ready = { branch: 'main', dirty: false, head: 'a', main: 'a', version: '0.1.1', published: ['0.1.0'] };
+  expect(blockers(ready)).toEqual([]);
+  for (const change of [{ branch: 'topic' }, { branch: '' }, { dirty: true }, { main: 'b' }, { version: '0.1.0' }]) {
+    expect(blockers({ ...ready, ...change }), JSON.stringify(change)).toHaveLength(1);
+  }
+  const answer = (status, body) => async () => ({ status, ok: status === 200, json: async () => body });
+  expect(await publishedVersions('@a/b', answer(404))).toEqual([]);
+  expect(await publishedVersions('@a/b', answer(200, { versions: { '0.1.0': {} } }))).toEqual(['0.1.0']);
+  await expect(publishedVersions('@a/b', answer(503))).rejects.toThrow('503');
+  expect(json('package.json').scripts.release).toBe('node release/publish.mjs');
+});
+
 test('history-free selection strips bootstrap settings and private files', async () => {
   expect(existsSync('release/source.mjs')).toBe(true);
   const { candidate } = await import('../release/source.mjs');
