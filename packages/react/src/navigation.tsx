@@ -188,6 +188,9 @@ export function AppSidebar({
   }
   return (
     <SidebarState.Provider value={state}>
+      {preview && !state.pinned && !mobile && (
+        <div className="dm-sidebar-shade" aria-hidden onClick={dismiss} />
+      )}
       <div
         ref={frame}
         className="dm-sidebar-frame"

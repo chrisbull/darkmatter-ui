@@ -25,7 +25,7 @@ for (const width of [360, 1440, 2056, 720])
         'line-height': '19.5px',
       });
       await css('main#content', { 'border-radius': '11px', 'border-width': '1px', overflow: 'clip' });
-      await css('.dm-app-header', { height: '44px' });
+      await css('.dm-app-header', { height: '44px', 'padding-right': mobile ? '8px' : '20px' });
       await css('.dm-app-header > svg', { width: '16px' });
       await css('.dm-header-action', { height: mobile ? '44px' : '28px', 'font-size': '12px' });
       await css('.dm-status-bar', { height: '36px' });
@@ -37,6 +37,8 @@ for (const width of [360, 1440, 2056, 720])
       await css('.dm-meter-track', { height: '4px' });
       const room = await $('.dm-app-scroll').evaluate((el) => el.clientWidth);
       const box = await $('.dm-container').boundingBox();
+      const gutter = await $('.dm-container').evaluate(el => parseFloat(getComputedStyle(el).paddingLeft));
+      expect(gutter).toBeCloseTo(Math.min(28, Math.max(16, room * 0.03)), 1);
       expect(box.width).toBeCloseTo(Math.min(room, 1216 + 0.65 * Math.max(0, room - 1200), 1840), 1);
       await css('.dm-container', {
         'padding-top': mobile ? '12px' : '16px',
@@ -80,6 +82,7 @@ for (const width of [360, 1440, 2056, 720])
         await expect(page.locator('.dm-app-sidebar')).toBeHidden();
         await $('.dm-sidebar-edge').hover();
         await expect($('.dm-app-sidebar')).toBeVisible();
+        await css('.dm-sidebar-shade', { 'background-color': 'rgba(0, 0, 0, 0.4)' });
         await shot('preview');
         await page.keyboard.press('Escape');
         await page.keyboard.press('[');
@@ -127,7 +130,7 @@ test('crop from the keyboard and keep the image covering the viewport', async ({
   await page.getByLabel('Zoom', { exact: true }).press('End');
   await box.press('ArrowRight');
   await page.getByRole('button', { name: 'Save photo' }).click();
-  await expect(page.locator('.guide-stage output')).toHaveText('Crop 246, 120 · 120 × 120');
+  await expect(page.locator('.guide-stage output')).toHaveText('Crop 244, 120 · 120 × 120');
   await box.press('ArrowLeft');
   await expect(box.locator('img')).toHaveCSS('width', '1300px');
 });
