@@ -1,6 +1,6 @@
 # Darkmatter UI: architecture
 
-Developers import controls from `@darkmatter-ui/react`. The 0.2.0 candidate exposes 102 control families. Fourteen editable blocks and six starter items use the same package as the private Next.js host. The [specification](SPEC.md) defines the intended product.
+Developers import controls from `@darkmatter-ui/react`. The 0.2.0 candidate exposes 103 control families. Fourteen editable blocks and six starter items use the same package as the private Next.js host. The [specification](SPEC.md) defines the intended product.
 
 Theme roles live in `packages/react/src/styles.css`. The workspace and guides use `--dm-shell` for navigation, `--dm-surface` for the main panel and `--dm-panel` for raised surfaces. `--dm-action` and `--dm-on-action` pair primary fills with readable text independently of `--dm-accent` indicators and `--dm-danger` actions.
 
@@ -35,9 +35,9 @@ The private project’s `PostToolUse` hook runs `.claude/pixel-audit.mjs` after 
 
 Both fixtures create fresh roots outside the checkout, under the job’s temporary directory or the system temp directory in CI. They reject ancestors with `node_modules` and clear `NODE_PATH`. All Next browser checks fail on console warnings, errors and page exceptions. The registry pins Lucide to the controls package’s exact version so both resolve the same copy.
 
-`pnpm test:distribution` resets an initialized Next consumer for each of 14 blocks × two address forms × two component paths. It checks the emitted dependency closure, installed files, local module resolution, active package copies and each standalone snippet. It preserves unrelated manifest entries and lockfile resolutions, permitting only the new dependency closure or the fixture patch. A separate workspace run compares the CLI diff, declines replacement and verifies sidebar bytes and search after installing a freshly packed patch. No release is published.
+`pnpm test:distribution` resets an initialized Next consumer for each of 20 registry roots × two address forms × two component paths. It checks the emitted dependency closure, installed files, local module resolution, active package copies and each standalone snippet. It preserves unrelated manifest entries and lockfile resolutions, permitting only the new dependency closure or the fixture patch. A separate workspace run compares the CLI diff, declines replacement and verifies sidebar bytes and search after installing a freshly packed patch. No release is published.
 
-Registry 0.1.0 supports controls `^0.1.0`. Use the [direct URL or explicit alias](../README.md#install-locally), then [review upgrades](../README.md#upgrade-safely). `pnpm update @darkmatter-ui/react` respects the installed range; copied layouts change only by reviewed source diffs. Never mutate a released block version. Support only the listed pairs; document migrations for breaking minor releases before 1.0 and breaking major releases thereafter.
+The local 0.2.0 registry requires controls `^0.2.0`. The previous 0.1.0 registry supports controls `^0.1.0`. Use the [direct URL or explicit alias](../README.md#install-locally), then [review upgrades](../README.md#upgrade-safely). `pnpm update @darkmatter-ui/react` respects the installed range; copied layouts change only by reviewed source diffs. Never mutate a released block version. Support only the listed pairs; document migrations for breaking minor releases before 1.0 and breaking major releases thereafter.
 
 ## Editable block interfaces
 

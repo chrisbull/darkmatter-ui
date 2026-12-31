@@ -95,6 +95,7 @@ apps/docs/content/docs/overview-page.mdx
 apps/docs/content/docs/page-skeleton.mdx
 apps/docs/content/docs/page-title.mdx
 apps/docs/content/docs/pagination.mdx
+apps/docs/content/docs/photo-cropper.mdx
 apps/docs/content/docs/popover.mdx
 apps/docs/content/docs/progress.mdx
 apps/docs/content/docs/radio-group.mdx
@@ -217,6 +218,7 @@ apps/docs/examples/overview-page.tsx
 apps/docs/examples/page-skeleton.tsx
 apps/docs/examples/page-title.tsx
 apps/docs/examples/pagination.tsx
+apps/docs/examples/photo-cropper.tsx
 apps/docs/examples/popover.tsx
 apps/docs/examples/progress.tsx
 apps/docs/examples/radio-group.tsx
@@ -341,6 +343,7 @@ packages/react/src/navigation.tsx
 packages/react/src/page.tsx
 packages/react/src/panels.tsx
 packages/react/src/parts.ts
+packages/react/src/photo-cropper.tsx
 packages/react/src/popover.tsx
 packages/react/src/record-controls.tsx
 packages/react/src/selection-controls.tsx

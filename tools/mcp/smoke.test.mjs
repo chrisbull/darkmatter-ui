@@ -48,8 +48,8 @@ test('catalog over stdio from outside the project root', async t => {
   }
   const search = async args => JSON.parse(await text('search_components', args));
   const all = await search({});
-  assert.equal(new Set(all.map(item => item.id)).size, 121);
-  assert.equal(all.filter(item => item.kind === 'control').length, 101);
+  assert.equal(new Set(all.map(item => item.id)).size, 122);
+  assert.equal(all.filter(item => item.kind === 'control').length, 102);
   assert.deepEqual(all.filter(item => item.kind === 'block').map(item => item.id).sort(), [...blocks].sort());
   assert.ok((await search({ query: ' Issue Board ' })).some(item => item.id === 'issue-board'));
   assert.deepEqual(await search({ query: 'absent-slug' }), []);

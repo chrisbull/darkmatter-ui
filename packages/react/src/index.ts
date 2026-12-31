@@ -30,3 +30,4 @@ export type { SidebarPreferences } from './sidebar.js';
 export * from './feedback.js';
 export * from './interactions.js';
 export * from './event-calendar.js';
+export * from './photo-cropper.js';

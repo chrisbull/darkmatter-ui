@@ -41,6 +41,7 @@ export const examples = {
   'workspace-sections': ['section[data-dm-pane]:has-text("North trail")'],
   'workspace-dialog': ['button:text-is("Open options")'],
   'nav-search': ['button[aria-label=Search] svg'],
+  'photo-cropper': ['.dm-crop-frame img[alt="Mountains at sunrise"]', 'input[type=range][aria-label=Zoom]', 'button:text-is("Save photo")'],
   'event-calendar': ['.dm-calendar-event:has-text("Trail survey")'],
   'app-starter': ['.dm-page-title:text-is("Overview")'],
   'overview-page': ['h1:text-is("Overview")'],

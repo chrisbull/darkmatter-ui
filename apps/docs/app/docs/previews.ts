@@ -114,6 +114,7 @@ import NavigationTabs from '../../examples/navigation-tabs';
 import WorkspaceSections from '../../examples/workspace-sections';
 import WorkspaceDialog from '../../examples/workspace-dialog';
 import NavSearch from '../../examples/nav-search';
+import PhotoCropper from '../../examples/photo-cropper';
 import EventCalendar from '../../examples/event-calendar';
 import AppStarter from '../../examples/app-starter';
 import OverviewPage from '../../examples/overview-page';
@@ -161,6 +162,7 @@ export const previews: Record<string, React.ComponentType> = {
   'workspace-sections': WorkspaceSections,
   'workspace-dialog': WorkspaceDialog,
   'nav-search': NavSearch,
+  'photo-cropper': PhotoCropper,
   'event-calendar': EventCalendar,
   'app-starter': AppStarter,
   'overview-page': OverviewPage,

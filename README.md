@@ -7,7 +7,7 @@
   <img src=".github/readme-wide-light.png" alt="Darkmatter UI: an issue board, command menu, date picker and issue inspector, with a round lens showing the same screen in the opposite theme.">
 </picture>
 
-A React kit with [102 shared controls](packages/react/README.md), 14 editable [blocks](registry/blocks) and six [starter items](registry/templates). The demo opens on an issue list with fictional records. Use Board, Inbox or Docs to explore. No account or database is required.
+A React kit with [103 shared controls](packages/react/README.md), 14 editable [blocks](registry/blocks) and six [starter items](registry/templates). The demo opens on an issue list with fictional records. Use Board, Inbox or Docs to explore. No account or database is required.
 
 Released under the [MIT license](LICENSE). The published [npm package](https://www.npmjs.com/package/@darkmatter-ui/react) is 0.1.0. **0.2.0 is a local release candidate.** Use the loopback registry below for the new controls and templates.
 

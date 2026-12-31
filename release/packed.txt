@@ -49,6 +49,8 @@ dist/panels.d.ts
 dist/panels.js
 dist/parts.d.ts
 dist/parts.js
+dist/photo-cropper.d.ts
+dist/photo-cropper.js
 dist/popover.d.ts
 dist/popover.js
 dist/record-controls.d.ts

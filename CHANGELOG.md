@@ -2,7 +2,7 @@
 
 ## 0.2.0 (unreleased)
 
-- Added Container and 41 shell, page, navigation and feedback components. AppShell adapts the page to its own scroll area. Standalone pages keep a 1240px maximum.
+- Added Container and 42 shell, page, navigation and feedback components. AppShell adapts the page to its own scroll area. Standalone pages keep a 1240px maximum.
 - Rebuilt Sidebar and Workspace on shared components. Update their source, ViewToolbar and the stylesheet together with the package. Existing public props remain available.
 - Added six registry items including app-starter, the shared darkmatter.md rules, a dependency-free check command and guides with rendered examples.
 

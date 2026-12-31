@@ -1,6 +1,6 @@
 # @darkmatter-ui/react
 
-102 React controls with scoped light and dark themes, for SaaS and admin workspaces. [MIT licensed](https://github.com/chrisbull/darkmatter-ui/blob/main/LICENSE).
+103 React controls with scoped light and dark themes, for SaaS and admin workspaces. MIT licensed.
 
 ```sh
 npm install @darkmatter-ui/react react@19 react-dom@19
@@ -51,7 +51,7 @@ export default function Page() {
 
 Use AppSidebar, AppHeader and StatusBar for the frame. Pass a server-rendered initial preference to AppSidebar and defaultTheme to ThemeProvider. ThemeSwitch and ThemeToggle share that provider or accept theme and onThemeChange. Use a storageKey to remember local choices. Use asChild with a single anchor or router link for navigation and linked rows.
 
-The app-starter registry item supplies an App Router layout and four routes. Follow [darkmatter.md](darkmatter.md) and run `npx darkmatter-ui check` in the consumer. The checker is a source scan. End an exceptional line with `// dm-ignore: reason` or `/* dm-ignore: reason */`.
+The app-starter registry item supplies an App Router layout and four routes. Follow the bundled `darkmatter.md` and run `npx darkmatter-ui check` in the consumer. The checker is a source scan. End an exceptional line with `// dm-ignore: reason` or `/* dm-ignore: reason */`.
 
 ## Composition
 
