@@ -857,3 +857,18 @@ select.dm-input { appearance: auto; }
 @media(pointer:coarse) {
   .dm-theme-toggle.dm-icon,.dm-sidebar-header .dm-icon,.dm-sidebar-label > .dm-icon,.dm-sidebar-header a {min-width:44px;min-height:44px}
 }
+
+.dm-photo-cropper {display:grid;grid-template-columns:minmax(0,1fr);width:260px;max-width:100%;gap:16px}
+.dm-photo-cropper label {display:grid;gap:4px}
+.dm-photo-cropper .dm-slider {width:100%}
+.dm-crop-frame {position:relative;aspect-ratio:1;overflow:hidden;border-radius:8px;background:var(--dm-hover);cursor:grab;touch-action:none}
+.dm-crop-frame:active {cursor:grabbing}
+.dm-crop-frame:focus-visible {outline:2px solid var(--dm-focus);outline-offset:2px}
+.dm-crop-frame img {position:absolute;pointer-events:none;user-select:none;max-width:none;max-height:none}
+.dm-calendar-event input {box-sizing:border-box;width:100%;max-width:170px;min-height:32px;color:inherit;background:var(--dm-panel);border:1px solid var(--dm-line);border-radius:6px;margin-top:4px}
+.dm-calendar-event input:focus-visible {outline:2px solid var(--dm-focus);outline-offset:1px}
+.dm-calendar-period[data-view=week] {grid-template-columns:repeat(7,minmax(192px,1fr))}
+.dm-calendar-timeline {position:relative;max-height:360px;overflow:auto;margin-top:8px}
+.dm-calendar-timeline > span {display:block;height:60px;border-top:1px solid var(--dm-line);box-sizing:border-box;color:var(--dm-muted);font-size:11px}
+.dm-calendar-slot {position:absolute;background:var(--dm-hover);border-left:3px solid var(--dm-action);border-radius:4px;padding:4px;overflow:auto;font-size:12px;box-sizing:border-box}
+@media (pointer:coarse) {.dm-calendar-event input {min-height:44px}}

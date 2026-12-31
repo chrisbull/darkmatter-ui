@@ -5,7 +5,9 @@ description: "Browse scheduled events by period or resource."
 
 ## Props
 
-Supply a date in YYYY-MM-DD format and events with id, title, date, time and resource. Set defaultView to agenda, month, week, day or resources. Use onSelect and onMove to request host changes. Pass expanded occurrences.
+Supply a date in YYYY-MM-DD format and events with id, title, date, time and resource. Set defaultView to agenda, month, week, day or resources. Use onSelect for details and onMove for date changes. Use onChange instead to handle time, range and resource changes. The callback receives the occurrence and the proposed replacement. The host decides whether to change one occurrence or a series.
+
+Use local calendar dates and 24-hour times. For multi-day events pass an inclusive endDate. For timed events pass endTime. The day and week views place overlapping events side by side. Set repeat to daily, weekly, monthly or yearly, until to an inclusive end date and except to an array of skipped dates. Pass expanded occurrences for more complex schedules.
 
 ## Keyboard
 
