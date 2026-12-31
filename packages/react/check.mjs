@@ -24,10 +24,10 @@ function report(file, line, message) {
 let layout,
   found = false;
 const shell =
-  /\.dm-(?:app-(?:shell|body|main|scroll|area|sidebar|header|switcher|banner)|sidebar[\w-]*|header-action|status-(?:bar|chip)|container)\b/;
-const own = /\.(?:[\w-]+-)?(?:app-?shell|workspace-shell|sidebar|app-header)\b/i;
+  /\.dm-(?:(?:app-)?(?:shell|body|main|scroll|area|sidebar|header|switcher|banner)|sidebar[\w-]*|header-action|status-(?:bar|chip)|container)\b/;
+const own = /\.(?:[\w-]+-)?(?:(?:app-?)?shell|sidebar|app-header)\b/i;
 const size =
-  /\b(?:(?:min-|max-)?(?:width|height|inline-size|block-size)|padding[\w-]*|margin[\w-]*|gap|font(?:-size)?|line-height|border-radius|grid-template-columns|flex-basis|--dm-(?:sidebar|shell|page)-[\w-]+)\s*:/;
+  /\b(?:(?:min-|max-)?(?:width|height|inline-size|block-size)|padding[\w-]*|margin[\w-]*|gap|font(?:-size)?|line-height|border-radius|grid-template-columns|flex-basis)\s*:|--dm-(?:sidebar|shell|page|header|container|status)-[\w-]+\s*:/;
 for (const file of files()) {
   const source = readFileSync(file, 'utf8');
   const lines = source.split('\n');
@@ -43,7 +43,7 @@ for (const file of files()) {
       if (/<AppShell\b/.test(clean) || ignore(0)) found = true;
     }
     for (const m of clean.matchAll(
-      /\b(?:function|class|const|let|var)\s+(?:\w*AppShell|\w*Sidebar|\w*LayoutShell|AppHeader|Shell)\b|className\s*=\s*["'](?:app-shell|sidebar|app-header)\b/g,
+      /\b(?:function|class|const|let|var)\s+(?:[A-Z]\w*Shell|\w*Sidebar|AppHeader|Shell)\b|className\s*=\s*["'](?:app-shell|sidebar|app-header)\b/g,
     ))
       issue(m.index, 'Use the package shell and navigation instead of defining a local shell.');
     const stack = [];
@@ -73,7 +73,7 @@ for (const file of files()) {
           rule.index + selector.search(/\S/),
           'Use AppShell, AppSidebar and AppHeader instead of local shell CSS.',
         );
-      if (shell.test(selector) || /--dm-(?:sidebar|shell|page)-/.test(body)) {
+      if (shell.test(selector) || body.includes('--dm-')) {
         for (const m of body.matchAll(new RegExp(size, 'g'))) {
           if (shell.test(selector) || m[0].startsWith('--dm-'))
             issue(rule.index + selector.length + 1 + m.index, 'Remove the shell size override ' + m[0]);
