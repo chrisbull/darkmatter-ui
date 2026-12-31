@@ -716,7 +716,13 @@ for (const [width, colorScheme] of [[1440, 'dark'], [320, 'light']]) {
     expect(empty.x - box.x).toBe(20);
     expect(empty.y - box.y).toBe(20);
     expect(empty.x).toBe(first.x);
-    if (width === 1440) expect(empty.x).toBe(header.x);
+    if (width === 1440) {
+      // The header belongs to the panel. Inbox rows start inside the page gutter.
+      const panel = await page.locator('.dm-app-scroll').boundingBox();
+      expect(header.x - panel.x).toBe(20);
+      expect(box.x - panel.x).toBe(28);
+      expect(empty.x - box.x).toBe(header.x - panel.x);
+    }
     expect(empty.x + empty.width).toBeLessThanOrEqual(box.x + box.width - 20);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   });
