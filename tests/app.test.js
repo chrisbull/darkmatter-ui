@@ -41,6 +41,8 @@ test('check reports shell copies, nested pages, missing rules and size overrides
     write('layout.tsx', 'function AppShell() {return <div/>}');
     write('page.tsx', '<Container>\n<Container />\n</Container>');
     write('site.css', '.dm-app-sidebar {\n width: 80px;\n}\n.dm-app-header {height:99px} /* dm-ignore */');
+    write('sizing.css', ':root { --dm-sidebar-width: 600px; }\n.dm-shell { padding: 10px }');
+    write('frame.tsx', 'export const DashboardShell = () => <aside/>;');
     const log = run();
     for (const issue of [
       'layout.tsx:1',
@@ -48,6 +50,9 @@ test('check reports shell copies, nested pages, missing rules and size overrides
       'darkmatter.md:1',
       'site.css:2',
       'site.css:4',
+      'sizing.css:1',
+      'sizing.css:2',
+      'frame.tsx:1',
       'Use AppShell',
     ])
       expect(log).toContain(issue);

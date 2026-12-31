@@ -119,3 +119,26 @@ test('skip, select, persist, resize and follow the device', async ({ page }) => 
   await expect(page.locator('.dm-app-sidebar')).toHaveCSS('width', '330px');
   await expect(page.getByRole('button', { name: 'Saved views' })).toHaveAttribute('aria-expanded', 'false');
 });
+
+test('crop from the keyboard and keep the image covering the viewport', async ({ page }) => {
+  await page.goto(process.env.DOCS_URL + '/docs/photo-cropper');
+  const box = page.locator('.dm-crop-frame');
+  await expect(box).toHaveCSS('width', '260px');
+  await page.getByLabel('Zoom', { exact: true }).press('End');
+  await box.press('ArrowRight');
+  await page.getByRole('button', { name: 'Save photo' }).click();
+  await expect(page.locator('.guide-stage output')).toHaveText('Crop 246, 120 · 120 × 120');
+  await box.press('ArrowLeft');
+  await expect(box.locator('img')).toHaveCSS('width', '1300px');
+});
+
+test('calendar shows recurring events and supports keyboard rescheduling', async ({ page }) => {
+  await page.goto(process.env.DOCS_URL + '/docs/event-calendar');
+  await page.getByRole('button', { name: 'Next', exact: true }).click();
+  await expect(page.locator('.dm-calendar-event')).toContainText('Trail survey');
+  await page.getByLabel('Calendar view').selectOption('week');
+  await expect(page.locator('.dm-calendar-timeline')).toHaveCount(7);
+  await page.getByLabel('Start Trail survey').fill('13:30');
+  await page.getByLabel('End Trail survey').fill('14:30');
+  await expect(page.locator('.guide-stage output')).toContainText('13:30–14:30');
+});
