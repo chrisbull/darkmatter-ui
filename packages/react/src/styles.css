@@ -744,7 +744,9 @@ select.dm-input { appearance: auto; }
 .dm-app-sidebar {display:flex;flex-direction:column;background:var(--dm-shell);height:100%;padding:0 12px 5px;min-height:0;flex:none}
 .dm-sidebar-frame[data-pinned=false] .dm-app-sidebar {position:absolute;top:32px;left:0;z-index:3;height:calc(100% + 4px);padding-block:9px;background:var(--dm-surface);border-radius:0 12px 12px 0;box-shadow:0 0 0 1px var(--dm-line),var(--dm-shadow)}
 .dm-sidebar-edge {position:absolute;inset:0;width:8px}
-.dm-sidebar-divider::before {background:none;inset:6px -3.5px 4px}
+.dm-divider.dm-sidebar-divider {width:7px;margin-inline:-3.5px;flex:none}
+.dm-divider.dm-sidebar-divider::before {background:none;inset:6px 0 4px}
+.dm-divider.dm-sidebar-divider:is(:focus-visible,:hover)::before {background:linear-gradient(var(--dm-focus),var(--dm-focus)) center/1px 100% no-repeat}
 .dm-sidebar-frame[data-pinned=false] .dm-sidebar-divider {position:absolute;top:45px;bottom:0;z-index:4}
 .dm-sidebar-show.dm-icon,.dm-sidebar-open.dm-icon {position:absolute;top:9px;left:17px;z-index:2;border-radius:50%}
 .dm-sidebar-show svg {width:14px;height:14px}

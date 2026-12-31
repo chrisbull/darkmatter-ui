@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useId, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import {
   Button,
   DropdownMenu as Menu,
@@ -181,6 +181,7 @@ function Frame({
   const root = useRef<HTMLDivElement>(null);
   const previous = useRef<HTMLElement | null>(null);
   const detailTrigger = useRef<HTMLElement | null>(null);
+  const mainId=useId();
   const size = useSidebarSize(storageKey ? `${storageKey}:${host.space.id}` : undefined);
   const [drawer, setDrawer] = useState(false);
   const [palette, setPalette] = useState(false);
@@ -483,7 +484,7 @@ function Frame({
         }
       }}
     >
-      <AppShell mainClassName="dmx-panel" sidebar={<Sidebar
+      <AppShell mainId={mainId} mainClassName="dmx-panel" sidebar={<Sidebar
         key={host.space.id}
         items={host.navigation}
         current={results === undefined ? host.current : ''}

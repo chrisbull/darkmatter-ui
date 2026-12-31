@@ -794,3 +794,10 @@
   .dmx-panel .dmx-header .dmx-modes {grid-column:span 2;justify-self:end;margin:0}
   .dmx-panel .dmx-header .dm-button {min-width:44px;min-height:44px}
 }
+/* Embedded workspaces can be narrow even on a wide screen. */
+.dmx-panel {container:workspace-panel / inline-size}
+@container workspace-panel (max-width:610px) {
+  .dmx-header .dm-button span {display:none}
+  .dmx-header .dm-button {padding:0;min-width:30px}
+  .dmx-header .dm-button[data-variant=primary] {padding:0;margin:0}
+}
