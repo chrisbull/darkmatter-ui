@@ -71,7 +71,7 @@ export function item(name, base) {
     ],
     registryDependencies: requires.map((id) => new URL(`${id}.json`, base).href),
     files: sources.map((file) => templates[name] ? {
-      path: 'registry/templates/' + file,
+      path: file === 'darkmatter.md' ? 'packages/react/darkmatter.md' : 'registry/templates/' + file,
       type: 'registry:file',
       target: templates[name][file],
       content: readFileSync(new URL(file === 'darkmatter.md' ? '../packages/react/darkmatter.md' : './templates/' + file, import.meta.url), 'utf8'),

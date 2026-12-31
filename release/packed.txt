@@ -1,8 +1,12 @@
 LICENSE
 NOTICES.md
 README.md
+check.mjs
+darkmatter.md
 dist/avatar.d.ts
 dist/avatar.js
+dist/cell.d.ts
+dist/cell.js
 dist/checkbox.d.ts
 dist/checkbox.js
 dist/choices.d.ts
@@ -21,6 +25,10 @@ dist/display.d.ts
 dist/display.js
 dist/dropdown-menu.d.ts
 dist/dropdown-menu.js
+dist/event-calendar.d.ts
+dist/event-calendar.js
+dist/feedback.d.ts
+dist/feedback.js
 dist/forms.d.ts
 dist/forms.js
 dist/hints.d.ts
@@ -31,6 +39,12 @@ dist/index.d.ts
 dist/index.js
 dist/inline-edit.d.ts
 dist/inline-edit.js
+dist/interactions.d.ts
+dist/interactions.js
+dist/navigation.d.ts
+dist/navigation.js
+dist/page.d.ts
+dist/page.js
 dist/panels.d.ts
 dist/panels.js
 dist/parts.d.ts
@@ -43,6 +57,8 @@ dist/selection-controls.d.ts
 dist/selection-controls.js
 dist/selection.d.ts
 dist/selection.js
+dist/shell.d.ts
+dist/shell.js
 dist/sidebar.d.ts
 dist/sidebar.js
 dist/split-pane.d.ts

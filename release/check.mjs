@@ -62,6 +62,19 @@ async function check() {
   payload(prefix + 'package.json', packageMetadata(origin));
   for (const item of index.items) {
     for (const file of item.files) {
+      if (file.path.startsWith('registry/templates/') || file.path === 'packages/react/darkmatter.md') {
+        const targets = {
+          'registry/templates/layout.tsx': 'app/layout.tsx',
+          'registry/templates/navigation.tsx': 'app/navigation.tsx',
+          'registry/templates/overview.tsx': 'app/page.tsx',
+          'registry/templates/list.tsx': 'app/list/page.tsx',
+          'registry/templates/detail.tsx': 'app/detail/page.tsx',
+          'registry/templates/settings.tsx': 'app/settings/page.tsx',
+          'packages/react/darkmatter.md': 'darkmatter.md',
+        };
+        requireSafe(targets[file.path] === file.target && file.content === source(file.path).toString());
+        continue;
+      }
       requireSafe(/^registry\/blocks\/[a-z-]+\.(?:tsx?|css|css\.d\.ts)$/.test(file.path));
       requireSafe(file.target === '@components/darkmatter/' + file.path.split('/').at(-1));
       requireSafe(file.content === source(file.path).toString());

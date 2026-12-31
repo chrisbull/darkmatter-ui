@@ -89,7 +89,7 @@ export function initialize(cwd, origin, directory = 'widgets', alias = false) {
   writeFileSync(join(cwd, 'postcss.config.mjs'), `export default {plugins:{'@tailwindcss/postcss':{}}};`);
   writeFileSync(
     join(cwd, 'next.config.mjs'),
-    `export default {experimental:{cpus:2},outputFileTracingRoot:import.meta.dirname};`,
+    `export default {experimental:{cpus:1},outputFileTracingRoot:import.meta.dirname};`,
   );
 }
 
