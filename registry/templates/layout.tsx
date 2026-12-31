@@ -13,8 +13,15 @@ export default async function Layout({ children }: { children: ReactNode }) {
     <html lang="en">
       <body style={{ margin: 0 }}>
         <Appearance initial={theme}>
-          <AppShell sidebar={<Navigation saved={saved} />} header={<PageBar />}
-            status={<StatusBar><StatusChip tone="success">Online</StatusChip></StatusBar>}>
+          <AppShell
+            sidebar={<Navigation saved={saved} />}
+            header={<PageBar />}
+            status={
+              <StatusBar>
+                <StatusChip tone="success">Online</StatusChip>
+              </StatusBar>
+            }
+          >
             {children}
           </AppShell>
         </Appearance>

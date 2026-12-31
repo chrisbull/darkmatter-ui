@@ -1,11 +1,22 @@
 'use client';
 import { type ReactNode } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { Home, List, Settings } from 'lucide-react';
 import {
-  AppHeader, AppSidebar, AppSwitcher, DropdownMenu, HeaderAction, SidebarFooter, SidebarGroup,
-  SidebarHeader, SidebarItem, ThemeProvider, ThemeToggle, type Theme,
+  NavSearch,
+  AppHeader,
+  AppSidebar,
+  AppSwitcher,
+  DropdownMenu,
+  HeaderAction,
+  SidebarFooter,
+  SidebarGroup,
+  SidebarHeader,
+  SidebarItem,
+  ThemeProvider,
+  ThemeToggle,
+  type Theme,
 } from '@darkmatter-ui/react';
 
 const name = 'Atlas';
@@ -20,23 +31,60 @@ function save(key: string, value: string) {
 }
 
 export function Appearance({ initial, children }: { initial: Theme; children: ReactNode }) {
-  return <ThemeProvider defaultTheme={initial} storageKey="dm:theme" onThemeChange={theme => save('dm-theme', theme)}>{children}</ThemeProvider>;
+  return (
+    <ThemeProvider
+      defaultTheme={initial}
+      storageKey="dm:theme"
+      onThemeChange={(theme) => save('dm-theme', theme)}
+    >
+      {children}
+    </ThemeProvider>
+  );
 }
 
 export function Navigation({ saved }: { saved?: string }) {
   const path = usePathname();
+  const router = useRouter();
   let initial = {};
-  try { if (saved) initial = JSON.parse(saved); } catch { /* Invalid cookie. */ }
+  try {
+    if (saved) initial = JSON.parse(saved);
+  } catch {
+    /* Invalid cookie. */
+  }
   return (
-    <AppSidebar initial={initial} onPreferencesChange={prefs => save('dm-sidebar', JSON.stringify(prefs))}
-      header={<SidebarHeader><AppSwitcher name={name}>
-        {links.map(link => <DropdownMenu.Item key={link.href} asChild><Link href={link.href}>{link.label}</Link></DropdownMenu.Item>)}
-      </AppSwitcher></SidebarHeader>}
-      footer={<SidebarFooter><ThemeToggle /></SidebarFooter>}>
+    <AppSidebar
+      initial={initial}
+      onPreferencesChange={(prefs) => save('dm-sidebar', JSON.stringify(prefs))}
+      header={
+        <SidebarHeader>
+          <AppSwitcher
+            name={name}
+            search={
+              <NavSearch
+                items={links.map(({ href, label }) => ({ id: href, label, run: () => router.push(href) }))}
+              />
+            }
+          >
+            {links.map((link) => (
+              <DropdownMenu.Item key={link.href} asChild>
+                <Link href={link.href}>{link.label}</Link>
+              </DropdownMenu.Item>
+            ))}
+          </AppSwitcher>
+        </SidebarHeader>
+      }
+      footer={
+        <SidebarFooter>
+          <ThemeToggle />
+        </SidebarFooter>
+      }
+    >
       <SidebarGroup label="Workspace">
-        {links.map(({href,label,icon:Icon}) => (
+        {links.map(({ href, label, icon: Icon }) => (
           <SidebarItem key={href} icon={<Icon aria-hidden />} asChild>
-            <Link href={href} aria-current={path === href ? 'page' : undefined}>{label}</Link>
+            <Link href={href} aria-current={path === href ? 'page' : undefined}>
+              {label}
+            </Link>
           </SidebarItem>
         ))}
       </SidebarGroup>
@@ -46,8 +94,17 @@ export function Navigation({ saved }: { saved?: string }) {
 
 export function PageBar() {
   const path = usePathname();
-  const active = links.find(link => link.href === path);
+  const active = links.find((link) => link.href === path);
   const Icon = active?.icon ?? List;
-  return <AppHeader title={active?.label ?? 'Details'} icon={<Icon aria-hidden />}
-    actions={<HeaderAction asChild><Link href="/settings">Preferences</Link></HeaderAction>} />;
+  return (
+    <AppHeader
+      title={active?.label ?? 'Details'}
+      icon={<Icon aria-hidden />}
+      actions={
+        <HeaderAction asChild>
+          <Link href="/settings">Preferences</Link>
+        </HeaderAction>
+      }
+    />
+  );
 }
