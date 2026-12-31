@@ -703,6 +703,8 @@ select.dm-input { appearance: auto; }
 @media(width < 768px) {
   .dm-app-scroll .dm-container {padding-block:12px 56px}
   .dm-section-card :is(a,button),.dm-stat {min-height:44px}
+  .dm-section-card > header > a,.dm-section-label a {display:inline-flex;align-items:center;margin-block:-12px}
+  .dm-list-item > a:nth-child(2) {min-width:44px;box-sizing:border-box;justify-content:center}
 }
 
 /* Application frame */
@@ -763,7 +765,7 @@ select.dm-input { appearance: auto; }
 .dm-sidebar-item .dm-badge {margin-left:auto;flex:none}
 .dm-sidebar-item:hover,.dm-app-switcher:is(:hover,[aria-expanded=true]) {background:var(--dm-nav-hover);color:light-dark(#1b1b1b,white)}
 .dm-sidebar-item[aria-current]:not([aria-current=false]) {background:light-dark(#e1e1e2,#232325);color:light-dark(#1b1b1b,white)}
-.dm-sidebar-header {container-type:inline-size;height:44px;gap:4px;margin-bottom:8px;flex:none}
+.dm-sidebar-header {width:100%;container-type:inline-size;height:44px;gap:4px;margin-bottom:8px;flex:none}
 .dm-sidebar-footer {margin-top:auto;flex:none;flex-wrap:wrap;gap:2px}
 .dm-app-switcher {height:28px;padding:0 5px;margin-right:auto;border-radius:8px;letter-spacing:-.2px}
 .dm-app-switcher > svg {color:light-dark(#5c5c5e,#929294);flex:none;stroke-width:2.5;margin-left:3px}
@@ -789,7 +791,7 @@ select.dm-input { appearance: auto; }
   .dm-app-header {padding:0 10px}
   .dm-app-body:has(.dm-sidebar-frame) .dm-app-header {padding-left:45px}
   .dm-app-body:has(.dm-sidebar-frame) .dm-app-header>svg:first-child {display:block}
-  .dm-sidebar-open.dm-icon,.dm-app-header .dm-header-action,.dm-sidebar-drawer :is(a,button),.dm-app-options .dm-menu-item,.dm-theme-toggle.dm-icon {min-height:44px;min-width:44px}
+  .dm-sidebar-open.dm-icon,.dm-app-header .dm-header-action,.dm-sidebar-drawer .dm-app-sidebar :is(a,button),.dm-app-options .dm-menu-item,.dm-theme-toggle.dm-icon {min-height:44px;min-width:44px}
   .dm-sidebar-drawer .dm-sidebar-item {height:44px;gap:8px;padding-inline:7px}
 }
 @media (forced-colors:active) {
@@ -848,3 +850,7 @@ select.dm-input { appearance: auto; }
 .dm-calendar-period > * {background:var(--dm-panel);padding:10px;margin:0;min-width:0;overflow-wrap:anywhere}
 .dm-calendar-event {margin-top:6px;padding:6px;border-radius:6px;background:var(--dm-hover)}
 .dm-calendar-event input {display:block;max-width:100%}
+
+@media(pointer:coarse) {
+  .dm-theme-toggle.dm-icon,.dm-sidebar-header .dm-icon,.dm-sidebar-label > .dm-icon,.dm-sidebar-header a {min-width:44px;min-height:44px}
+}

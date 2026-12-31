@@ -783,3 +783,14 @@
 .dmx-panel .dm-app-scroll {display:flex;flex-direction:column}
 .dmx-pin {margin-left:auto}
 @media (width < 768px) {.dmx-pin {display:none}}
+
+/* At phone widths the view controls occupy a toolbar below the title. */
+@media (width < 440px) {
+  .dmx-panel .dmx-header:has(.dmx-modes) {
+    display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:44px 44px;
+    gap:0;margin-bottom:44px;
+  }
+  .dmx-panel .dmx-header h1 {grid-column:span 2}
+  .dmx-panel .dmx-header .dmx-modes {grid-column:span 2;justify-self:end;margin:0}
+  .dmx-panel .dmx-header .dm-button {min-width:44px;min-height:44px}
+}
