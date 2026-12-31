@@ -6,8 +6,8 @@ type Bounds = { min: number; max: number; initial: number; collapse?: number };
 export function clampWidth(value: number, { min, max }: Bounds) {
   return Math.max(min, Math.min(max, Math.round(value)));
 }
-type Preferences = { width: number; pinned: boolean; folded: string[] };
-export function readSidebar(raw: string | null): Preferences {
+export type SidebarPreferences = { width: number; pinned: boolean; folded: string[] };
+export function readSidebar(raw: string | null): SidebarPreferences {
   try {
     const { width, pinned, folded } = JSON.parse(raw ?? '{}');
     if (
@@ -102,9 +102,11 @@ export function usePaneResize(
   };
 }
 
-export function useSidebarSize(storageKey?: string) {
-  const [saved, setSaved] = useState(() => ({ key: storageKey, prefs: readSidebar(null) }));
+export function useSidebarSize(storageKey?: string, initial?: Partial<SidebarPreferences>, onChange?: (prefs:SidebarPreferences)=>void) {
+  const defaults = () => readSidebar(JSON.stringify({...readSidebar(null),...initial}));
+  const [saved, setSaved] = useState(() => ({ key: storageKey, prefs: defaults() }));
   useEffect(() => {
+    if (initial) return;
     let raw = null;
     try {
       if (storageKey) raw = localStorage.getItem(storageKey);
@@ -113,10 +115,11 @@ export function useSidebarSize(storageKey?: string) {
     }
     setSaved({ key: storageKey, prefs: readSidebar(raw) });
   }, [storageKey]);
-  const prefs = saved.key === storageKey ? saved.prefs : readSidebar(null);
-  function update(patch: Partial<Preferences>) {
+  const prefs = saved.key === storageKey ? saved.prefs : defaults();
+  function update(patch: Partial<SidebarPreferences>) {
     const next = { ...prefs, ...patch };
     setSaved({ key: storageKey, prefs: next });
+    onChange?.(next);
     try {
       if (storageKey) localStorage.setItem(storageKey, JSON.stringify(next));
     } catch {

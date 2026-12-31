@@ -24,3 +24,6 @@ export * from './dates.js';
 export * from './panels.js';
 export * from './hints.js';
 export * from './page.js';
+export * from './shell.js';
+export * from './navigation.js';
+export type { SidebarPreferences } from './sidebar.js';
