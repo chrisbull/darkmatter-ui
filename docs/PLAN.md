@@ -2,7 +2,7 @@
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [x]`) syntax for tracking.
 
-**Goal:** Deliver 60 reusable controls, `ThemeProvider` and 14 editable SaaS and admin blocks. Prove the workspace works before expanding the catalog.
+**Goal:** Deliver 61 reusable controls, `ThemeProvider` and 14 editable SaaS and admin blocks. Prove the workspace works before expanding the catalog.
 **Architecture:** `packages/react` owns controls, hooks and styles. `registry/blocks` owns editable layouts; `apps/docs` demonstrates both without duplicating them.
 **Tech Stack:** React 19, TypeScript, Radix, Lucide, Next.js 16 App Router, Tailwind 4, Fumadocs, pnpm and Turborepo.
 **Spec:** [Darkmatter UI v1 design](superpowers/specs/2026-12-19-darkmatter-ui-design.md) · The inventory and behavior checks define scope.
@@ -41,7 +41,7 @@
 ### Task 4: Generalize record workflows
 - [x] Add `view-toolbar` and `data-table`. Verify nested filters, saved views, configurable columns, server paging and page-only selection. Retry only failed IDs after a partial bulk update.
 - [x] Add `record-composer` and `record-inspector` to both issue views. Test expansion, nested label creation, failed save and retry, child records and focus restoration.
-- [x] Complete the 50 foundations and 10 product controls. Give every export a working example, typed props and keyboard guidance in `apps/docs`.
+- [x] Complete the 51 foundations and 10 product controls. Give every export a working example, typed props and keyboard guidance in `apps/docs`.
 
 ### Task 5: Add optional admin screens
 - [x] Build `workspace-setup` and `settings`. Test a rejected slug, unsaved edits, notification preferences, labels and workflow statuses.
@@ -49,6 +49,6 @@
 
 ### Task 6: Verify the installed product
 - [x] Generate `registry.json` item payloads. Install all 14 blocks independently via URL and alias; repeat with custom paths and confirm a patched package leaves an edited sidebar byte-for-byte unchanged.
-- [x] Run `pnpm turbo run lint typecheck test build` and `pnpm exec playwright test`. Require clean builds, 60 working exports and no duplicate dependencies or hydration warnings.
+- [x] Run `pnpm turbo run lint typecheck test build` and `pnpm exec playwright test`. Require clean builds, 61 working exports and no duplicate dependencies or hydration warnings.
 - [ ] Check WCAG 2.2 AA, keyboard and screen-reader use, reduced motion and both themes at 375, 1024 and 1440 px. Document compatibility, upgrades and remaining limitations.
 - [ ] Obtain Codex review before merging to `main`. Inspect licenses, history, packed files and registry output; stop before public GitHub, npm or site publication.

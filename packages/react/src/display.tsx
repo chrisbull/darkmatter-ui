@@ -6,6 +6,9 @@ export function Link({ className, ...props }: ComponentProps<'a'>) {
 export function Breadcrumb({ className, ...props }: ComponentProps<'nav'>) {
   return <nav aria-label="Breadcrumb" {...props} className={part('cluster', className)} />;
 }
+export function Container({ className, ...props }: ComponentProps<'div'>) {
+  return <div {...props} className={part('container', className)} />;
+}
 export function Card({ className, ...props }: ComponentProps<'div'>) {
   return <div {...props} className={part('card', className)} />;
 }

@@ -62,7 +62,7 @@ export default function Resources() {
   }));
   return (
     <ThemeProvider className="dm-ui">
-      <main style={{ padding: 12, minHeight: '100dvh' }}>
+      <main className="dm-container" style={{ paddingBlock: 12, minHeight: '100dvh' }}>
         <h1>Resources</h1>
         <DataTable
           label="Resources"

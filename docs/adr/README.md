@@ -19,3 +19,4 @@ Each record has four parts:
 - [0008. Keep every deployable app under `apps/`](0008-apps-layout.md)
 - [0009. Make the repository public from one fresh commit](0009-public-repository.md)
 - [0010. Publish only the controls package to npm](0010-npm-controls.md)
+- [0011. Use one page container](0011-page-container.md)

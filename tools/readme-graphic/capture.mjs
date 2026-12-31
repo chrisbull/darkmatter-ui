@@ -105,7 +105,7 @@ function layer(scheme, name, art, title) {
   return `<div class="layer ${scheme}" style="background:${c.page};color:${c.text}">
     <canvas width="${at.width * 2}" height="${at.height * 2}"></canvas>
     <div class="bar" style="${at.bar}"><i style="--ink:${c.text};--cut:${c.page}"></i><b>Darkmatter UI</b>
-      <span style="color:${c.soft}">React · 60 controls · 14 blocks</span></div>
+      <span style="color:${c.soft}">React · 61 controls · 14 blocks</span></div>
     <div class="headline" style="${at.headline}">${title}</div>
     ${image(art.board[name], at.window.at, at.window.size[0], 12, `0 0 0 1px ${c.stroke},`)}
     ${image(art.palette, at.palette, 560, 10)}

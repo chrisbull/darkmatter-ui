@@ -23,7 +23,7 @@ export function Checks() {
       }}
     >
       <div className="pin">
-        <div className="wrap in">
+        <div className="dm-container in">
           <h2>Checked twelve ways, down to the pixel.</h2>
           <div className="mx" ref={tiles}>
             {checks.map(({ browser, size, theme }) => (

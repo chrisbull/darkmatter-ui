@@ -6,7 +6,7 @@ import { Workspace } from './workspace'
 function HeroContent({ copy = false }: { copy?: boolean }) {
   const headline = 'Every screen, in light and in dark.'
   return (
-    <div className="wrap">
+    <div className="dm-container">
       <nav className="bar" aria-label={copy ? undefined : 'Main'}>
         <Logo />
         <a className="x" href="#controls">
@@ -24,7 +24,7 @@ function HeroContent({ copy = false }: { copy?: boolean }) {
         {copy ? <div className="h1">{headline}</div> : <h1>{headline}</h1>}
         <div className="rw2">
           <p className="lead">
-            A React kit for apps people use all day. 60 controls and 14 whole blocks, drawn together so they match.
+            A React kit for apps people use all day. 61 controls and 14 whole blocks, drawn together so they match.
           </p>
           <div className="acts">
             <a className="btn" href="#install">

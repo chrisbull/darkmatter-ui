@@ -7,11 +7,17 @@
   <img src=".github/readme-wide-light.png" alt="Darkmatter UI: an issue board, command menu, date picker and issue inspector, with a round lens showing the same screen in the opposite theme.">
 </picture>
 
-A React kit with [60 shared controls](packages/react/README.md) and 14 editable [workspace and admin blocks](registry/blocks). The local app opens on a working issue list. Switch to Board, read the inbox or follow **Docs** for installation. All records are fictional and reset on reload. No account, database or sibling checkout is required.
+A React kit with [61 shared controls](packages/react/README.md) and 14 editable [workspace and admin blocks](registry/blocks). The local app opens on a working issue list. Switch to Board, read the inbox or follow **Docs** for installation. All records are fictional and reset on reload. No account, database or sibling checkout is required.
 
-Released under the [MIT license](LICENSE). The controls are on npm as [`@darkmatter-ui/react`](https://www.npmjs.com/package/@darkmatter-ui/react): `npm install @darkmatter-ui/react`. The blocks install from the local app.
+Released under the [MIT license](LICENSE). The npm 0.1.0 release includes 60 controls. Install it as [`@darkmatter-ui/react`](https://www.npmjs.com/package/@darkmatter-ui/react): `npm install @darkmatter-ui/react`. The blocks install from the local app.
 
 The workspace and catalog share a theme. In dark mode, the navigation is darker than the canvas, panels are raised, and primary actions use a deeper violet than links and focus rings.
+
+## Page layout
+
+Use exactly one [Container](apps/docs/content/docs/container.mdx) for every page. It centers content up to 1240px wide with a responsive gutter on each side. Use `<main className="dm-container">` on an existing wrapper. Never nest containers, set custom page max-widths or add page side padding. The host wraps editable blocks and owns vertical spacing.
+
+Full-window shells such as the Workspace at `/` and `/preview/[id]` stay full width. The local build includes Container. It ships on npm with the next release. See the [guide and CSS fallback for 0.1.0](http://127.0.0.1:3040/docs/container).
 
 ## Run dev locally
 

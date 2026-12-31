@@ -36,6 +36,7 @@ export const examples = {
   separator: ['hr.dm-rule', 'label:has-text("Roads") [role=switch]'],
   collapsible: ['.dm-disclosure button[aria-expanded=false]:has-text("Coordinates")'],
   accordion: ['.dm-accordion button:has-text("North trail")', 'button:has-text("South trail")'],
+  container: ['h2:text-is("Projects")', 'p:text-is("Your shared projects appear here.")'],
   'aspect-ratio': ['.dm-ratio:has-text("2:1")', 'button:has-text("Change crop")'],
   'split-pane': ['.dm-split strong:has-text("Routes")', 'button:has-text("Switch pane")'],
   avatar: ['.dm-avatar[role=img][aria-label="River Lee"]:has-text("RL")'],

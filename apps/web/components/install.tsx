@@ -5,7 +5,7 @@ import { CopyButton } from './copy-button'
 export function Install() {
   return (
     <section className="pad" id="install" style={{ background: '#09090a' }}>
-      <div className="wrap ins">
+      <div className="dm-container ins">
         <div>
           <h2>In your app with one line.</h2>
           <p className="lead">

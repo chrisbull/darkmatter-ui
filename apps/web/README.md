@@ -4,6 +4,10 @@ The public home page for Darkmatter UI: one page, built with Next.js 16, React 1
 
 The site does not install the kit. The kit's registry is local, so a hosted build could not reach it. The controls and app screens here are drawn with the site's own CSS.
 
+## Page layout
+
+Use `dm-container` on each section's inner wrapper and on the not-found page. Never nest wrappers. The page tokens and width rule in `app/base.css` mirror the React stylesheet so the site stays independent. The root catalog test checks both copies.
+
 ## Run it
 
 Use the Node.js and pnpm versions in the [main README](../../README.md#run-dev-locally). From the repo root:

@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { readFileSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { blocks } from '../registry/items.mjs';
 
 const inventory = readFileSync('fixtures/react/inventory.mjs', 'utf8');
@@ -9,7 +9,7 @@ const controls = [...inventory.matchAll(/const (?:foundations|product) = `([^`]+
 const slug = (name) => name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
 
 test('one guide per installed family and editable block plus quick start', () => {
-  expect(controls).toHaveLength(60);
+  expect(controls).toHaveLength(61);
   const expected = ['index', ...controls.map(slug), ...blocks];
   expect(readdirSync('apps/docs/content/docs').sort()).toEqual(expected.map((id) => `${id}.mdx`).sort());
   for (const id of expected) {
@@ -52,11 +52,29 @@ test('each hook has typed parameters and a return shape in a guide', () => {
   }
 });
 
-test('all copied pages include a theme boundary and take no props', async () => {
+test('copied pages take no props, include a theme and use one container outside shells', async () => {
   const { snippet } = await import('../apps/docs/snippet.mjs');
   for (const file of readdirSync('apps/docs/examples')) {
     const code = snippet(readFileSync('apps/docs/examples/' + file, 'utf8'));
+    const shell = ['workspace.tsx', 'sidebar.tsx'].includes(file);
+    expect(code.match(/<Container>/g) ?? [], file).toHaveLength(shell ? 0 : 1);
     expect(code, file).toMatch(/<ThemeProvider[ >]/);
     expect(code, file).toMatch(/export default function \w+\(\)/);
+  }
+});
+
+// The source-only review copy excludes apps/web.
+test.skipIf(!existsSync('apps/web'))('website and package share the page geometry', () => {
+  for (const path of [
+    'packages/react/src/styles.css',
+    'apps/web/app/base.css',
+    'apps/docs/content/docs/container.mdx',
+  ]) {
+    const css = readFileSync(path, 'utf8').replace(/\s/g, '');
+    expect(css.match(/--dm-page-width:[^;}]+/g), path).toEqual(['--dm-page-width:1240px']);
+    expect(css.match(/--dm-page-gutter:[^;}]+/g), path).toEqual(['--dm-page-gutter:clamp(20px,4vw,60px)']);
+    expect(css, path).toContain(
+      '.dm-container{box-sizing:border-box;width:min(var(--dm-page-width),100%-2*var(--dm-page-gutter));margin-inline:auto;}',
+    );
   }
 });

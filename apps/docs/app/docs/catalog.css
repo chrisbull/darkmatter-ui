@@ -138,14 +138,12 @@
   outline: none;
 }
 .guide > main > article {
-  margin: auto;
-  padding: 36px clamp(16px, 4vw, 64px) 72px;
-  max-width: 1190px;
+  padding-block: 36px 72px;
   overflow-wrap: anywhere;
 }
-.guide > main > article > * {
+.guide > main > article > :is(p, ul, h1, h2, h3, h4, h5, h6, details),
+.guide-reference > :is(p, ul, h1, h2, h3, h4, h5, h6, details) {
   max-width: 760px;
-  margin-inline: auto;
 }
 .guide > main > article > .guide-group,
 .guide-caption,
@@ -207,9 +205,6 @@
 .guide > main > article > .guide-demo {
   margin-top: 22px;
 }
-.guide .guide-wide > .guide-demo {
-  max-width: none;
-}
 .guide-caption,
 .guide-code > div {
   min-height: 36px;
@@ -242,6 +237,10 @@
   height: clamp(420px, 65dvh, 720px);
   border: 0;
 }
+.guide-demo[data-example='container'] .guide-stage {
+  display: grid;
+  justify-content: stretch;
+}
 .guide-demo[data-example='split-pane'] .guide-stage > div {
   width: 100%;
   display: flex;
@@ -263,6 +262,7 @@
 .guide-wide .guide-stage .dmx-board {
   flex-wrap: wrap;
 }
+.guide-reference pre,
 .guide-code pre {
   white-space: pre;
   overflow: auto;

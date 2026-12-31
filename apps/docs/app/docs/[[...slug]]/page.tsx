@@ -38,7 +38,7 @@ export default async function Page({ params }: Props) {
   const code = snippet(readFileSync(join(process.cwd(), 'examples', id + '.tsx'), 'utf8'));
   const standalone = id === 'workspace' || id === 'sidebar';
   return (
-    <article className={block ? 'guide-wide' : ''}>
+    <article className={block ? 'dm-container guide-wide' : 'dm-container'}>
       <div className="guide-group">{group}</div>
       <h1>{title}</h1>
       <p>{description}</p>
@@ -97,8 +97,14 @@ export default async function Page({ params }: Props) {
       <p>
         {block
           ? 'Paste into app/page.tsx. Adjust ../components/darkmatter if you use a custom components directory.'
-          : 'Use this component in a TSX file after loading the styles.'}
+          : 'Paste into app/page.tsx after loading the styles.'}
       </p>
+      {!standalone && (
+        <p>
+          This page uses the local build. Container ships in the next release. For npm 0.1.0,
+          use the <a href="/docs/container">page layout fallback</a>.
+        </p>
+      )}
       <Code label="Example TSX" text={code} />
       <h2>Dependencies</h2>
       <p>
@@ -128,7 +134,7 @@ export default async function Page({ params }: Props) {
       {!block && (
         <details>
           <summary>
-            Included with {controls.name} {controls.version}
+            Included with the local build of {controls.name} {controls.version}
           </summary>
           <ul>
             {Object.entries(controls.dependencies).map(([name, v]) => (

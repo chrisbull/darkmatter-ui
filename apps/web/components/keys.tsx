@@ -73,7 +73,7 @@ export function Keys() {
 
   return (
     <section className="pad keys" id="keys">
-      <div className="wrap">
+      <div className="dm-container">
         <div className="two">
           <h2>Your hands stay on the keys.</h2>
           <div>

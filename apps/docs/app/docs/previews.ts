@@ -29,6 +29,7 @@ import Breadcrumb from '../../examples/breadcrumb';
 import Pagination from '../../examples/pagination';
 import Tabs from '../../examples/tabs';
 import Link from '../../examples/link';
+import Container from '../../examples/container';
 import Card from '../../examples/card';
 import ScrollArea from '../../examples/scroll-area';
 import Separator from '../../examples/separator';
@@ -105,6 +106,7 @@ export const previews: Record<string, React.ComponentType> = {
   pagination: Pagination,
   tabs: Tabs,
   link: Link,
+  container: Container,
   card: Card,
   'scroll-area': ScrollArea,
   separator: Separator,

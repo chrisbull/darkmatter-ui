@@ -41,7 +41,7 @@ export function Board() {
   return (
     <Scene className="morph" stillAt={STILL_AT} onProgress={onProgress}>
       <div className="pin">
-        <div className="wrap in">
+        <div className="dm-container in">
           <div className="cs" ref={captions}>
             {boardSteps.map((step) => (
               <div className="cc" key={step.title}>

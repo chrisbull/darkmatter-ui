@@ -26,26 +26,26 @@ One owner for each piece of code. The npm package owns shared behavior, controls
 
 ### 1. As a developer, I can use the controls without adopting the whole workspace.
 
-One public package, **`@darkmatter-ui/react`**. Proposed v1: **60 component families** (50 foundations and 10 product controls) plus `ThemeProvider`. The **14 editable registry blocks** are separate. Target signed-in SaaS and admin work, not marketing pages. Variants, compound parts, providers and hooks do not inflate the count. The original 13 remain the first milestone: Button, IconButton, Input, Checkbox, Avatar, Badge, Kbd, Skeleton, Tooltip, DropdownMenu, Popover, Dialog and Tabs.
+One public package, **`@darkmatter-ui/react`**. Proposed v1: **61 component families** (51 foundations and 10 product controls) plus `ThemeProvider`. The **14 editable registry blocks** are separate. Target signed-in SaaS and admin work, not marketing pages. Variants, compound parts, providers and hooks do not inflate the count. The original 13 remain the first milestone: Button, IconButton, Input, Checkbox, Avatar, Badge, Kbd, Skeleton, Tooltip, DropdownMenu, Popover, Dialog and Tabs.
 
 #### Component inventory
 
 Read left to right: extract the existing work before filling gaps. The middle column keeps our own wrappers and behavior where rights permit but replaces the restricted dependency. The last column names missing families, not instructions to rebuild their underlying primitives.
 
-| Purpose | Adapt existing work (19) | Replace motion dependency (15) | Add or compose (16) |
+| Purpose | Adapt existing work (19) | Replace motion dependency (15) | Add or compose (17) |
 | --- | --- | --- | --- |
 | Actions | Button, IconButton | Toggle, ToggleGroup | ButtonGroup |
 | Text and forms | Input, Label, Textarea | — | Field, InputGroup, InputOTP, NumberInput |
 | Selection | — | Checkbox, RadioGroup, Select, Switch | Combobox, Slider |
 | Dates | Calendar | — | DatePicker |
 | Navigation | Breadcrumb, Pagination | Tabs | Link |
-| Layout | Card, ScrollArea, Separator | Collapsible | Accordion, AspectRatio |
+| Layout | Card, ScrollArea, Separator | Collapsible | Accordion, AspectRatio, Container |
 | Data display | Avatar, Badge, Kbd, Table | — | Typography |
 | Feedback | Alert, Empty, Skeleton, Spinner | Progress | Toast |
 | Menus and hints | — | DropdownMenu, Popover, Tooltip | ContextMenu, HoverCard |
 | Dialogs and panels | — | AlertDialog, Dialog, Sheet | Drawer |
 
-**Source mapping.** The table covers the first 50 families. Of 34 existing UI files, 33 map to npm families and the remaining Sidebar maps to the editable `sidebar` block. IconButton adapts the existing toolbar's accessible naming and tooltip behavior alongside Button; it is not a separate existing UI file. The 16 additions and the product controls below have no dedicated file in that inventory. Check the existing pipeline's grouped rows, saved views, filters and batch selection, the sidebar divider and the inbox before introducing new code.
+**Source mapping.** The table covers the first 51 families. Of 34 existing UI files, 33 map to npm families and the remaining Sidebar maps to the editable `sidebar` block. IconButton adapts the existing toolbar's accessible naming and tooltip behavior alongside Button; it is not a separate existing UI file. The 17 additions and the product controls below have no dedicated file in that inventory. Check the existing pipeline's grouped rows, saved views, filters and batch selection, the sidebar divider and the inbox before introducing new code.
 
 **How the additions should work**
 
@@ -164,7 +164,7 @@ Build privately first. Target MIT for eligible original work, preserving all req
 
 ## Acceptance criteria
 
-Test the installed result, not just the monorepo preview. The primary acceptance environment is a clean consumer using the packed package and generated registry served locally. For each of the 60 named families, verify its public import, rendered example in both themes, accessible semantics and applicable keyboard, focus, disabled and error states. Test composed controls through their public behavior, including pasting a complete code, selecting a date without a pointer and dismissing nested panels. A missing export or placeholder preview is a release blocker. No public releases or real customer data for testing.
+Test the installed result, not just the monorepo preview. The primary acceptance environment is a clean consumer using the packed package and generated registry served locally. For each of the 61 named families, verify its public import, rendered example in both themes, accessible semantics and applicable keyboard, focus, disabled and error states. Test composed controls through their public behavior, including pasting a complete code, selecting a date without a pointer and dismissing nested panels. A missing export or placeholder preview is a release blocker. No public releases or real customer data for testing.
 
 1. **Install:** A clean React 19 fixture renders controls with the stylesheet and no Tailwind or Next dependency. Clean Next.js fixtures install each block and the aggregate using the real shadcn CLI and a local package source. Test alias and direct URL paths, custom component directories, repeat installation and a pre-existing edited file. No unresolved imports, duplicate controls, hydration warnings or unrelated changes.
 2. **Use:** With the keyboard alone, collapse and resize navigation, find a sample issue, change its status, verify its new column, open an inbox item and return. Check focus restoration, canceling a drag, blocked storage, out-of-order search, no results, custom statuses, error recovery and two independent workspaces. A second host fixture supplies different data and navigation without changing package code.

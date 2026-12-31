@@ -25,13 +25,19 @@ export const withNext = (ready) => withConsumer(async (cwd, { server, origin, it
   for (const file of readdirSync(directory)) {
     const route = join(cwd, 'app', 'examples', file.replace('.tsx', ''));
     mkdirSync(route, { recursive: true });
-    const source = snippet(readFileSync(join(directory, file), 'utf8'), '../../widgets');
+    const example = readFileSync(join(directory, file), 'utf8');
+    // The combined records page owns one container, so compose the raw examples there.
+    if (file === 'record-composer.tsx' || file === 'record-inspector.tsx') {
+      writeFileSync(join(cwd, 'app/records', file),
+        example.replaceAll('../../../registry/blocks/', '../../widgets/darkmatter/'));
+    }
+    const source = snippet(example, '../../widgets');
     writeFileSync(join(route, 'page.tsx'), source);
   }
   const records = readFileSync(join(root, 'apps/docs/app/docs/records.tsx'), 'utf8');
   writeFileSync(
     join(cwd, 'app/records/page.tsx'),
-    records.replace(/\.\.\/\.\.\/examples\/([a-z-]+)/g, '../examples/$1/page'),
+    records.replaceAll('../../examples/', './'),
   );
   mkdirSync(join(cwd, 'app/record-host'), { recursive: true });
   copyFileSync(join(fixture, 'record-host.tsx'), join(cwd, 'app/record-host/page.tsx'));

@@ -9,11 +9,11 @@ export function End() {
     <>
       <Scene className="end" through stillAt={STILL_AT} style={{ '--p': STILL_AT } as CSSProperties}>
         <div className="ball" aria-hidden="true" />
-        <div className="wrap">
+        <div className="dm-container">
           <h2>Looks right with the lights off.</h2>
         </div>
       </Scene>
-      <div className="wrap ea" style={{ paddingTop: 40 }}>
+      <div className="dm-container ea" style={{ paddingTop: 40 }}>
         <div className="acts">
           <a className="btn" href="#install">
             Install a block

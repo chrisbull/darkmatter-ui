@@ -6,6 +6,6 @@ export const site = {
   name: 'Darkmatter UI',
   title: 'Darkmatter UI: every screen, in light and in dark',
   description:
-    'A React kit for apps people use all day. 60 controls and 14 whole blocks, drawn together so they match.',
+    'A React kit for apps people use all day. 61 controls and 14 whole blocks, drawn together so they match.',
   url: host.replace(/\/$/, ''),
 }

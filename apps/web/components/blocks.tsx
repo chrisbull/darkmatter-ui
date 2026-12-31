@@ -3,7 +3,7 @@ import { blocks } from '@/lib/content'
 export function Blocks() {
   return (
     <section className="pad blk lt" id="blocks">
-      <div className="wrap">
+      <div className="dm-container">
         <h2>Fourteen blocks you own.</h2>
         <p className="lead">
           A block is a whole screen or a big piece of one. It copies into your project as plain source, so you can change

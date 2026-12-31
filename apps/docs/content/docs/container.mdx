@@ -1,0 +1,38 @@
+---
+title: Container
+description: "Give every page the same centered content width and responsive side gutters."
+---
+
+Every new page uses exactly one `Container`. Put the title, text and blocks inside it. Never nest containers or set custom page max-widths or side padding. The host page owns the container. Editable blocks fill the space it gives them.
+
+Full-window app shells are the only exception. The Workspace demo at `/` and the isolated shells at `/preview/[id]` use the whole window.
+
+This guide's article is the live container. Resize the window to see how the preview frame and code block stay aligned. Content stops growing at 1240px. Each side keeps at least `clamp(20px, 4vw, 60px)` free. The page controls vertical spacing.
+
+## Next.js
+
+Import `@darkmatter-ui/react/styles.css` once in `app/layout.tsx`. Copy the complete Example TSX below into `app/page.tsx`. To keep a semantic wrapper, use `<main className="dm-container">` in place of the div.
+
+## Fallback for npm 0.1.0
+
+`Container` and its CSS ship in the next release. On npm 0.1.0, remove the Container import, replace its tags with `<div className="dm-container">` and `</div>`, and add this to your global stylesheet. Remove the fallback when you upgrade.
+
+```css
+:root {
+  --dm-page-width: 1240px;
+  --dm-page-gutter: clamp(20px, 4vw, 60px);
+}
+.dm-container {
+  box-sizing: border-box;
+  width: min(var(--dm-page-width), 100% - 2 * var(--dm-page-gutter));
+  margin-inline: auto;
+}
+```
+
+## Keyboard
+
+The container adds no tab stop. Tab follows the controls inside it in document order.
+
+## Props
+
+Accepts `React.ComponentProps<'div'>`, including `children`, `className` and `ref`. There are no size variants.

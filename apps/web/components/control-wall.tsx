@@ -8,10 +8,10 @@ export function ControlWall() {
   const [theme, setTheme] = useState<'lt' | 'dk'>('dk')
   return (
     <section className="pad" id="controls">
-      <div className="wrap">
+      <div className="dm-container">
         <div className="wallh">
           <h2>
-            Sixty controls.
+            Sixty-one controls.
             <br />
             Try a few.
           </h2>

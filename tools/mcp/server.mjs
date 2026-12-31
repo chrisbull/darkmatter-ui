@@ -28,6 +28,7 @@ for (const [group, ids] of Object.entries(groups)) {
   }
 }
 
+const layout = 'Use one Container per ordinary page. Full-window shells stay full width. Container is in the local build and ships in the next release. For npm 0.1.0 see the container guide for fallback CSS.';
 const origin = `http://127.0.0.1:${app.port}`;
 function installation({ id, kind }) {
   const block = kind === 'block';
@@ -36,6 +37,7 @@ function installation({ id, kind }) {
     : `pnpm add ${controls.name}@${controls.version}`;
   return [
     'Use React 19 and TypeScript. Keep pnpm dev running in the kit checkout on this machine.',
+    layout,
     block ? 'Initialize shadcn in a Next.js 16 App Router project with Tailwind 4 and components.json.' : '',
     `Add to the consuming project’s .npmrc:\n@darkmatter-ui:registry=${origin}/local-npm/`,
     `Run in the consuming project:\n${command}`,
@@ -73,8 +75,8 @@ lookup('get_component', 'Read a guide and copyable app/page.tsx example by exact
   ({ summary, guide, example }) => {
     const usage = summary.kind === 'block'
       ? 'Paste into app/page.tsx. Adjust ../components/darkmatter if you use a custom components directory. For widgets, use ../widgets/darkmatter.'
-      : 'Use this component in a TSX file after loading the styles.';
-    return `${guide}\n## app/page.tsx\n\n${usage}\n\n\`\`\`tsx\n${example}\n\`\`\``;
+      : 'Paste into app/page.tsx after loading the styles.';
+    return `${guide}\n## app/page.tsx\n\n${layout}\n\n${usage}\n\n\`\`\`tsx\n${example}\n\`\`\``;
   });
 lookup('get_installation', 'Show local installation instructions by exact catalog ID. Runs nothing.',
   ({ summary }) => installation(summary));

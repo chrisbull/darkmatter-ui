@@ -68,7 +68,7 @@ export default function Page() {
   }, []);
   const scope = { workspaceKey, state, onRetry: run };
   return (
-    <ThemeProvider className="dm-ui">
+    <ThemeProvider className="dm-ui dm-container">
       <button onClick={() => setReadOnly(true)}>Read only</button>
       <button onClick={() => change('identity')}>Switch identity</button>
       <button onClick={() => request.current?.reject()}>Reject</button>

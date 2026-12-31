@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added Container, the 61st React control, and the equivalent `dm-container` class. Guides, copyable pages and website sections share responsive gutters and a 1240px maximum width.
+- Documented the full-window shell exception and the CSS fallback for npm 0.1.0. Editable blocks remain unchanged.
+
 ## 0.1.0 — 2026-12-31
 
 First release on npm as `@darkmatter-ui/react`.

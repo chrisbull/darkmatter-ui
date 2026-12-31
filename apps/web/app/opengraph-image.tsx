@@ -28,7 +28,7 @@ function Card({ colors }: { colors: typeof light }) {
       <div style={{ display: 'flex', width: 1040, fontSize: 124, lineHeight: 0.98, letterSpacing: -7 }}>
         Every screen, in light and in dark.
       </div>
-      <div style={{ display: 'flex', fontSize: 32, color: colors.soft }}>A React kit. 60 controls and 14 whole blocks.</div>
+      <div style={{ display: 'flex', fontSize: 32, color: colors.soft }}>A React kit. 61 controls and 14 whole blocks.</div>
     </div>
   )
 }

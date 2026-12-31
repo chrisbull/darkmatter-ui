@@ -400,6 +400,7 @@ for (const name of ['Light', 'Dark', 'Standalone']) {
     await expect(host.getByRole('alert')).toHaveText('Offline');
     await expect(host.getByRole('status', { name: 'Loading' })).toBeVisible();
     await expect(host.getByText('No changes')).toBeVisible();
+    await expect(host.locator('div.dm-container.sample-page')).toHaveText('Page content');
     await expect(host.getByText('Preview')).toHaveCSS('aspect-ratio', '2 / 1');
     await button(host, 'About').press('Enter');
     await expect(host.getByText('Local only')).toBeVisible();

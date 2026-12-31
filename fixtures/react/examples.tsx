@@ -72,6 +72,8 @@ function Preferences() {
         <UI.Spinner />
         <UI.Progress aria-label="Sync" value={60} />
       </UI.ButtonGroup>
+      {/* Keep the next stacked theme on the same pixel grid for raster checks. */}
+      <UI.Container className="sample-page" style={{ lineHeight: '20px' }}>Page content</UI.Container>
       <UI.AspectRatio ratio={2} style={{ width: 100, background: 'var(--dm-hover)' }}>
         Preview
       </UI.AspectRatio>

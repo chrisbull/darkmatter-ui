@@ -588,3 +588,46 @@ for (const [width, hasTouch] of [[1440, false], [375, true], [320, true]]) {
     }
   });
 }
+
+test('container preview text is inset from the frame', async ({ page }) => {
+  await page.goto(url('container'));
+  for (const width of [375, 1440]) {
+    await page.setViewportSize({ width, height: 820 });
+    const frame = await page.locator('.guide-demo').boundingBox();
+    const title = await preview(page).getByRole('heading', { name: 'Projects' }).boundingBox();
+    expect(title.x - frame.x, `${width}px`).toBeGreaterThanOrEqual(10);
+  }
+});
+
+for (const width of [320, 1024, 1680]) {
+  test(`guide content shares page edges at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 820 });
+    test.setTimeout(180000);
+    const guides = width === 320 ? ids : ['index', 'button', 'container', 'data-table', 'workspace'];
+    for (const id of guides) {
+      await page.goto(url(id));
+      await expect(page.locator('article.dm-container')).toHaveCount(1);
+      await expect(page.locator('.dm-container .dm-container')).toHaveCount(0);
+      const geometry = await page.locator('.guide > main').evaluate(main => {
+        const gutter = Math.min(60, Math.max(20, innerWidth * 0.04));
+        const size = Math.min(1240, main.clientWidth - 2 * gutter);
+        const left = main.getBoundingClientRect().left + (main.clientWidth - size) / 2;
+        const article = main.querySelector(':scope > article');
+        const children = [article, ...article.querySelectorAll(
+          ':scope > :is(.guide-group, h1, h2, p, ul, details, .guide-demo, .guide-code, .guide-reference), ' +
+          ':scope > .guide-reference > :is(p, ul, h2, details, pre)',
+        )];
+        return {
+          overflow: Math.max(main.scrollWidth - main.clientWidth,
+            document.documentElement.scrollWidth - document.documentElement.clientWidth),
+          misaligned: [...children].filter(el => {
+            const box = el.getBoundingClientRect();
+            const expected = el.matches('p, ul, h1, h2, details') ? Math.min(size, 760) : size;
+            return Math.abs(box.left - left) > 0.1 || Math.abs(box.width - expected) > 0.1;
+          }).map(el => el.tagName + '.' + el.className),
+        };
+      });
+      expect(geometry, id).toEqual({ overflow: 0, misaligned: [] });
+    }
+  });
+}

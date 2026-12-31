@@ -31,6 +31,7 @@ export const groups = {
     'pagination',
     'tabs',
     'link',
+    'container',
     'card',
     'scroll-area',
     'separator',

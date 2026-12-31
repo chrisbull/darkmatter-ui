@@ -41,6 +41,7 @@ apps/docs/content/docs/collapsible.mdx
 apps/docs/content/docs/color-swatch-picker.mdx
 apps/docs/content/docs/combobox.mdx
 apps/docs/content/docs/command-menu.mdx
+apps/docs/content/docs/container.mdx
 apps/docs/content/docs/context-menu.mdx
 apps/docs/content/docs/data-table.mdx
 apps/docs/content/docs/date-picker.mdx
@@ -116,6 +117,7 @@ apps/docs/examples/collapsible.tsx
 apps/docs/examples/color-swatch-picker.tsx
 apps/docs/examples/combobox.tsx
 apps/docs/examples/command-menu.tsx
+apps/docs/examples/container.tsx
 apps/docs/examples/context-menu.tsx
 apps/docs/examples/data-table.tsx
 apps/docs/examples/date-picker.tsx

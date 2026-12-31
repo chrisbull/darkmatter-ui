@@ -1,7 +1,7 @@
 export function Footer() {
   return (
     <footer>
-      <div className="wrap">
+      <div className="dm-container">
         <span>Darkmatter UI. Orbit Labs and its issues are made up.</span>
         <nav aria-label="Footer">
           <a href="#controls">Controls</a>

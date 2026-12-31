@@ -1,3 +1,13 @@
+:root {
+  --dm-page-width: 1240px;
+  --dm-page-gutter: clamp(20px, 4vw, 60px);
+}
+.dm-container {
+  box-sizing: border-box;
+  width: min(var(--dm-page-width), 100% - 2 * var(--dm-page-gutter));
+  margin-inline: auto;
+}
+
 /* Standalone controls get the same defaults as a fresh theme boundary. */
 :where(.dm-theme, .dm-ui:not(.dm-theme *)) {
   color-scheme: light;
