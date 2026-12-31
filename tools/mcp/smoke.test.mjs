@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js';
 import { snippet } from '../../apps/docs/snippet.mjs';
-import { blocks, version } from '../../registry/items.mjs';
+import { blocks, templates, version } from '../../registry/items.mjs';
 import app from '../../app.json' with { type: 'json' };
 import root from '../../package.json' with { type: 'json' };
 import controls from '../../packages/react/package.json' with { type: 'json' };
@@ -58,7 +58,10 @@ test('catalog over stdio from outside the project root', async t => {
     assert.ok(detail.includes(source(`apps/docs/content/docs/${id}.mdx`).trim()), id);
     assert.ok(detail.includes(snippet(source(`apps/docs/examples/${id}.tsx`)).trim()), id);
     assert.ok(!detail.includes('../../../registry/blocks/'));
-    if (kind === 'block') {
+    if (Object.hasOwn(templates, id)) {
+      assert.match(detail, /installed files/);
+      assert.doesNotMatch(detail, /Paste into app|custom components directory/);
+    } else if (kind === 'block') {
       assert.match(detail, /Adjust \.\.\/components\/darkmatter if you use a custom components directory/);
       assert.ok(detail.includes('../widgets/darkmatter'), id);
     } else {

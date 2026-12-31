@@ -4,8 +4,8 @@ import { notFound } from 'next/navigation';
 import { pages, source } from '../source';
 import { previews } from '../previews';
 import { Code } from '../shell';
-import { snippet } from '../../../snippet.mjs';
-import { blocks, compatible, registry, version } from '../../../../../registry/items.mjs';
+import { snippet, templateUsage } from '../../../snippet.mjs';
+import { blocks, templates, compatible, registry, version } from '../../../../../registry/items.mjs';
 import manifest from '../../../../../app.json';
 import root from '../../../../../package.json';
 import controls from '../../../../../packages/react/package.json';
@@ -95,13 +95,13 @@ export default async function Page({ params }: Props) {
       <Code label="Styles" text={`import '${controls.name}/styles.css';`} />
       <h2>Example</h2>
       <p>
-        {block
+        {templateUsage(id, templates) || (block
           ? 'Paste into app/page.tsx. Adjust ../components/darkmatter if you use a custom components directory.'
-          : 'Paste into app/page.tsx after loading the styles.'}
+          : 'Paste into app/page.tsx after loading the styles.')}
       </p>
       {!standalone && (
         <p>
-          This page uses the local build. Container ships in the next release. For npm 0.1.0,
+          This page uses the local 0.2.0 candidate. For npm 0.1.0,
           use the <a href="/docs/container">page layout fallback</a>.
         </p>
       )}

@@ -4,8 +4,8 @@ import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js'
 import { parse } from 'yaml';
 import { z } from 'zod';
 import { groups } from '../../apps/docs/app/docs/catalog.ts';
-import { snippet } from '../../apps/docs/snippet.mjs';
-import { blocks, version } from '../../registry/items.mjs';
+import { snippet, templateUsage } from '../../apps/docs/snippet.mjs';
+import { blocks, templates, version } from '../../registry/items.mjs';
 import { checkedText } from '../../release/tree.mjs';
 import app from '../../app.json' with { type: 'json' };
 import root from '../../package.json' with { type: 'json' };
@@ -71,12 +71,13 @@ function lookup(name, description, render) {
     return item ? reply(render(item)) : reply('Unknown component ID. Use search_components.', true);
   });
 }
-lookup('get_component', 'Read a guide and copyable app/page.tsx example by exact catalog ID.',
+lookup('get_component', 'Read a guide and live preview source by exact catalog ID.',
   ({ summary, guide, example }) => {
-    const usage = summary.kind === 'block'
+    const template = templateUsage(summary.id, templates);
+    const usage = template || (summary.kind === 'block'
       ? 'Paste into app/page.tsx. Adjust ../components/darkmatter if you use a custom components directory. For widgets, use ../widgets/darkmatter.'
-      : 'Paste into app/page.tsx after loading the styles.';
-    return `${guide}\n## app/page.tsx\n\n${layout}\n\n${usage}\n\n\`\`\`tsx\n${example}\n\`\`\``;
+      : 'Paste into app/page.tsx after loading the styles.');
+    return `${guide}\n## ${template ? 'Preview' : 'app/page.tsx'}\n\n${layout}\n\n${usage}\n\n\`\`\`tsx\n${example}\n\`\`\``;
   });
 lookup('get_installation', 'Show local installation instructions by exact catalog ID. Runs nothing.',
   ({ summary }) => installation(summary));
