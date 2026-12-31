@@ -25,7 +25,7 @@ export function measure(root, { theme, overlay = false }) {
     const line = parseFloat(css.lineHeight);
     // Check the shared tokens against approved examples, not against themselves.
     // Full-bleed sheets, drawers and block-specific dialogs override the corners.
-    const panel = el.matches('.dm-popover, .dm-menu, .dm-tooltip, .dm-dialog:not([class*="dmx-"], .dm-drawer, .dm-sheet)');
+    const panel = el.matches('.dm-popover, .dm-menu, .dm-tooltip, .dm-dialog:not([class*="dmx-"], .dm-drawer, .dm-sidebar-drawer, .dm-sheet)');
     if (panel || el.matches('.guide-stage > .dm-button, select.dm-input, .dm-card')) {
       const rounded = el.matches('.dm-card') || (panel && !el.matches('.dm-tooltip'));
       if (css.borderRadius !== (rounded ? '10px' : '6px')) issue(`corner radius ${css.borderRadius}`);

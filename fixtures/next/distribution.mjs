@@ -6,7 +6,7 @@ import { lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync 
 import { diagnostics } from './diagnostics.mjs';
 import { verifyChanges } from './changes.mjs';
 import { snippet } from '../../apps/docs/snippet.mjs';
-import { blocks, compatible } from '../../registry/items.mjs';
+import { blocks, compatible, templates } from '../../registry/items.mjs';
 import {
   cli,
   initialize,
@@ -71,8 +71,11 @@ async function install(cwd, release, directory, alias, block) {
   const { paths, files } = closure(items, block, directory);
   initialize(cwd, origin, directory, alias);
   writeFileSync(join(cwd, 'next-env.d.ts'), '/// <reference types="next" />\n');
-  const source = readFileSync(join(root, 'apps/docs/examples', `${block}.tsx`), 'utf8');
-  writeFileSync(join(cwd, 'app/page.tsx'), snippet(source, directory));
+  if(files.has('app/layout.tsx')) rmSync(join(cwd,'app/layout.tsx'));
+  if (!templates[block]) {
+    const source = readFileSync(join(root, 'apps/docs/examples', `${block}.tsx`), 'utf8');
+    writeFileSync(join(cwd, 'app/page.tsx'), snippet(source, directory));
+  }
   await run('pnpm', ['install', '--ignore-scripts', '--prefer-offline'], cwd, { quiet: true });
   const before = snapshot(cwd);
   const address = alias ? `@darkmatter-ui/${block}` : `${origin}${prefix}${block}.json`;
@@ -94,6 +97,7 @@ async function install(cwd, release, directory, alias, block) {
   }
   const snapshots = verifyChanges(before, after, expected);
   for (const [file, content] of files) assert.equal(after[file], content, file);
+  if (block === 'app-starter') await run('npx',['--no-install','darkmatter-ui','check'],cwd);
   dependencies(cwd, metadata.versions[metadata['dist-tags'].latest], snapshots);
   const output = await run(join(cwd, 'node_modules/.bin/tsc'), ['--noEmit', '--listFiles'], cwd, {
     quiet: true,

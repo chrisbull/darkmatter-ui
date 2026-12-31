@@ -42,7 +42,7 @@ for (const width of [375, 1024, 1440]) {
       await expect(page.locator('.dmx-header')).toHaveCSS('height', '44px');
       if (width > 768) {
         await expect(page.getByRole('navigation')).toHaveCSS('width', '244px');
-        await expect(page.locator('.dmx-link').first()).toHaveCSS('height', '28px');
+        await expect(page.locator('.dm-sidebar-item').first()).toHaveCSS('height', '28px');
       }
       await capture('workspace', root);
       await page.keyboard.press('Control+k');

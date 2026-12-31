@@ -64,7 +64,7 @@ export const withNext = (ready) => withConsumer(async (cwd, { server, origin, it
   for (const name of ['@darkmatter-ui/react', 'next', 'react', 'lucide-react', '@dnd-kit/core'])
     local(modules, join(modules, name));
   for (const item of items.values())
-    for (const file of item.files)
+    for (const file of item.files.filter(file => file.target.startsWith('@components/')))
       assert.ok(
         readFileSync(join(cwd, file.target.replace('@components', 'widgets')), 'utf8').length > 0,
         file.target,

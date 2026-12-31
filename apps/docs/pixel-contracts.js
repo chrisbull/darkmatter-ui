@@ -63,7 +63,7 @@ export const examples = {
   sheet: ['button:has-text("Settings")'],
   drawer: ['button:has-text("Options")'],
   workspace: ['.dmx-panel h1:has-text("All issues")', '.dmx-list .dmx-row', 'button[aria-label=Filter] svg'],
-  sidebar: ['.dmx-root :is(nav.dmx-nav, button[aria-label="Open navigation"]):visible', 'output:has-text("North")'],
+  sidebar: ['.dmx-root :is(nav.dm-app-sidebar, button[aria-label="Open navigation"]):visible', 'output:has-text("North")'],
   'command-menu': ['button:has-text("Find action")', 'output:has-text("West")'],
   'issue-list': ['.dmx-list .dmx-row:has-text("MAP-1") button:has-text("Label ferry")'],
   'issue-board': ['.dmx-board .dmx-card:has-text("MAP-2") button:has-text("Check scale")'],

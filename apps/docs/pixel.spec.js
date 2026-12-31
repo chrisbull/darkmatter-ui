@@ -154,8 +154,8 @@ async function checkStates(page, scope, root, id, theme, touch, shot) {
   }
   let panel = opened[id];
   if (id === 'sidebar') {
-    if (await root.locator('.dmx-nav-toggle').isVisible()) panel = '.dmx-drawer:has(nav.dmx-nav:has-text("Maps"))';
-    else await expect(root.locator('nav.dmx-nav')).toContainText('Maps');
+    if (await root.locator('.dm-sidebar-open').isVisible()) panel = '.dm-sidebar-drawer:has(nav.dm-app-sidebar:has-text("Maps"))';
+    else await expect(root.locator('nav.dm-app-sidebar')).toContainText('Maps');
   }
   if (panel) {
     if (id === 'context-menu') await trigger.click({ button: 'right' });

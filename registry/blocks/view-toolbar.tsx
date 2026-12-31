@@ -1,7 +1,7 @@
 'use client';
 import { useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import {
-  Button,
+  AppHeader, Button,
   Checkbox,
   FilterChip,
   IconButton,
@@ -335,7 +335,7 @@ export function ViewToolbar(props: ViewToolbarProps) {
   }
   return (
     <>
-      <header className="dmx-header dm-ui">
+      <AppHeader className="dmx-header">
         {leading}
         <Popover.Root open={open} onOpenChange={setOpen}>
           <Popover.Trigger asChild>
@@ -386,7 +386,7 @@ export function ViewToolbar(props: ViewToolbarProps) {
         <Display {...props} />
         <Views controller={controller} />
         {trailing}
-      </header>
+      </AppHeader>
       {active && (
         <div className="dmx-filter dm-ui" ref={strip}>
           {search && (

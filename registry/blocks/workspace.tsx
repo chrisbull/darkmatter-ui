@@ -3,7 +3,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 're
 import {
   Button,
   DropdownMenu as Menu,
-  ThemeProvider,
+  ThemeProvider, AppShell, AppHeader,
   SelectionBar,
   usePageSelection,
   useBulkActions,
@@ -449,6 +449,7 @@ function Frame({
   return (
     <ThemeProvider
       theme={theme}
+      onThemeChange={value=>{setTheme(value);onThemeChange?.(value)}}
       ref={root}
       tabIndex={-1}
       className="dmx-root dm-ui"
@@ -480,17 +481,9 @@ function Frame({
           event.preventDefault();
           search();
         }
-        if (!event.ctrlKey && !event.metaKey && event.key === '[') {
-          event.preventDefault();
-          if (matchMedia('(width < 768px)').matches) setDrawer(true);
-          else {
-            size.toggle();
-            focus();
-          }
-        }
       }}
     >
-      <Sidebar
+      <AppShell mainClassName="dmx-panel" sidebar={<Sidebar
         key={host.space.id}
         items={host.navigation}
         current={results === undefined ? host.current : ''}
@@ -500,13 +493,12 @@ function Frame({
         onSpaceChange={(id) => host.onSpaceChange?.(id)}
         onSearch={search}
         onCreate={creatingAllowed ? create : undefined}
+        shortcuts={shortcuts && !editor && !palette}
         size={size}
         drawer={drawer}
         onDrawerChange={setDrawer}
         footer={footer}
-      />
-      <main className="dmx-panel">
-        {results === undefined && !inbox && valid ? (
+      />} header={results === undefined && !inbox && valid ? (
           <ViewToolbar
             key={identity}
             controller={controller}
@@ -558,7 +550,7 @@ function Frame({
             }
           />
         ) : (
-          <header className="dmx-header">
+          <AppHeader className="dmx-header">
             <h1 tabIndex={-1}>{location}</h1>
             {results !== undefined && (
               <Button
@@ -571,8 +563,8 @@ function Frame({
                 Back
               </Button>
             )}
-          </header>
-        )}
+          </AppHeader>
+        )}>
         {!valid ? (
           <div className="dmx-quiet" role="status">
             {host.state === 'denied'
@@ -632,7 +624,7 @@ function Frame({
             <Button onClick={bulk.retry.run}>Retry 1 failed</Button>
           </div>
         )}
-      </main>
+      </AppShell>
       <CommandMenu
         key={JSON.stringify([scope, selected])}
         {...searchProps}
