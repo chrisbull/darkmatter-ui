@@ -1,6 +1,6 @@
 # Release inventory
 
-**Source public, package unreleased.** The repository is public. The original work is licensed under [MIT](../LICENSE). Nothing is on npm. Dependencies keep their own licenses. The controls and layouts implement the documented behavior independently, including replacements for 15 restricted motion integrations. No restricted primitives, unverified component copies, third-party fonts or screenshots are included. Resolve any uncertain upstream attribution or replace the material. Each npm publish needs the owner's go-ahead. The registry of blocks is not published.
+**Source public, controls 0.1.0 on npm since 2026-12-31.** The repository is public. The original work is licensed under [MIT](../LICENSE). The blocks are not on npm. Dependencies keep their own licenses. The controls and layouts implement the documented behavior independently, including replacements for 15 restricted motion integrations. No restricted primitives, unverified component copies, third-party fonts or screenshots are included. Resolve any uncertain upstream attribution or replace the material. Each npm publish needs the owner's go-ahead. The registry of blocks is not published.
 
 ## What gets installed
 
@@ -15,7 +15,9 @@ Only `@darkmatter-ui/react` is publishable; every other manifest stays private. 
 1. Get the owner's go-ahead for this version.
 2. Sign in with `npm login` as a member of the `darkmatter-ui` organization, with two-factor authentication on.
 3. On an up-to-date `main`, run `pnpm release`. It stops unless `main` is clean, matches GitHub and has a version that npm doesn't have yet. It then runs `pnpm run ci` and publishes the verified archive. Approve the npm prompt when it appears. `pnpm release --dry-run` does the same without publishing.
-4. Install it from npm in an empty project, then update the README, changelog and this page to say it is published.
+4. Wait for the package file, which can lag the version listing by several minutes. Install it from npm in an empty project, then update the changelog and this page.
+
+npm never accepts a number twice. 1.0.0 was published under this name and withdrawn in March 2023, so the first stable release must be 1.0.1 or higher.
 
 ## Evidence and limits
 

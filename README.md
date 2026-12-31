@@ -9,7 +9,7 @@
 
 A React kit with [60 shared controls](packages/react/README.md) and 14 editable [workspace and admin blocks](registry/blocks). The local app opens on a working issue list. Switch to Board, read the inbox or follow **Docs** for installation. All records are fictional and reset on reload. No account, database or sibling checkout is required.
 
-Released under the [MIT license](LICENSE). The controls package is ready for npm but not published yet; the blocks install from the local app.
+Released under the [MIT license](LICENSE). The controls are on npm as [`@darkmatter-ui/react`](https://www.npmjs.com/package/@darkmatter-ui/react): `npm install @darkmatter-ui/react`. The blocks install from the local app.
 
 The workspace and catalog share a theme. In dark mode, the navigation is darker than the canvas, panels are raised, and primary actions use a deeper violet than links and focus rings.
 
