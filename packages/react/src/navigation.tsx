@@ -11,7 +11,7 @@ import {
   type ComponentProps,
   type ReactNode,
 } from 'react';
-import { ChevronDown, Menu as Bars, Moon, PanelLeft, Sun, X } from 'lucide-react';
+import { ChevronDown, Layers, Menu as Bars, Moon, PanelLeft, Sun, X } from 'lucide-react';
 import { useSidebarSize, type SidebarPreferences } from './sidebar.js';
 import { part } from './parts.js';
 import { useAppearance, type Theme } from './theme.js';
@@ -378,7 +378,7 @@ export function AppSwitcher({
         <Menu.Trigger asChild>
           <button type="button" className={part('app-switcher')} aria-label={label ?? name + ' options'}>
             <span className="dm-app-mark" aria-hidden>
-              {mark ?? name.slice(0, 1)}
+              {mark ?? <Layers size={14} />}
             </span>
             <span>{name}</span>
             <ChevronDown size={12} aria-hidden />
