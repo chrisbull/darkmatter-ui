@@ -23,3 +23,4 @@ export * from './inline-edit.js';
 export * from './dates.js';
 export * from './panels.js';
 export * from './hints.js';
+export * from './page.js';
