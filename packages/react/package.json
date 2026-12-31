@@ -1,7 +1,7 @@
 {
   "name": "@darkmatter-ui/react",
-  "version": "0.1.0",
-  "description": "61 React 19 controls with scoped light and dark themes, for SaaS and admin workspaces.",
+  "version": "0.2.0",
+  "description": "React 19 application shells, pages and themed controls for SaaS and admin workspaces.",
   "keywords": [
     "react",
     "react-components",
@@ -27,7 +27,9 @@
   "files": [
     "dist",
     "LICENSE",
-    "NOTICES.md"
+    "NOTICES.md",
+    "darkmatter.md",
+    "check.mjs"
   ],
   "exports": {
     ".": {
@@ -71,5 +73,8 @@
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "typescript": "7.1.2"
+  },
+  "bin": {
+    "darkmatter-ui": "./check.mjs"
   }
 }
