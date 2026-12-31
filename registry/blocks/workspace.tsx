@@ -3,7 +3,10 @@ import { useId, useEffect, useLayoutEffect, useRef, useState, type ReactNode } f
 import {
   Button,
   DropdownMenu as Menu,
-  ThemeProvider, AppShell, AppHeader,
+  ThemeProvider,
+  AppShell,
+  AppHeader,
+  Container,
   SelectionBar,
   usePageSelection,
   useBulkActions,
@@ -566,65 +569,67 @@ function Frame({
             )}
           </AppHeader>
         )}>
-        {!valid ? (
-          <div className="dmx-quiet" role="status">
-            {host.state === 'denied'
-              ? 'Access denied'
-              : host.state === 'loading'
-                ? 'Loading…'
-                : 'Could not load issues'}
-            {host.state === 'error' && host.onRetry && <Button onClick={host.onRetry}>Retry</Button>}
-          </div>
-        ) : results !== undefined ? (
-          <SearchResults key={results.session} {...searchProps} initialQuery={results.query} />
-        ) : inbox ? (
-          <Inbox key={identity} messages={host.messages!} onRead={host.onRead} onArchive={host.onArchive} />
-        ) : (
-          <>
-            {!visible.length && (!board || filtered) ? (
-              <div className="dmx-quiet">
-                <h2 tabIndex={-1}>{filtered ? 'No matches' : 'No issues yet'}</h2>
-                {filtered ? (
-                  <Button
-                    onClick={() => {
-                      controller.clear();
-                      focus();
-                    }}
-                  >
-                    Reset filters
-                  </Button>
-                ) : (
-                  creatingAllowed && <Button onClick={create}>Create the first issue</Button>
-                )}
-              </div>
-            ) : board ? (
-              <IssueBoard key={identity} {...view} />
-            ) : (
-              <IssueList key={identity} {...view} />
-            )}
-            {!!selected.length && (
-              <SelectionBar
-                count={selected.length}
-                busy={bulk.busy}
-                retry={bulk.retry?.origin === 'bulk' ? bulk.retry : undefined}
-                onClear={() => {
-                  select([]);
-                  focusIssue(selected[0]);
-                }}
-              >
-                {onStatus && !bulk.busy && (
-                  <StatusPicker statuses={host.statuses} onStatus={onStatus} ids={selected} />
-                )}
-              </SelectionBar>
-            )}
-          </>
-        )}
-        {bulk.retry?.origin === 'row' && (
-          <div role="alert" className="dmx-line">
-            Status change failed for {bulk.retry.ids[0]}.
-            <Button onClick={bulk.retry.run}>Retry 1 failed</Button>
-          </div>
-        )}
+        <Container className="dmx-workspace-page">
+          {!valid ? (
+            <div className="dmx-quiet" role="status">
+              {host.state === 'denied'
+                ? 'Access denied'
+                : host.state === 'loading'
+                  ? 'Loading…'
+                  : 'Could not load issues'}
+              {host.state === 'error' && host.onRetry && <Button onClick={host.onRetry}>Retry</Button>}
+            </div>
+          ) : results !== undefined ? (
+            <SearchResults key={results.session} {...searchProps} initialQuery={results.query} />
+          ) : inbox ? (
+            <Inbox key={identity} messages={host.messages!} onRead={host.onRead} onArchive={host.onArchive} />
+          ) : (
+            <>
+              {!visible.length && (!board || filtered) ? (
+                <div className="dmx-quiet">
+                  <h2 tabIndex={-1}>{filtered ? 'No matches' : 'No issues yet'}</h2>
+                  {filtered ? (
+                    <Button
+                      onClick={() => {
+                        controller.clear();
+                        focus();
+                      }}
+                    >
+                      Reset filters
+                    </Button>
+                  ) : (
+                    creatingAllowed && <Button onClick={create}>Create the first issue</Button>
+                  )}
+                </div>
+              ) : board ? (
+                <IssueBoard key={identity} {...view} />
+              ) : (
+                <IssueList key={identity} {...view} />
+              )}
+              {!!selected.length && (
+                <SelectionBar
+                  count={selected.length}
+                  busy={bulk.busy}
+                  retry={bulk.retry?.origin === 'bulk' ? bulk.retry : undefined}
+                  onClear={() => {
+                    select([]);
+                    focusIssue(selected[0]);
+                  }}
+                >
+                  {onStatus && !bulk.busy && (
+                    <StatusPicker statuses={host.statuses} onStatus={onStatus} ids={selected} />
+                  )}
+                </SelectionBar>
+              )}
+            </>
+          )}
+          {bulk.retry?.origin === 'row' && (
+            <div role="alert" className="dmx-line">
+              Status change failed for {bulk.retry.ids[0]}.
+              <Button onClick={bulk.retry.run}>Retry 1 failed</Button>
+            </div>
+          )}
+        </Container>
       </AppShell>
       <CommandMenu
         key={JSON.stringify([scope, selected])}

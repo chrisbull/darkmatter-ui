@@ -4,6 +4,7 @@ import {
   useContext,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
   useSyncExternalStore,
@@ -109,10 +110,21 @@ export function AppSidebar({
     cancel();
     peek(false);
   }
+  // Keep keyboard shortcuts scoped to this workspace when a toggle removes
+  // the focused divider or pin button.
+  const restoreFocus = useRef(false);
+  useLayoutEffect(() => {
+    if (!restoreFocus.current) return;
+    restoreFocus.current = false;
+    const target = state.pinned
+      ? frame.current?.querySelector<HTMLElement>('.dm-sidebar-divider')
+      : trigger.current;
+    target?.focus({ preventScroll: true });
+  }, [state.pinned]);
   function toggle() {
+    restoreFocus.current = !!frame.current?.contains(document.activeElement);
     dismiss();
     state.toggle();
-    if (state.pinned) requestAnimationFrame(() => trigger.current?.focus({ preventScroll: true }));
   }
   function leave() {
     cancel();

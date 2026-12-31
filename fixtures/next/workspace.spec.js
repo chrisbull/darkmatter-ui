@@ -25,6 +25,7 @@ test('keyboard: resize, collapse, find, update, verify the board, read inbox and
     }
     await expect(target).toBeFocused();
   };
+  await expect(page.locator('.dm-app-scroll .dm-container')).toHaveCount(1);
   await shot(page, 'list');
   await expect(page.getByRole('navigation')).toHaveCSS('width', '244px');
   await tabTo(divider);
@@ -34,6 +35,7 @@ test('keyboard: resize, collapse, find, update, verify the board, read inbox and
   await expect(page.getByRole('navigation')).toBeHidden();
   await key('[');
   await expect(divider).toHaveAttribute('aria-valuenow', '236');
+  await expect(divider).toBeFocused();
   await key('Control+k');
   const input = page.getByRole('combobox');
   await expect(input).toBeFocused();
