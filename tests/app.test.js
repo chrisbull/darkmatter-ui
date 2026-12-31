@@ -57,6 +57,8 @@ test('check reports shell copies, nested pages, missing rules and size overrides
     ])
       expect(log).toContain(issue);
     write('darkmatter.md', 'Rules');
+    write('frame.tsx', 'const Dashboard = () => <AppShell />;');
+    write('sizing.css', ':root { --app-brand: blue; }');
     write('layout.tsx', 'import {AppShell} from "@darkmatter-ui/react";\n<AppShell/>');
     write('page.tsx', '<Container><Card /></Container>\n<Container/>');
     write('site.css', '.dm-app-header {height:80px} /* dm-ignore: print only */');
