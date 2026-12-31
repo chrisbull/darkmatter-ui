@@ -244,6 +244,8 @@ for (const [width, colorScheme] of [[320, 'dark'], [1280, 'light']]) {
       const editor = await page.getByLabel('View name').boundingBox();
       expect(entry.y + entry.height).toBeLessThan(editor.y);
       await page.keyboard.press('Escape');
+      await expect(panel).toHaveCount(0);
+      await expect(views).toBeFocused();
       await button(page, 'Filter').press('Enter');
       await page.getByLabel('Filter issues').fill(name);
       await page.keyboard.press('Escape');
