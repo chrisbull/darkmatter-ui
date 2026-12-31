@@ -38,7 +38,7 @@ Docs that disagree with the code are a bug: fix them when you find them.
   remembers a manual choice.
 
 ## Page layout
-Use exactly one `Container` per page or put `dm-container` on the existing wrapper. Never nest containers or add page max-widths or side padding. Only full-window shells skip it. Hosts wrap blocks. In the independent website use the same class on each full-width section's inner wrapper. See the [guide](apps/docs/content/docs/container.mdx).
+Every page has exactly one `Container` (or `dm-container` on its wrapper). `AppShell` sizes it. Put the shell in the layout and the container in the page. Never nest containers, set page widths or add side padding. Hosts wrap blocks. The independent website uses the class on sibling section wrappers. See the [guide](apps/docs/content/docs/container.mdx).
 
 ## Pixel audit
 For every new or changed rendered control, block, example, layout or shared style, use the `pixel-audit` skill once per change set. In Claude Code call the Skill tool with `_chrisbull__skills__engineering__pixel-audit` if listed, or the equivalent listed name. Codex and other agents use their installed equivalent. This applies to shell edits and patches too. If the skill is missing, follow this checklist directly:
