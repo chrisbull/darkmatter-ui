@@ -138,6 +138,39 @@ async function patch(scratch, { metadata, archives, origin }) {
   return metadata.versions[version];
 }
 
+async function starter(scratch, release) {
+  const cwd = join(scratch,'starter');
+  mkdirSync(cwd);
+  await install(cwd,release,'components',false,'app-starter');
+  await production(cwd,release.server,release.origin,async()=>{
+    const browser=await chromium.launch();
+    try {
+      const page=await browser.newPage({colorScheme:'light'});
+      const errors=diagnostics(page);
+      await page.goto(release.origin);
+      await page.getByRole('button',{name:'Switch to dark mode'}).click();
+      await page.getByRole('separator').press('ArrowLeft');
+      await page.getByRole('button',{name:'Workspace',exact:true}).click();
+      const html=await (await page.request.get(release.origin)).text();
+      assert.match(html,/data-dm-theme="dark"/);
+      assert.match(html,/width:236px/);
+      assert.match(html,/aria-expanded="false"[^>]*>Workspace/);
+      await page.reload();
+      await expect(page.locator('.dm-app-sidebar')).toHaveCSS('width','236px');
+      await expect(page.locator('.dm-app-shell')).toHaveCSS('color-scheme','dark');
+      await page.getByRole('button',{name:'Workspace',exact:true}).click();
+      await page.getByRole('link',{name:'Collection',exact:true}).click();
+      await page.getByRole('link',{name:/River bend/}).click();
+      await expect(page.getByRole('heading',{name:'River bend'})).toBeVisible();
+      await page.getByRole('link',{name:'Preferences'}).click();
+      await page.getByLabel('System').check();
+      await expect(page.locator('.dm-app-shell')).toHaveCSS('color-scheme','light');
+      assert.deepEqual(errors,[]);
+      console.log('PASS starter server preferences and four routes');
+    } finally {await browser.close()}
+  });
+}
+
 async function upgrade(scratch, release) {
   const cwd = join(scratch, 'custom');
   mkdirSync(cwd);
@@ -195,5 +228,8 @@ async function upgrade(scratch, release) {
   );
 }
 
-if (!process.argv.includes('--upgrade-only')) await withConsumer(matrix);
-await withConsumer(upgrade);
+if (!process.argv.includes('--upgrade-only')) {
+  await withConsumer(starter);
+  if (!process.argv.includes('--starter-only')) await withConsumer(matrix);
+}
+if (!process.argv.includes('--starter-only')) await withConsumer(upgrade);

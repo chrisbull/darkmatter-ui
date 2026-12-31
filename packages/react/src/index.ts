@@ -27,3 +27,6 @@ export * from './page.js';
 export * from './shell.js';
 export * from './navigation.js';
 export type { SidebarPreferences } from './sidebar.js';
+export * from './feedback.js';
+export * from './interactions.js';
+export * from './event-calendar.js';

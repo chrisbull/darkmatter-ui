@@ -796,3 +796,55 @@ select.dm-input { appearance: auto; }
   .dm-sidebar-item[aria-current],.dm-stat[aria-current] {box-shadow:none;border-inline-start:3px solid Highlight}
 }
 @media (prefers-reduced-motion:reduce) {.dm-sidebar-item {transition:none}}
+
+.dm-gauge {display:inline-grid;position:relative;width:44px;height:24px;color:var(--dm-action)}
+.dm-gauge b {position:absolute;bottom:0;justify-self:center;font:600 11px/1 monospace;color:var(--dm-text)}
+.dm-icon-stack {position:relative;display:inline-flex;width:72px;height:80px;align-items:center;justify-content:center}
+.dm-icon-stack > span {position:absolute;padding:10px;display:grid;background:var(--dm-panel);border:1px solid var(--dm-stroke);border-radius:10px;box-shadow:0 2px 5px #0001}
+.dm-icon-stack > span:first-child {transform:translate(-11px,-5px) rotate(-14deg)}
+.dm-icon-stack > span:last-child {transform:translate(11px,5px) rotate(14deg)}
+.dm-page-skeleton {display:grid;gap:12px;min-width:0;width:100%}
+.dm-page-skeleton > div {display:flex;gap:12px;align-items:center}
+.dm-page-skeleton .dm-skeleton {flex:1}
+.dm-page-skeleton[data-variant=header] .dm-skeleton {height:28px;max-width:60%}
+.dm-page-skeleton[data-variant=card] {padding:16px;border:1px solid var(--dm-stroke);border-radius:var(--dm-panel-radius)}
+.dm-page-skeleton[data-variant=stats] .dm-skeleton {height:96px}
+.dm-page-skeleton[data-variant=buttons] .dm-skeleton {height:34px}
+.dm-page-skeleton[data-variant=photo] .dm-skeleton {aspect-ratio:1;max-width:80px;height:auto;border-radius:50%}
+.dm-page-skeleton .dm-bone-mark {flex:0 0 28px;height:28px}
+.dm-loading-line {width:100%;height:4px;accent-color:var(--dm-action)}
+.dm-save-status,.dm-task-rows li>div,.dm-workspace-dialog header,.dm-event-calendar header {display:flex;align-items:center;gap:8px}
+.dm-approval > div {padding:0 16px 14px}
+.dm-task-rows {margin:0;list-style:none;padding:0}
+.dm-task-rows li {padding:10px 0;border-bottom:1px solid var(--dm-line)}
+.dm-task-rows small {margin-left:auto;color:var(--dm-muted)}
+.dm-task-rows details {border-left:1px solid var(--dm-line);padding-left:14px;margin-top:6px}
+.dm-typing {display:inline-flex;align-items:center;gap:3px;border-radius:8px 8px 8px 2px;padding:10px 12px;background:var(--dm-hover)}
+.dm-typing[data-plain] {padding:0;background:none}
+.dm-typing i {width:5px;height:5px;border-radius:50%;background:var(--dm-muted)}
+@media(prefers-reduced-motion:no-preference) {
+  .dm-typing i,.dm-thinking[data-active=true] {animation:dm-think .8s ease-in-out infinite alternate}
+  .dm-typing i:nth-child(2) {animation-delay:.2s}
+  .dm-typing i:nth-child(3) {animation-delay:.4s}
+  @keyframes dm-think {to{opacity:.55}}
+}
+.dm-text-diff {white-space:pre-wrap;overflow-wrap:anywhere}
+.dm-text-diff :is(ins,del,mark) {background:color-mix(in srgb,currentColor 10%,var(--dm-panel));color:var(--dm-warning)}
+.dm-text-diff ins {color:var(--dm-success)}
+.dm-text-diff del {color:var(--dm-danger)}
+.dm-navigation-tabs {display:flex;align-items:center;gap:8px;min-height:44px;flex-wrap:wrap}
+.dm-navigation-tabs>div {max-width:100%;min-width:0;overflow-x:auto;padding:3px;scrollbar-width:none}
+.dm-navigation-tabs .dm-tabs {flex-wrap:nowrap;border:none;padding:0;gap:8px}
+.dm-navigation-tabs .dm-tab {flex:none;white-space:nowrap;font-size:12px;text-decoration:none;border:none;border-radius:16px;background:var(--dm-panel);box-shadow:inset 0 0 0 .5px var(--dm-stroke),0 1px 2px light-dark(#0000000d,#00000055)}
+.dm-navigation-tabs .dm-tab[data-state=active] {background:light-dark(#ececed,#29292b);box-shadow:inset 0 0 0 .5px light-dark(#e3e3e3,#333335);color:var(--dm-text)}
+.dm-workspace-dialog header {justify-content:space-between}
+.dm-nav-search [role=listbox] {display:grid;max-height:55dvh;overflow:auto;margin-block:8px}
+.dm-nav-search [aria-selected=true] {background:var(--dm-hover);color:var(--dm-text)}
+.dm-event-calendar {min-width:0;container-type:inline-size;width:100%}
+.dm-event-calendar header {flex-wrap:wrap}
+.dm-event-calendar select {width:auto}
+.dm-calendar-period {display:grid;gap:1px;background:var(--dm-line);border:1px solid var(--dm-line);border-radius:10px;overflow:auto}
+.dm-calendar-period:is([data-view=month],[data-view=week]) {grid-template-columns:repeat(7,minmax(112px,1fr))}
+.dm-calendar-period > * {background:var(--dm-panel);padding:10px;margin:0;min-width:0;overflow-wrap:anywhere}
+.dm-calendar-event {margin-top:6px;padding:6px;border-radius:6px;background:var(--dm-hover)}
+.dm-calendar-event input {display:block;max-width:100%}
