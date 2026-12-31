@@ -12,8 +12,10 @@ DropdownMenu Popover Tooltip ContextMenu HoverCard AlertDialog Dialog Sheet Draw
 `.trim().split(/\s+/);
 const product = `MultiSelect InlineEdit FilterChip SelectionBar SplitPane ColorSwatchPicker
 IconPicker DateRangePicker FileDropzone ActivityFeed`.split(/\s+/);
+const shell = `AppShell AppSidebar SidebarHeader SidebarFooter SidebarGroup SidebarItem AppSwitcher ThemeToggle ThemeSwitch AppHeader HeaderAction StatusBar StatusChip PageTitle StatGroup Stat SectionCard SectionLabel Rows ListRow KeyValueRow MeterRow OverviewGrid Gauge IconStack PageSkeleton LoadingLine SaveStatus ApprovalCard TaskRows ThinkingSteps TypingBubble TextDiff SubmitButton CopyContent LiveTime NavigationTabs WorkspaceSections WorkspaceDialog NavSearch EventCalendar`.split(/\s+/);
+assert.equal(new Set(shell).size, 41);
 const helpers = `ThemeProvider useSidebarSize usePaneResize useCommandSearch useCommandSelection
 useViewState usePageSelection useBulkActions`.split(/\s+/);
 assert.equal(new Set(foundations).size, 51);
 assert.equal(new Set(product).size, 10);
-assert.deepEqual(Object.keys(installed).sort(), [...foundations, ...product, ...helpers].sort());
+assert.deepEqual(Object.keys(installed).sort(), [...foundations, ...product, ...shell, ...helpers].sort());

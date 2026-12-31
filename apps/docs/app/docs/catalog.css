@@ -338,3 +338,5 @@
     overflow-wrap: anywhere;
   }
 }
+.guide-stage {container-type:inline-size}
+.guide-stage > :is(.dm-overview-grid,.dm-section-card,.dm-app-header,.dm-key-value-row,.dm-meter-row,.dm-sidebar-group,.dm-stat-group,.dm-list-item,.dm-rows) {width:100%}

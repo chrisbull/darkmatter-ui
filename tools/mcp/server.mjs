@@ -28,7 +28,7 @@ for (const [group, ids] of Object.entries(groups)) {
   }
 }
 
-const layout = 'Use one Container per ordinary page. Full-window shells stay full width. Container is in the local build and ships in the next release. For npm 0.1.0 see the container guide for fallback CSS.';
+const layout = 'Every page has one Container. AppShell sizes it. Version 0.2.0 is a local release candidate. Start a new signed-in app with app-starter.';
 const origin = `http://127.0.0.1:${app.port}`;
 function installation({ id, kind }) {
   const block = kind === 'block';

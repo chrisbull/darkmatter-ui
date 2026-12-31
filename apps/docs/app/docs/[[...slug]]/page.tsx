@@ -36,7 +36,7 @@ export default async function Page({ params }: Props) {
   const Preview = previews[id];
   const Body = page.data.body;
   const code = snippet(readFileSync(join(process.cwd(), 'examples', id + '.tsx'), 'utf8'));
-  const standalone = id === 'workspace' || id === 'sidebar';
+  const standalone = ['workspace', 'sidebar', 'app-shell', 'app-sidebar', 'app-starter'].includes(id);
   return (
     <article className={block ? 'dm-container guide-wide' : 'dm-container'}>
       <div className="guide-group">{group}</div>

@@ -7,7 +7,7 @@ for (const width of [360, 1440, 2056, 720]) for (const theme of ['light','dark']
     await page.setViewportSize({width, height:900});
     await page.emulateMedia({colorScheme:theme});
     await page.goto(process.env.DOCS_URL + '/preview/app-shell');
-    const $ = selector => page.locator(selector).first();
+    const $ = selector => page.locator(selector).filter({visible:true}).first();
     const shot = async state => {
       if (process.env.PIXEL_SHOTS) await page.screenshot({path:join(process.env.PIXEL_SHOTS,'shell',theme+'-'+width+'-'+state+'.png')});
     };
@@ -57,7 +57,7 @@ for (const width of [360, 1440, 2056, 720]) for (const theme of ['light','dark']
       await expect(page.getByLabel('Open navigation')).toBeFocused();
     } else {
       await page.keyboard.press('Control+b');
-      await expect($('.dm-app-sidebar')).toBeHidden();
+      await expect(page.locator('.dm-app-sidebar')).toBeHidden();
       await $('.dm-sidebar-edge').hover();
       await expect($('.dm-app-sidebar')).toBeVisible();
       await shot('preview');

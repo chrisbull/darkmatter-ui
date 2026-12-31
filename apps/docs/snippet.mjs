@@ -1,6 +1,6 @@
 // Paste into app/page.tsx with the default components directory.
 export function snippet(source, directory = 'components') {
-  const shell = /from '\.\.\/\.\.\/\.\.\/registry\/blocks\/(workspace|sidebar)'/.test(source);
+  const shell = source.includes("<AppShell ") || /from '\.\.\/\.\.\/\.\.\/registry\/blocks\/(workspace|sidebar)'/.test(source);
   const themed = source.includes('<ThemeProvider');
   // The live preview already sits in the guide's container. Only wrap standalone copies.
   if (!shell || !themed) {

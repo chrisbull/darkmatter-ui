@@ -19,7 +19,7 @@ export default createMDX({ macro: { include: ['app/docs/source.ts'] } })({
   allowedDevOrigins: [...new Set(devHosts)],
   devIndicators: false,
   agentRules: false,
-  experimental: { cpus: 2, agentUpgrade: false },
+  experimental: { cpus: 1, agentUpgrade: false },
   async rewrites() {
     return [
       { source: '/local-npm/@darkmatter-ui%2Freact', destination: `/r/${version}/package.json` },
