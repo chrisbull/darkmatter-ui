@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Button } from './controls.js';
 import { Slider } from './forms.js';
 import { part } from './parts.js';
@@ -23,6 +23,19 @@ function Editor({ src, alt, onSave, saving, error }: Props) {
   const [zoom, setZoom] = useState(1);
   const [center, setCenter] = useState({ x: 0, y: 0 });
   const pointer = useRef<{ x: number; y: number } | null>(null);
+  const image = useRef<HTMLImageElement>(null);
+  useEffect(() => {
+    const element = image.current!;
+    function measure() {
+      const { naturalWidth, naturalHeight } = element;
+      setDimensions({ width: naturalWidth, height: naturalHeight });
+      setCenter({ x: naturalWidth / 2, y: naturalHeight / 2 });
+    }
+    // Cached images can finish loading before the server markup hydrates.
+    if (element.complete) measure();
+    else element.addEventListener('load', measure);
+    return () => element.removeEventListener('load', measure);
+  }, []);
   const { width, height } = dimensions;
   const size = Math.min(width, height) / zoom;
   const clamp = (value: number, bound: number, edge: number) =>
@@ -67,11 +80,7 @@ function Editor({ src, alt, onSave, saving, error }: Props) {
           src={src}
           alt={alt}
           draggable={false}
-          onLoad={(e) => {
-            const { naturalWidth, naturalHeight } = e.currentTarget;
-            setDimensions({ width: naturalWidth, height: naturalHeight });
-            setCenter({ x: naturalWidth / 2, y: naturalHeight / 2 });
-          }}
+          ref={image}
           style={
             size
               ? {
