@@ -212,7 +212,7 @@ for (const file of files(workspaceRoot())) {
     )) {
       const warn = () =>
         issue(m.index, 'Use the package shell and navigation instead of defining a local shell.');
-      if (/Shell$/.test(m[0]) && !/\bAppShell$/.test(m[0]))
+      if (m[0].endsWith('Shell') && !/\bAppShell$/.test(m[0]))
         wrappers.push({ file, symbol: m[0].split(/\s+/).at(-1), warn });
       else warn();
     }
