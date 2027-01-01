@@ -2,6 +2,8 @@
 
 ## 0.2.0 (unreleased)
 
+- Added MetricCard, SortableHeader and TimeSeriesChart. Select a metric, compare readings with the pointer or keyboard, switch to a table and sort columns.
+
 - Added Container and 42 shell, page, navigation and feedback components. AppShell adapts the page to its own scroll area. Standalone pages keep a 1240px maximum.
 - Rebuilt Sidebar and Workspace on shared components. Update their source, ViewToolbar and the stylesheet together with the package. Existing public props remain available.
 - Added six registry items including app-starter, the shared darkmatter.md rules, a dependency-free check command and guides with rendered examples.

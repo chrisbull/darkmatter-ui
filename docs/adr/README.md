@@ -21,3 +21,4 @@ Each record has four parts:
 - [0010. Publish only the controls package to npm](0010-npm-controls.md)
 - [0011. Use one page container](0011-page-container.md)
 - [0012. The shell lives in the package](0012-package-shell.md)
+- [0013. Share dashboard interactions, not business logic](0013-dashboard-controls.md)

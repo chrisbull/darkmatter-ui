@@ -1,6 +1,6 @@
 # @darkmatter-ui/react
 
-103 React controls with scoped light and dark themes, for SaaS and admin workspaces. MIT licensed.
+106 React controls with scoped light and dark themes, for SaaS and admin workspaces. MIT licensed.
 
 ```sh
 npm install @darkmatter-ui/react react@19 react-dom@19
@@ -90,6 +90,12 @@ Portals mount under the nearest provider; place it outside clipping and transfor
 - `ColorSwatchPicker`: provide `label`, named `colors` (`name`, `color`), selected name `value` and `onChange`. Arrow keys select within one native radio group.
 - `FileDropzone`: provide `label`, `files` and `onChange`. Optional `accept`, `maxBytes` and `allowDrop` control local selection; `state(file)` reports host progress (0–100) or an error. `onRetry(file)` is explicit. Nothing uploads automatically. Validate again in your service.
 - `ActivityFeed`: supply ordered `events` with unique `id`, safe display strings `actor`, `time`, `action`, `target` and optional `details`. Pass `onLoadMore` and `loading` for host pagination.
+
+## Dashboard controls
+
+- `MetricCard` renders a `Stat` as a button. Pass `label`, `value`, `selected` and `onClick`. A named `StatGroup` can control which metric appears in a chart.
+- `TimeSeriesChart` takes a `label` and ordered `points`. Each `TimeSeriesPoint` has a label, a number or `null`, and optionally a `comparison` with its own label and value. Supply one point per equal interval. Use `formatValue` for units. The chart and table preserve missing readings.
+- `SortableHeader` replaces a column `th`. Set `direction` on the active column only. Use `onSort` to update that column and reorder the rows in the host.
 
 ## Complete control set
 

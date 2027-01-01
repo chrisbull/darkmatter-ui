@@ -7,9 +7,11 @@
   <img src=".github/readme-wide-light.png" alt="Darkmatter UI: an issue board, command menu, date picker and issue inspector, with a round lens showing the same screen in the opposite theme.">
 </picture>
 
-A React kit with [103 shared controls](packages/react/README.md), 14 editable [blocks](registry/blocks) and six [starter items](registry/templates). The demo opens on an issue list with fictional records. Use Board, Inbox or Docs to explore. No account or database is required.
+A React kit with [106 shared controls](packages/react/README.md), 14 editable [blocks](registry/blocks) and six [starter items](registry/templates). The demo opens on an issue list with fictional records. Use Board, Inbox or Docs to explore. No account or database is required.
 
 Released under the [MIT license](LICENSE). The published [npm package](https://www.npmjs.com/package/@darkmatter-ui/react) is 0.1.0. **0.2.0 is a local release candidate.** Use the loopback registry below for the new controls and templates.
+
+For dashboards, use [MetricCard](apps/docs/content/docs/metric-card.mdx) to select a measure, [TimeSeriesChart](apps/docs/content/docs/time-series-chart.mdx) to compare periods, and [SortableHeader](apps/docs/content/docs/sortable-header.mdx) to sort a table. All three are in the candidate only.
 
 ## New app
 
@@ -166,7 +168,7 @@ pnpm exec playwright install chromium firefox webkit
 pnpm test:pixels
 ```
 
-The catalog checks every control and block in light and dark themes on phone and desktop. Chromium, Firefox and WebKit simulate reflow at 125%, 150% and 200% by changing viewport and raster scale. A separate Chromium smoke test uses native tab zoom at those levels for Select and an open filter panel. WebKit coverage does not verify Safari.
+The catalog checks every control and block in light and dark themes on phone and desktop. Chromium, Firefox and WebKit simulate reflow at 125%, 150% and 200% by changing viewport and raster scale. A separate Chromium smoke test uses native tab zoom at 100%, 125%, 150% and 200% for Select, an open filter panel and the three dashboard controls. WebKit coverage does not verify Safari.
 
 To inspect a change, save screenshots to an ignored directory. This example selects just the phone Button in Chromium. Change the filter for the affected examples, or omit both filters for the full catalog.
 

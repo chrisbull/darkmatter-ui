@@ -1,12 +1,16 @@
 # Darkmatter UI: architecture
 
-Developers import controls from `@darkmatter-ui/react`. The 0.2.0 candidate exposes 103 control families. Fourteen editable blocks and six starter items use the same package as the private Next.js host. The [specification](SPEC.md) defines the intended product.
+Developers import controls from `@darkmatter-ui/react`. The 0.2.0 candidate exposes 106 control families. Fourteen editable blocks and six starter items use the same package as the private Next.js host. The [specification](SPEC.md) defines the intended product.
 
 Theme roles live in `packages/react/src/styles.css`. The workspace and guides use `--dm-shell` for navigation, `--dm-surface` for the main panel and `--dm-panel` for raised surfaces. `--dm-action` and `--dm-on-action` pair primary fills with readable text independently of `--dm-accent` indicators and `--dm-danger` actions.
 
 ## Local entry point
 
-`app.json` is the app’s manifest. `./setup.sh` installs the pinned pnpm workspace from the lockfile. `./run.sh` starts `pnpm run dev`, which builds the controls and registry then starts the Next 16 App Router app in `apps/docs` on `127.0.0.1` and the manifest port. The docs host derives Next’s `allowedDevOrigins` from the launcher’s comma-separated `DEV_ORIGINS`, ignoring blanks, wildcards and malformed hostnames without changing authentication. `/` mounts the registry Workspace directly with a docs link and optional local preferences. `/docs` opens Quick start and indexes 102 families and 20 public registry items. `/docs/<slug>` renders a live preview, typed reference and local install instructions. Stop and status use the same script. Neither route uses backend services, secrets or remote assets.
+`app.json` is the app’s manifest. `./setup.sh` installs the pinned pnpm workspace from the lockfile. `./run.sh` starts `pnpm run dev`, which builds the controls and registry then starts the Next 16 App Router app in `apps/docs` on `127.0.0.1` and the manifest port. The docs host derives Next’s `allowedDevOrigins` from the launcher’s comma-separated `DEV_ORIGINS`, ignoring blanks, wildcards and malformed hostnames without changing authentication. `/` mounts the registry Workspace directly with a docs link and optional local preferences. `/docs` opens Quick start and indexes 105 control guides and 20 public registry items. `/docs/<slug>` renders a live preview, typed reference and local install instructions. Stop and status use the same script. Neither route uses backend services, secrets or remote assets.
+
+## Dashboard controls
+
+`MetricCard` supplies native button semantics to `Stat`. `SortableHeader` owns the column heading, never the rows. The host controls selection, units and ordering. `TimeSeriesChart` renders equal intervals as SVG, using the same paired readings for keyboard inspection and the table. Its scale includes the comparison even when hidden. See [ADR 0013](adr/0013-dashboard-controls.md).
 
 ## Workspace and tests
 
@@ -27,7 +31,7 @@ Full search keeps its own return target, separate from subsequent palette invoca
 
 `pnpm test:pixels` shares the production docs server across the Chromium, Firefox and WebKit projects. `apps/docs/pixel.spec.js` compares the control and block inventories with the catalog and `pixel-contracts.js` at collection time. Each new preview needs selectors for visible content, not just its container. Include the opened surface for overlays, even when portaled or inside a frame. `pixel-geometry.js` measures the rendered boxes, text, icons and control styles in CSS pixels after fonts load. The suite also exercises focus, hover and open states where applicable.
 
-The matrix uses both themes at 360 and 1440 CSS pixels wide and simulates 125%, 150% and 200% reflow on the desktop canvas. `pixel-zoom.spec.js` separately verifies Chromium tab zoom with a disposable profile and extension on Select and the toolbar filter. See [screenshot capture](../README.md#pixel-audit) for manual review. The consumer suites cover different failure modes: `fixtures/react/controls.spec.js` checks rendered pixels such as checkbox marks and native control alignment from the tarball; `fixtures/next/accessibility.spec.js` checks focus clipping, action targets, long labels and recovery states after block installation.
+The matrix uses both themes at 360 and 1440 CSS pixels wide and simulates 125%, 150% and 200% reflow on the desktop canvas. `pixel-zoom.spec.js` separately verifies Chromium tab zoom with a disposable profile and extension on Select, the toolbar filter and both themes of the dashboard controls. See [screenshot capture](../README.md#pixel-audit) for manual review. The consumer suites cover different failure modes: `fixtures/react/controls.spec.js` checks rendered pixels such as checkbox marks and native control alignment from the tarball; `fixtures/next/accessibility.spec.js` checks focus clipping, action targets, long labels and recovery states after block installation.
 
 The private project’s `PostToolUse` hook runs `.claude/pixel-audit.mjs` after `Write` or `Edit`. For component and style paths it returns a fixed reminder to use the skill or the `AGENTS.md` checklist. It neither calls an agent nor runs browsers. Shell edits and other harnesses rely on the same rule and the independent CI checks ([ADR 0007](adr/0007-pixel-audit.md)).
 
