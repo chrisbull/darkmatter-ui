@@ -124,24 +124,42 @@ function bindings(clause) {
   return result;
 }
 
+// Keep adjacent components separate, including local helpers and default
+// exports declared by name. A tag can refer to a local or an imported binding.
+function components(source) {
+  const jsx = source.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`[^`]*`/g, '');
+  const declarations = [...jsx.matchAll(
+    /\b(?:export\s+(default)\b(?:\s+(?:async\s+)?(?:function|class)\b(?:\s+(\w+))?)?|(?:export\s+)?(?:async\s+)?(?:function|class|const|let)\s+([A-Z]\w*))/g,
+  )];
+  const bodies = new Map();
+  declarations.forEach((match, index) => {
+    const body = jsx.slice(match.index, declarations[index + 1]?.index);
+    if (match[1]) bodies.set('default', body);
+    if (match[2] || match[3]) bodies.set(match[2] || match[3], body);
+  });
+  if (!declarations.length) bodies.set('default', jsx);
+  return bodies;
+}
+
 function reachesShell(file, symbol = 'default', seen = new Set()) {
   const key = file + ':' + symbol;
   if (!file || seen.has(key)) return false;
   seen.add(key);
   const source = modules.get(file) ?? stripComments(readFileSync(file, 'utf8'));
   modules.set(file, source);
-  // A barrel or shared module may export several unrelated components.
-  const blocks = source.split(/(?=\bexport\s+(?:default|const|let|function|class|async)\b)/);
-  const body =
-    blocks.find((block) => {
-      const name = block.match(/^export\s+(?:default\b|(?:async\s+)?(?:function|class|const|let)\s+(\w+))/);
-      return name && (name[1] ?? 'default') === symbol;
-    }) ?? source;
-  const jsx = body.replace(/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`[^`]*`/g, '');
-  const tags = new Set(Array.from(jsx.matchAll(/<([A-Z][\w.]*)\b/g), (m) => m[1]));
+  const bodies = components(source);
+  const body = bodies.get(symbol) ?? '';
+  const tags = new Set(Array.from(body.matchAll(/<([A-Z][\w.]*)\b/g), (m) => m[1]));
   const forwarded = body.match(/^export\s+default\s+([A-Z]\w*)\s*(?:;|$)/);
   if (forwarded) tags.add(forwarded[1]);
+  for (const [, clause] of source.matchAll(/\bexport\s+(\{[^}]*\})(?!\s*from\b)/g)) {
+    const local = bindings(clause).get(symbol);
+    if (local) tags.add(local);
+  }
   if (tags.has('AppShell')) return true;
+  for (const tag of tags) {
+    if (bodies.has(tag) && reachesShell(file, tag, seen)) return true;
+  }
   for (const [, kind, clause, id] of source.matchAll(
     /\b(import|export)\s+(?!type\b)((?:\w+\s*,?\s*)?(?:\{[^}]*\}|\*(?:\s+as\s+\w+)?)?)\s*from\s*['"]([^'"]+)['"]/g,
   )) {
@@ -194,7 +212,8 @@ for (const file of files(workspaceRoot())) {
     )) {
       const warn = () =>
         issue(m.index, 'Use the package shell and navigation instead of defining a local shell.');
-      if (/Shell$/.test(m[0]) && !/\bAppShell$/.test(m[0])) wrappers.push({ file, warn });
+      if (/Shell$/.test(m[0]) && !/\bAppShell$/.test(m[0]))
+        wrappers.push({ file, symbol: m[0].split(/\s+/).at(-1), warn });
       else warn();
     }
     const stack = [];
@@ -233,7 +252,7 @@ for (const file of files(workspaceRoot())) {
     }
   }
 }
-for (const { file, warn } of wrappers) if (!reachesShell(file)) warn();
+for (const { file, symbol, warn } of wrappers) if (!reachesShell(file, symbol)) warn();
 if (!layouts.some(({ file, ignored }) => ignored || reachesShell(file)))
   report(layouts[0]?.file ?? 'app/layout.tsx', 1, 'Use AppShell in a layout.');
 if (!existsSync('darkmatter.md')) report('darkmatter.md', 1, 'Install the rules with app-starter.');

@@ -95,6 +95,14 @@ test('layouts reach rendered components through local, alias and workspace impor
     write('apps/site/app/layout.tsx', "import View from './view'; export default () => <View />");
     write('apps/site/app/view.tsx', 'export default () => <AppShell />');
     expect(check()).toContain('passed');
+    write('apps/site/app/view.tsx', 'const View = () => <AppShell />; export default View;');
+    expect(check()).toContain('passed');
+    write('apps/site/app/view.tsx', 'export default () => <main />; function Unused() { return <AppShell /> }');
+    expect(check).toThrow(/Use AppShell in a layout/);
+    write('apps/site/app/view.tsx', 'function Inner() { return <AppShell /> } export default () => <Inner />');
+    expect(check()).toContain('passed');
+    write('apps/site/app/view.tsx', 'const ClientShell = () => <AppShell />; export { ClientShell as default };');
+    expect(check()).toContain('passed');
     write('apps/site/app/view.tsx', "import {Panel} from '@/panel'; export default () => <Panel />");
     write(
       'apps/site/panel.tsx',
