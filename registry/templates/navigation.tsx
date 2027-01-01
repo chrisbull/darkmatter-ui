@@ -17,6 +17,7 @@ import {
   ThemeProvider,
   ThemeToggle,
   type Theme,
+  type SidebarPreferences,
 } from '@darkmatter-ui/react';
 
 const name = 'Atlas';
@@ -45,7 +46,7 @@ export function Appearance({ initial, children }: { initial: Theme; children: Re
 export function Navigation({ saved }: { saved?: string }) {
   const path = usePathname();
   const router = useRouter();
-  let initial = {};
+  let initial: SidebarPreferences | null = null;
   try {
     if (saved) initial = JSON.parse(saved);
   } catch {

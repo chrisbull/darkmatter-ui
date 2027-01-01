@@ -73,7 +73,7 @@ type SidebarProps = ComponentProps<'nav'> & {
   footer?: ReactNode;
   size?: Size;
   storageKey?: string;
-  initial?: Partial<SidebarPreferences>;
+  initial?: SidebarPreferences | null;
   onPreferencesChange?: (prefs: SidebarPreferences) => void;
   drawer?: boolean;
   onDrawerChange?: (open: boolean) => void;

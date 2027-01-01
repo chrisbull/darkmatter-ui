@@ -7,10 +7,11 @@ export function clampWidth(value: number, { min, max }: Bounds) {
   return Math.max(min, Math.min(max, Math.round(value)));
 }
 export type SidebarPreferences = { width: number; pinned: boolean; folded: string[] };
-export function readSidebar(raw: string | null): SidebarPreferences {
-  try {
-    const { width, pinned, folded } = JSON.parse(raw ?? '{}');
+function preferences(value: unknown): SidebarPreferences {
+  if (value && typeof value === 'object' && !Array.isArray(value)) {
+    const { width, pinned, folded } = value as Partial<SidebarPreferences>;
     if (
+      typeof width === 'number' &&
       Number.isInteger(width) &&
       width === clampWidth(width, sidebarBounds) &&
       typeof pinned === 'boolean' &&
@@ -18,10 +19,16 @@ export function readSidebar(raw: string | null): SidebarPreferences {
       folded.every((id) => typeof id === 'string')
     )
       return { width, pinned, folded };
-  } catch {
-    /* Invalid preferences are ignored. */
   }
   return { width: sidebarBounds.initial, pinned: true, folded: [] };
+}
+
+export function readSidebar(raw: string | null): SidebarPreferences {
+  try {
+    return preferences(JSON.parse(raw ?? 'null'));
+  } catch {
+    return preferences(null);
+  }
 }
 
 // A drag has no effect on committed state until pointerup. Pointer capture and
@@ -102,11 +109,10 @@ export function usePaneResize(
   };
 }
 
-export function useSidebarSize(storageKey?: string, initial?: Partial<SidebarPreferences>, onChange?: (prefs:SidebarPreferences)=>void) {
-  const defaults = () => readSidebar(JSON.stringify({...readSidebar(null),...initial}));
-  const [saved, setSaved] = useState(() => ({ key: storageKey, prefs: defaults() }));
+export function useSidebarSize(storageKey?: string, initial?: SidebarPreferences | null, onChange?: (prefs:SidebarPreferences)=>void) {
+  const [saved, setSaved] = useState(() => ({ key: storageKey, prefs: preferences(initial) }));
   useEffect(() => {
-    if (initial) return;
+    if (initial !== undefined) return;
     let raw = null;
     try {
       if (storageKey) raw = localStorage.getItem(storageKey);
@@ -115,7 +121,7 @@ export function useSidebarSize(storageKey?: string, initial?: Partial<SidebarPre
     }
     setSaved({ key: storageKey, prefs: readSidebar(raw) });
   }, [storageKey]);
-  const prefs = saved.key === storageKey ? saved.prefs : defaults();
+  const prefs = saved.key === storageKey ? saved.prefs : preferences(initial);
   function update(patch: Partial<SidebarPreferences>) {
     const next = { ...prefs, ...patch };
     setSaved({ key: storageKey, prefs: next });
