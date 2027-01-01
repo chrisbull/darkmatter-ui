@@ -32,7 +32,7 @@ export function Preferences() {
 
 ## Page layout
 
-Every page has one `Container`. `AppShell` sizes it. Never nest containers or add page widths or gutters. Use the local registry for the 0.2.0 candidate until publication.
+Every page has one `Container`. `AppShell` sizes it. Never nest containers or add page widths or gutters. Install the controls from npm and the optional `app-starter` template from the local registry.
 
 ```tsx
 import { Container } from '@darkmatter-ui/react';
