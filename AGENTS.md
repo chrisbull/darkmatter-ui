@@ -22,13 +22,13 @@ Keep them true. Every change you merge updates, in the same branch, the docs it 
 Docs that disagree with the code are a bug: fix them when you find them.
 
 ## Where development happens
-- New development starts in a cloud session that clones this repo from GitHub. Work on your own branch there and push often: the machine goes away.
+- Do all development locally on your own branch from `main`. Before editing, create a dedicated git worktree from the repo root:
+  `git worktree add .worktrees/<topic> -b <topic> main`. Never edit the main checkout.
 - A merge on GitHub does not reach a running local copy by itself: pull `main` there and restart the app. Say so in your report.
 
 ## How to work
-- In a local checkout, work in a git worktree on your own branch made from `main`, never in the main checkout:
-  `git worktree add .worktrees/<topic> -b <topic> main`. Remove the worktree and its branch once the work is merged or dropped.
 - When the work is done and tests pass, merge it straight into `main` and push `main` to GitHub without asking. There is no `dev` step. Never force-push.
+- Remove the worktree and its branch once the work is merged or dropped.
 - Pick sensible options yourself (names, defaults, either of two equal choices) and say in one line what you picked.
   Ask only when truly blocked: a sign-in, a payment, or a step that cannot be undone.
 - Keep the repo root clean: no stray files or folders. Scratch work goes in a temp folder you delete when done.
