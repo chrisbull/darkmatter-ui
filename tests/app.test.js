@@ -71,26 +71,54 @@ test('check reports shell copies, nested pages, missing rules and size overrides
 test('layouts reach rendered components through local, alias and workspace imports only', () => {
   const cwd = mkdtempSync(join(tmpdir(), 'dm-layout-'));
   const write = (file, text) => writeFileSync(join(cwd, file), text);
-  const check = () => execFileSync(process.execPath, [resolve('packages/react/check.mjs'), 'check'], {
-    cwd, stdio: 'pipe',
-  }).toString();
+  const check = () =>
+    execFileSync(process.execPath, [resolve('packages/react/check.mjs'), 'check'], {
+      cwd,
+      stdio: 'pipe',
+    }).toString();
   try {
     mkdirSync(join(cwd, 'apps/site/app'), { recursive: true });
     mkdirSync(join(cwd, 'packages/ui/src'), { recursive: true });
     write('darkmatter.md', 'Rules');
-    write('packages/ui/package.json', JSON.stringify({name:'@workspace/ui',exports:{'./*':'./src/*.tsx'}}));
+    write(
+      'packages/ui/package.json',
+      JSON.stringify({ name: '@workspace/ui', exports: { './*': './src/*.tsx' } }),
+    );
     write('packages/ui/src/frame.tsx', 'export const Frame = () => <AppShell/>;');
-    write('apps/site/tsconfig.json', `{
+    write(
+      'apps/site/tsconfig.json',
+      `{
       // Shared UI
       "compilerOptions": { "paths": { "@/*": ["./*"], }, },
-    }`);
+    }`,
+    );
     write('apps/site/app/layout.tsx', "import View from './view'; export default () => <View />");
     write('apps/site/app/view.tsx', 'export default () => <AppShell />');
     expect(check()).toContain('passed');
     write('apps/site/app/view.tsx', "import {Panel} from '@/panel'; export default () => <Panel />");
-    write('apps/site/panel.tsx', "import {Frame as Surface} from '@workspace/ui/frame'; export const Panel = () => <Surface/>");
+    write(
+      'apps/site/panel.tsx',
+      "import {Frame as Surface} from '@workspace/ui/frame'; export const Panel = () => <Surface/>",
+    );
     expect(check()).toContain('passed');
-    write('apps/site/panel.tsx', "import {Frame} from '@workspace/ui/frame'; export const Panel = () => <main/>");
+    write('pnpm-workspace.yaml', 'packages: [apps/*, packages/*]');
+    write('apps/site/darkmatter.md', 'Rules');
+    const nested = () =>
+      execFileSync(process.execPath, [resolve('packages/react/check.mjs'), 'check'], {
+        cwd: join(cwd, 'apps/site'),
+        stdio: 'pipe',
+      }).toString();
+    expect(nested()).toContain('passed');
+    write(
+      'packages/ui/src/frame.tsx',
+      'export const Frame = () => <main/>; export const Unused = () => <AppShell/>;',
+    );
+    expect(check).toThrow(/Use AppShell in a layout/);
+    write('packages/ui/src/frame.tsx', 'export const Frame = () => <AppShell/>;');
+    write(
+      'apps/site/panel.tsx',
+      "import {Frame} from '@workspace/ui/frame'; export const Panel = () => <main/>",
+    );
     expect(check).toThrow(/Use AppShell in a layout/);
     write('apps/site/panel.tsx', "import View from './app/view'; export const Panel = () => <View/>");
     expect(check).toThrow(/Use AppShell in a layout/);
