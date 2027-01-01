@@ -24,10 +24,10 @@ Docs that disagree with the code are a bug: fix them when you find them.
 ## Where development happens
 - Do all development locally on your own branch from `main`. Before editing, create a dedicated git worktree from the repo root:
   `git worktree add .worktrees/<topic> -b <topic> main`. Never edit the main checkout.
-- A merge on GitHub does not reach a running local copy by itself: pull `main` there and restart the app. Say so in your report.
+- For runtime changes, a merge on GitHub does not reach a running local copy by itself: pull `main` there and restart the app. Say so in your report.
 
 ## How to work
-- When the work is done and tests pass, merge it straight into `main` and push `main` to GitHub without asking. There is no `dev` step. Never force-push.
+- When the work is done and the [relevant checks](#check-the-change) pass, merge it straight into `main` and push `main` to GitHub without asking. There is no `dev` step. Never force-push.
 - Remove the worktree and its branch once the work is merged or dropped.
 - Pick sensible options yourself (names, defaults, either of two equal choices) and say in one line what you picked.
   Ask only when truly blocked: a sign-in, a payment, or a step that cannot be undone.
@@ -40,12 +40,19 @@ Docs that disagree with the code are a bug: fix them when you find them.
 ## Page layout
 Every page has exactly one `Container` (or `dm-container` on its wrapper). `AppShell` sizes it. Put the shell in the layout and the container in the page. Never nest containers, set page widths or add side padding. Hosts wrap blocks. The independent website uses the class on sibling section wrappers. See the [guide](apps/docs/content/docs/container.mdx).
 
-## Pixel audit
-For every new or changed rendered control, block, example, layout or shared style, use the `pixel-audit` skill once per change set. In Claude Code call the Skill tool with `_chrisbull__skills__engineering__pixel-audit` if listed, or the equivalent listed name. Codex and other agents use their installed equivalent. This applies to shell edits and patches too. If the skill is missing, follow this checklist directly:
+## Check the change
+Run only the smallest checks covering the change and affected consumers of shared code. Run full suites or `pnpm run ci` only when explicitly requested.
 
-1. Add or update the real preview and its visible selectors in `apps/docs/pixel-contracts.js`, including open panels where applicable. Add a failing geometry or state check for the defect before fixing it. Cover every affected use of shared styles.
+- **Markdown documentation only:** review the diff, run `git diff --check main` and check affected links, paths, examples and rule consistency. Skip installs, builds, app checks and restarts. Verify the merged text on `main`. Test functional Markdown (runnable commands, skills or prompts) like code.
+- **Copy only:** check just the changed text in its rendered context or matching assertion. For UI copy, the focused pixel audit below covers the render.
+- **Behavior:** start with a failing test. For example, check sidebar sizing with `pnpm exec vitest run tests/sidebar.test.js -t 'drag preview'`. If no test covers the change, manually smoke-test that path and report the gap.
+
+## Pixel audit
+Use the `pixel-audit` skill (or installed equivalent) after every batch of HTML, CSS, React or UI changes, including shell edits and patches. Limit the audit to affected previews, states and consumers, including every affected use of a shared style. Report evidence, results and gaps. If the skill is missing, follow this checklist directly:
+
+1. For new or changed controls and blocks, keep the real preview and visible selectors in `apps/docs/pixel-contracts.js` current, including open panels where applicable. Add a failing geometry or state check for a defect before fixing it.
 2. Inspect screenshots in both themes on phone and desktop, including zoomed reflow. Check text and icon alignment, spacing, touch targets, clipping, overflow, focus, hover, disabled and open states where applicable. Measure suspected defects in CSS pixels; fix the cause, not the tolerance.
-3. Follow [the README](README.md#pixel-audit) to capture fresh evidence and run `pnpm test:pixels`. Check packed controls with `pnpm test:react` and installed blocks with `pnpm test:next` as applicable. Report what you inspected, the results and any gaps. A hook reminder or a green geometry test alone is not visual review.
+3. Follow [the README](README.md#pixel-audit) to capture fresh evidence. Filter `pnpm test:pixels` and any affected `pnpm test:react` or `pnpm test:next` cases with `-g`. If no case fits, inspect the affected render manually. A hook reminder or a green geometry test alone is not visual review.
 
 ## Data and secrets
 - Heavy data (datasets, media, models, big caches) stays outside the repo.

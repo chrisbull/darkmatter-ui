@@ -146,7 +146,9 @@ Substitute your configured path (for example `widgets/darkmatter/sidebar.tsx`). 
 
 ## Check the workspace
 
-From a clean checkout with Node 26 and pnpm 12.21.0, run `pnpm run ci`. It installs the frozen lockfile and Playwright’s Chromium, Firefox and WebKit, runs `pnpm turbo run lint typecheck test build`, checks the source selection, licenses, pack and registry with `node release/check.mjs`, then runs `pnpm exec playwright test` against those builds and finally the full distribution matrix. This is local only. Allow registry access or prefill the dependency and browser caches. No release credentials or hosted runner are needed.
+Choose the smallest checks for the change and any affected consumers. For sidebar sizing, for example, run `pnpm exec vitest run tests/sidebar.test.js -t 'drag preview'`. For copy alone, check just the changed render or assertion. Use the [pixel audit](#pixel-audit) for rendered UI changes. If no test fits, try the affected path manually and report the gap.
+
+The commands below are a reference, not a checklist. Run full suites only when explicitly requested. For full local CI, run `pnpm run ci` from a clean checkout with Node 26 and pnpm 12.21.0. It installs the frozen lockfile and Playwright’s Chromium, Firefox and WebKit, runs `pnpm turbo run lint typecheck test build`, checks the source selection, licenses, pack and registry with `node release/check.mjs`, then runs `pnpm exec playwright test` against those builds and finally the full distribution matrix. This is local only. Allow registry access or prefill the dependency and browser caches. No release credentials or hosted runner are needed.
 
 - `pnpm lint` checks maintained JavaScript and TypeScript with Oxlint. `pnpm exec vitest run` runs unit and metadata checks.
 - `pnpm exec playwright test` builds and tests the catalog, [pixel audit](#pixel-audit) and both consumers. Use `pnpm test:next -g 'installed matrix'` with `MATRIX_SHOTS` set to an existing absolute directory for seven views in both themes at three widths. See [accessibility checks and manual checklist](docs/accessibility.md) for scope and limitations.
@@ -161,7 +163,16 @@ From a clean checkout with Node 26 and pnpm 12.21.0, run `pnpm run ci`. It insta
 
 ### Pixel audit
 
-Run from the workspace root after installing dependencies:
+From the workspace root, save fresh screenshots for the affected examples. This example selects just the phone Button in Chromium. Adjust `-g` to match the affected cases and omit `--project` to cover all engines.
+
+```sh
+mkdir -p .data/pixel-shots
+PIXEL_SHOTS="$PWD/.data/pixel-shots" pnpm test:pixels --project=pixels-chromium -g 'phone button$'
+```
+
+Open the new images under `.data/pixel-shots/chromium/button/` and compare the relevant states in both themes. The tests assert measurements and interactions, not a match against saved screenshots. For affected consumers, filter `pnpm test:react` (packed controls) or `pnpm test:next` (installed blocks) with `-g` too. `pnpm run ci` includes all three checks without requiring saved images.
+
+For a requested full catalog audit, run from the workspace root after installing dependencies:
 
 ```sh
 pnpm exec playwright install chromium firefox webkit
@@ -169,15 +180,6 @@ pnpm test:pixels
 ```
 
 The catalog checks every control and block in light and dark themes on phone and desktop. Chromium, Firefox and WebKit simulate reflow at 125%, 150% and 200% by changing viewport and raster scale. A separate Chromium smoke test uses native tab zoom at 100%, 125%, 150% and 200% for Select, an open filter panel and the three dashboard controls. WebKit coverage does not verify Safari.
-
-To inspect a change, save screenshots to an ignored directory. This example selects just the phone Button in Chromium. Change the filter for the affected examples, or omit both filters for the full catalog.
-
-```sh
-mkdir -p .data/pixel-shots
-PIXEL_SHOTS="$PWD/.data/pixel-shots" pnpm test:pixels --project=pixels-chromium -g 'phone button$'
-```
-
-Open the new images under `.data/pixel-shots/chromium/button/` and compare the relevant states in both themes. The tests assert measurements and interactions, not a match against saved screenshots. `pnpm test:react` checks painted details of the packed controls and `pnpm test:next` checks installed block states separately. `pnpm run ci` includes all three checks without requiring saved images.
 
 ## Redraw the README graphic
 
