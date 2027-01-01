@@ -1,4 +1,5 @@
 'use client';
+import { Settings } from 'lucide-react';
 import { useState } from 'react';
 import {
   AppShell,
@@ -22,12 +23,19 @@ export default function Example() {
       storageKey="example:starter"
       footer={
         <SidebarFooter>
+          <SidebarItem
+            icon={<Settings />}
+            aria-current={screen === 'Settings' ? 'page' : undefined}
+            onClick={() => go('Settings')}
+          >
+            Settings
+          </SidebarItem>
           <ThemeToggle />
         </SidebarFooter>
       }
     >
       <SidebarGroup label="Atlas">
-        {['Overview', 'Collection', 'Settings'].map((name) => (
+        {['Overview', 'Collection'].map((name) => (
           <SidebarItem
             key={name}
             aria-current={name === screen ? 'page' : undefined}

@@ -9,7 +9,6 @@ import {
   AppSidebar,
   AppSwitcher,
   DropdownMenu,
-  HeaderAction,
   SidebarFooter,
   SidebarGroup,
   SidebarHeader,
@@ -24,8 +23,9 @@ const name = 'Atlas';
 const links = [
   { href: '/', label: 'Overview', icon: Home },
   { href: '/list', label: 'Collection', icon: List },
-  { href: '/settings', label: 'Settings', icon: Settings },
 ];
+const settings = { href: '/settings', label: 'Settings', icon: Settings };
+const destinations = [...links, settings];
 
 function save(key: string, value: string) {
   document.cookie = key + '=' + encodeURIComponent(value) + '; path=/; max-age=31536000; SameSite=Lax';
@@ -62,7 +62,7 @@ export function Navigation({ saved }: { saved?: string }) {
             name={name}
             search={
               <NavSearch
-                items={links.map(({ href, label }) => ({ id: href, label, run: () => router.push(href) }))}
+                items={destinations.map(({ href, label }) => ({ id: href, label, run: () => router.push(href) }))}
               />
             }
           >
@@ -76,6 +76,11 @@ export function Navigation({ saved }: { saved?: string }) {
       }
       footer={
         <SidebarFooter>
+          <SidebarItem icon={<Settings aria-hidden />} asChild>
+            <Link href={settings.href} aria-current={path === settings.href ? 'page' : undefined}>
+              {settings.label}
+            </Link>
+          </SidebarItem>
           <ThemeToggle />
         </SidebarFooter>
       }
@@ -95,17 +100,7 @@ export function Navigation({ saved }: { saved?: string }) {
 
 export function PageBar() {
   const path = usePathname();
-  const active = links.find((link) => link.href === path);
+  const active = destinations.find((link) => link.href === path);
   const Icon = active?.icon ?? List;
-  return (
-    <AppHeader
-      title={active?.label ?? 'Details'}
-      icon={<Icon aria-hidden />}
-      actions={
-        <HeaderAction asChild>
-          <Link href="/settings">Preferences</Link>
-        </HeaderAction>
-      }
-    />
-  );
+  return <AppHeader title={active?.label ?? 'Details'} icon={<Icon aria-hidden />} />;
 }

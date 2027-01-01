@@ -1,6 +1,6 @@
 'use client';
 import { useState } from 'react';
-import { Home, List, Plus, Map, ArrowRight } from 'lucide-react';
+import { Home, List, Plus, Map, ArrowRight, Settings } from 'lucide-react';
 import {
   AppShell,
   AppHeader,
@@ -62,12 +62,18 @@ export default function Example() {
             }
           >
             <DropdownMenu.Item onSelect={() => show(true)}>Appearance</DropdownMenu.Item>
-            <DropdownMenu.Item onSelect={() => visit('Settings')}>Settings</DropdownMenu.Item>
           </AppSwitcher>
         </SidebarHeader>
       }
       footer={
         <SidebarFooter>
+          <SidebarItem
+            icon={<Settings />}
+            aria-current={page === 'Settings' ? 'page' : undefined}
+            onClick={() => visit('Settings')}
+          >
+            Settings
+          </SidebarItem>
           <ThemeToggle />
         </SidebarFooter>
       }

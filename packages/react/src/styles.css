@@ -775,6 +775,10 @@ select.dm-input { appearance: auto; }
 .dm-sidebar-item[aria-current]:not([aria-current=false]) {background:light-dark(#e1e1e2,#232325);color:light-dark(#1b1b1b,white)}
 .dm-sidebar-header {width:100%;container-type:inline-size;height:44px;gap:4px;margin-bottom:8px;flex:none}
 .dm-sidebar-footer {margin-top:auto;flex:none;flex-wrap:wrap;gap:2px}
+.dm-sidebar-footer:has(> .dm-theme-toggle) {display:grid;grid-template-columns:minmax(0,1fr) auto;width:100%}
+.dm-sidebar-footer:has(> .dm-theme-toggle) > * {grid-column:1/-1}
+.dm-sidebar-footer > .dm-sidebar-item:has(+ .dm-theme-toggle) {grid-column:1}
+.dm-sidebar-footer > .dm-theme-toggle.dm-icon {grid-column:2}
 .dm-app-switcher {height:28px;padding:0 5px;margin-right:auto;border-radius:8px;letter-spacing:-.2px}
 .dm-app-switcher > svg {color:light-dark(#5c5c5e,#929294);flex:none;stroke-width:2.5;margin-left:3px}
 .dm-app-mark {display:grid;place-items:center;width:20px;height:20px;flex:none;border-radius:8px;background:linear-gradient(145deg,#969bff,#5751d7);box-shadow:inset 0 1px 1px #ffffff66;color:white}

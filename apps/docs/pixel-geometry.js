@@ -52,7 +52,9 @@ export function measure(root, { theme, overlay = false }) {
       const padding = el.matches('.dm-card') ? 16 : el.matches('.dm-alert') ? 8 : 12;
       if (css.padding !== `${padding}px`) issue(`padding ${css.padding}, expected ${padding}px`);
     }
-    if (el.matches('.dm-skeleton, .dm-progress, .dm-badge, .dm-kbd, .dm-avatar') &&
+    if (el.matches('.dm-status-bar .dm-status-chip')) {
+      if (css.backgroundColor !== 'rgba(0, 0, 0, 0)' || css.padding !== '0px 4px') issue('expected quiet status text');
+    } else if (el.matches('.dm-skeleton, .dm-progress, .dm-badge, .dm-kbd, .dm-avatar') &&
         (box.height < 5 || css.backgroundColor === 'rgba(0, 0, 0, 0)')) issue('missing fill');
     if (el.matches('.dm-button[data-variant=primary], .dm-input:not(.dmx-editor-title), .dm-menu, .dm-popover, .dm-dialog') &&
         (css.color === css.backgroundColor || css.backgroundColor === 'rgba(0, 0, 0, 0)')) issue('missing contrast or fill');

@@ -175,6 +175,16 @@ for (const theme of ['light', 'dark']) {
     await expect(page.locator('.guide-stage .dm-status-chip')).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
   });
 
+  test('account row fills the footer above settings in ' + theme, async ({page}) => {
+    await page.emulateMedia({colorScheme: theme});
+    await page.goto(process.env.DOCS_URL + '/docs/sidebar-footer');
+    const footer = page.locator('.guide-stage .dm-sidebar-footer');
+    const account = await footer.getByRole('link', {name:'Account'}).boundingBox();
+    const settings = await footer.getByRole('link', {name:'Settings'}).boundingBox();
+    expect(account.width).toBe((await footer.boundingBox()).width);
+    expect(account.y + account.height).toBeLessThan(settings.y);
+  });
+
   for (const preview of ['app-shell', 'app-starter', 'app-sidebar']) {
     test('pinned settings and theme share a row in ' + preview + ' ' + theme, async ({ page }) => {
       await page.emulateMedia({ colorScheme: theme });

@@ -4,7 +4,7 @@ export const examples = {
   'app-shell': ['.dm-page-title:text-is("Overview")', '.dm-status-bar :text-is("Online")', '.dm-app-header:has-text("Overview")'],
   'app-sidebar': ['.dm-app-header:has-text("Overview")'],
   'sidebar-header': ['.dm-sidebar-header button[aria-label="Atlas options"]:has-text("Atlas")', '.dm-app-mark[aria-hidden=true] svg'],
-  'sidebar-footer': ['.dm-sidebar-footer button[aria-label^="Switch to"]'],
+  'sidebar-footer': ['.dm-sidebar-footer a:has-text("Account")', '.dm-sidebar-footer a:has-text("Settings")', '.dm-sidebar-footer button[aria-label^="Switch to"]'],
   'sidebar-group': ['button[aria-expanded=true]:has-text("Saved")'],
   'sidebar-item': ['a.dm-sidebar-item:has-text("99+")'],
   'app-switcher': ['button.dm-app-switcher:has-text("Atlas")'],

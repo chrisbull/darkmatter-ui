@@ -1,7 +1,10 @@
 'use client';
+import { Settings } from 'lucide-react';
 import {
   AppShell,
   AppSidebar,
+  SidebarFooter,
+  ThemeToggle,
   SidebarGroup,
   SidebarItem,
   AppHeader,
@@ -11,7 +14,17 @@ import {
 } from '@darkmatter-ui/react';
 export default function Example() {
   const sidebar = (
-    <AppSidebar storageKey="example:sidebar">
+    <AppSidebar
+      storageKey="example:sidebar"
+      footer={
+        <SidebarFooter>
+          <SidebarItem icon={<Settings />} asChild>
+            <a href="#settings">Settings</a>
+          </SidebarItem>
+          <ThemeToggle />
+        </SidebarFooter>
+      }
+    >
       <SidebarGroup label="Places">
         <SidebarItem dot="var(--dm-success)" asChild>
           <a href="#coast">Coast</a>
@@ -29,6 +42,7 @@ export default function Example() {
           <PageTitle>Places</PageTitle>
           <div id="coast">Coast</div>
           <div id="hills">Hills</div>
+          <div id="settings">Settings</div>
         </Container>
       </AppShell>
     </ThemeProvider>
