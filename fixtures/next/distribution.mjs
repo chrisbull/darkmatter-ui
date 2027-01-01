@@ -162,9 +162,18 @@ async function starter(scratch, release) {
       await page.getByRole('link',{name:'Collection',exact:true}).click();
       await page.getByRole('link',{name:/River bend/}).click();
       await expect(page.getByRole('heading',{name:'River bend'})).toBeVisible();
-      await page.getByRole('link',{name:'Preferences'}).click();
+      await expect(page.locator('.dm-sidebar-groups')).not.toContainText('Settings');
+      await page.locator('.dm-sidebar-footer').getByRole('link',{name:'Settings'}).click();
+      await expect(page.locator('.dm-sidebar-footer a')).toHaveAttribute('aria-current','page');
       await page.getByLabel('System').check();
       await expect(page.locator('.dm-app-shell')).toHaveCSS('color-scheme','light');
+      for (const invalid of [null, [], 'text', {width: 288}, {pinned:false}, {width:'210',pinned:true,folded:[]},
+        {width:331,pinned:false,folded:['Workspace']}]) {
+        await page.context().addCookies([{url:release.origin,name:'dm-sidebar',value:encodeURIComponent(JSON.stringify(invalid))}]);
+        await page.reload();
+        await expect(page.locator('.dm-app-sidebar')).toHaveCSS('width','244px');
+        await expect(page.getByRole('button',{name:'Workspace',exact:true})).toHaveAttribute('aria-expanded','true');
+      }
       assert.deepEqual(errors,[]);
       console.log('PASS starter server preferences and four routes');
     } finally {await browser.close()}

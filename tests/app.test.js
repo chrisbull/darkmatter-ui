@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest';
 import { execFileSync } from 'node:child_process';
-import { mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, writeFileSync, readFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { item } from '../registry/items.mjs';
@@ -63,6 +63,39 @@ test('check reports shell copies, nested pages, missing rules and size overrides
     write('page.tsx', '<Container><Card /></Container>\n<Container/>');
     write('site.css', '.dm-app-header {height:80px} /* dm-ignore: print only */');
     expect(run()).toContain('passed');
+  } finally {
+    rmSync(cwd, { recursive: true });
+  }
+});
+
+test('layouts reach rendered components through local, alias and workspace imports only', () => {
+  const cwd = mkdtempSync(join(tmpdir(), 'dm-layout-'));
+  const write = (file, text) => writeFileSync(join(cwd, file), text);
+  const check = () => execFileSync(process.execPath, [resolve('packages/react/check.mjs'), 'check'], {
+    cwd, stdio: 'pipe',
+  }).toString();
+  try {
+    mkdirSync(join(cwd, 'apps/site/app'), { recursive: true });
+    mkdirSync(join(cwd, 'packages/ui/src'), { recursive: true });
+    write('darkmatter.md', 'Rules');
+    write('packages/ui/package.json', JSON.stringify({name:'@workspace/ui',exports:{'./*':'./src/*.tsx'}}));
+    write('packages/ui/src/frame.tsx', 'export const Frame = () => <AppShell/>;');
+    write('apps/site/tsconfig.json', `{
+      // Shared UI
+      "compilerOptions": { "paths": { "@/*": ["./*"], }, },
+    }`);
+    write('apps/site/app/layout.tsx', "import View from './view'; export default () => <View />");
+    write('apps/site/app/view.tsx', 'export default () => <AppShell />');
+    expect(check()).toContain('passed');
+    write('apps/site/app/view.tsx', "import {Panel} from '@/panel'; export default () => <Panel />");
+    write('apps/site/panel.tsx', "import {Frame as Surface} from '@workspace/ui/frame'; export const Panel = () => <Surface/>");
+    expect(check()).toContain('passed');
+    write('apps/site/panel.tsx', "import {Frame} from '@workspace/ui/frame'; export const Panel = () => <main/>");
+    expect(check).toThrow(/Use AppShell in a layout/);
+    write('apps/site/panel.tsx', "import View from './app/view'; export const Panel = () => <View/>");
+    expect(check).toThrow(/Use AppShell in a layout/);
+    write('apps/site/app/layout.tsx', 'export default () => <main/>');
+    expect(check).toThrow(/Use AppShell in a layout/);
   } finally {
     rmSync(cwd, { recursive: true });
   }

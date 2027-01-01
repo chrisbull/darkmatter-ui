@@ -25,7 +25,7 @@ for (const width of [360, 1440, 2056, 720])
         'line-height': '19.5px',
       });
       await css('main#content', { 'border-radius': '11px', 'border-width': '1px', overflow: 'clip' });
-      await css('.dm-app-header', { height: '44px', 'padding-right': mobile ? '8px' : '20px' });
+      await css('.dm-app-header', { height: '44px', 'padding-left': mobile ? '8px' : '20px', 'padding-right': mobile ? '8px' : '20px' });
       await css('.dm-app-header > svg', { width: '16px' });
       await css('.dm-header-action', { height: mobile ? '44px' : '28px', 'font-size': '12px' });
       await css('.dm-status-bar', { height: '36px' });
@@ -145,3 +145,67 @@ test('calendar shows recurring events and supports keyboard rescheduling', async
   await page.getByLabel('End Trail survey').fill('14:30');
   await expect(page.locator('.guide-stage output')).toContainText('13:30–14:30');
 });
+
+for (const theme of ['light', 'dark']) {
+  test('quiet status links and standalone chips in ' + theme, async ({ page }) => {
+    await page.emulateMedia({ colorScheme: theme });
+    await page.goto(process.env.DOCS_URL + '/docs/status-bar');
+    const bar = page.locator('.guide-stage .dm-status-bar');
+    const chip = bar.locator('.dm-status-chip').first();
+    await expect(chip).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await expect(chip).toHaveCSS('padding', '0px 4px');
+    await expect(chip).toHaveCSS('color', await bar.evaluate(el => getComputedStyle(el).color));
+    const link = bar.getByRole('link', { name: 'Sync failed' });
+    const danger = await bar.evaluate(el => {
+      const sample = document.createElement('span');
+      sample.style.color = 'var(--dm-danger)';
+      el.append(sample);
+      const color = getComputedStyle(sample).color;
+      sample.remove();
+      return color;
+    });
+    await expect(link).toHaveCSS('color', danger);
+    await expect(link).toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+    await link.hover();
+    await expect(link).toHaveCSS('text-decoration-line', 'underline');
+    await page.keyboard.press('Tab');
+    await link.focus();
+    await expect(link).toHaveCSS('outline-style', 'solid');
+    await page.goto(process.env.DOCS_URL + '/docs/status-chip');
+    await expect(page.locator('.guide-stage .dm-status-chip')).not.toHaveCSS('background-color', 'rgba(0, 0, 0, 0)');
+  });
+
+  for (const preview of ['app-shell', 'app-starter', 'app-sidebar']) {
+    test('pinned settings and theme share a row in ' + preview + ' ' + theme, async ({ page }) => {
+      await page.emulateMedia({ colorScheme: theme });
+      await page.setViewportSize({ width: 1440, height: 850 });
+      await page.goto(process.env.DOCS_URL + '/preview/' + preview);
+      const nav = page.locator('.dm-app-sidebar:visible');
+      const footer = nav.locator('.dm-sidebar-footer');
+      const settings = footer.locator('.dm-sidebar-item').filter({hasText: 'Settings'});
+      await expect(settings).toBeVisible();
+      await expect(nav.locator('.dm-sidebar-groups')).not.toContainText('Settings');
+      for (const width of [192, 244, 330, 360]) {
+        const mobile = width === 360;
+        if (mobile) {
+          await page.setViewportSize({ width, height: 800 });
+          await page.getByLabel('Open navigation').click();
+        } else {
+          await page.getByRole('separator').press(width === 192 ? 'Home' : width === 244 ? 'Enter' : 'End');
+          await expect(nav).toHaveCSS('width', width + 'px');
+        }
+        const row = await footer.boundingBox();
+        const item = await settings.boundingBox();
+        const toggle = await footer.locator('.dm-theme-toggle').boundingBox();
+        expect(item.y + item.height/2).toBe(toggle.y + toggle.height/2);
+        expect(item.x).toBe(row.x);
+        expect(item.x + item.width + 2).toBe(toggle.x);
+        expect(toggle.x + toggle.width).toBe(row.x + row.width);
+        expect(toggle.width).toBe(mobile ? 44 : 28);
+        if (process.env.PIXEL_SHOTS) await page.screenshot({
+          path: join(process.env.PIXEL_SHOTS, 'footer', preview + '-' + theme + '-' + width + '.png')
+        });
+      }
+    });
+  }
+}
