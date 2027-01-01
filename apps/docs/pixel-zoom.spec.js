@@ -6,7 +6,8 @@ import { examples, opened } from './pixel-contracts.js';
 
 // Chromium exposes real tab zoom only to extensions. Use a temporary profile and
 // an empty, permissionless service worker, never a locally installed browser.
-test('native zoom: select and open filter panel at 125%, 150%, 200%', async ({ playwright }, info) => {
+test('native zoom: dashboard, select and open filter panel at 100%, 125%, 150%, 200%', async ({ playwright }, info) => {
+  test.setTimeout(90000);
   const { chromium } = playwright;
   const temp = info.outputPath('native-zoom');
   const extension = join(temp, 'extension');
@@ -29,14 +30,14 @@ test('native zoom: select and open filter panel at 125%, 150%, 200%', async ({ p
     const [width, dpr] = await page.evaluate(() => [innerWidth, devicePixelRatio]);
     // page.screenshot clips the physical surface to the zoomed CSS viewport.
     const capture = process.env.PIXEL_SHOTS && await context.newCDPSession(page);
-    for (const zoom of [1.25, 1.5, 2]) {
+    for (const zoom of [1, 1.25, 1.5, 2]) {
       const actual = await worker.evaluate(async factor => {
         const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
         await chrome.tabs.setZoom(tab.id, factor);
         return chrome.tabs.getZoom(tab.id);
       }, zoom);
       expect(actual).toBeCloseTo(zoom);
-      for (const id of ['select', 'view-toolbar']) {
+      for (const id of ['select', 'view-toolbar', 'metric-card', 'sortable-header', 'time-series-chart']) {
         await page.goto(`${process.env.DOCS_URL}/docs/${id}`);
         await page.waitForFunction(([w, d, z]) =>
           Math.abs(innerWidth * z - w) < 3 && Math.abs(devicePixelRatio - d * z) < 0.02, [width, dpr, zoom]);
@@ -55,6 +56,20 @@ test('native zoom: select and open filter panel at 125%, 150%, 200%', async ({ p
           expect(png.readUInt32BE(16), 'uncropped PNG width').toBeGreaterThanOrEqual(width * dpr - 1);
           await mkdir(dir, { recursive: true });
           await writeFile(join(dir, `light-native-${zoom * 100}pct-${overlay ? 'open' : 'rest'}.png`), png);
+        }
+        if (['metric-card', 'sortable-header', 'time-series-chart'].includes(id)) {
+          await page.emulateMedia({ colorScheme: 'dark' });
+          await expect(stage.locator('.dm-ui').first()).toHaveCSS('color-scheme', 'dark');
+          if (id === 'time-series-chart') {
+            await stage.getByRole('slider').press('End');
+            await expect(stage.locator('.dm-series-tip')).toBeInViewport({ ratio: 1 });
+          }
+          expect(await stage.evaluate(measure, { theme: 'dark' }), `${id} dark at ${zoom}`).toEqual([]);
+          if (capture) {
+            const { data } = await capture.send('Page.captureScreenshot');
+            await writeFile(join(process.env.PIXEL_SHOTS, 'chromium', id, `dark-native-${zoom * 100}pct.png`), Buffer.from(data, 'base64'));
+          }
+          await page.emulateMedia({ colorScheme: 'light' });
         }
       }
     }

@@ -97,7 +97,18 @@ export function measure(root, { theme, overlay = false }) {
     // their own containers. Never exempt the whole subtree of a table or scroll area.
     if (el.matches('button, label, .dm-field, .dm-input-group, .dm-filter-chip, .dm-cluster, .dm-days, .dm-options, .dmx-builder-panel, .dmx-admin-filters, .dmx-header, .dmx-row, .dmx-card, .dmx-mail') &&
         !el.matches('.dm-checkbox') && el.scrollWidth > el.clientWidth + 1) issue(`local overflow ${el.scrollWidth} > ${el.clientWidth}`);
-    if (el.matches('svg, .dm-icon > span')) {
+    if (el.matches('.dm-series-line > svg')) {
+      const plot = el.closest('.dm-series-plot').getBoundingClientRect();
+      const path = el.querySelector('path');
+      // Firefox includes stroke caps in the path's client rect. Compare the
+      // centerline with SVG coordinates, then the entire SVG with the plot.
+      const bounds = path?.getBBox();
+      const view = el.viewBox.baseVal;
+      if (outside(box, plot) || outside(plot, box) || !path?.getTotalLength() ||
+          bounds.x < view.x || bounds.y < view.y || bounds.x + bounds.width > view.x + view.width ||
+          bounds.y + bounds.height > view.y + view.height || getComputedStyle(path).stroke === 'none')
+        issue('series missing, clipped or not aligned with plot');
+    } else if (el.matches('svg, .dm-icon > span')) {
       const button = el.closest('button, .dm-drop-target, .dm-swatches label');
       if (el.matches('svg:not(.dm-gauge svg)') && (box.width < 10 || box.height < 10 || Math.abs(box.width - box.height) > 1 || !el.getBBox().width)) issue(`icon ${box.width}×${box.height}`);
       if (el.matches('svg.lucide')) {

@@ -1,0 +1,14 @@
+---
+title: MetricCard
+description: "Select the KPI to plot without losing its value or comparison."
+---
+
+## Props
+
+Pass `label`, a formatted `value`, `selected` and `onClick`. The optional `change` and `hint` explain the comparison. Include a sign or words, not just a color. Use `disabled` when a metric cannot be selected. Content sits inside a native button, so keep links and other actions outside it.
+
+Use a named `StatGroup` and keep the selected metric in the parent. Selecting the current card again keeps the chart visible. Use `Stat` for a read-only number or a link instead.
+
+## Keyboard
+
+Tab to an enabled card and press Enter or Space to select it. The button announces its state with `aria-pressed`.

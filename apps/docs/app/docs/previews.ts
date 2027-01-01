@@ -41,6 +41,9 @@ import Avatar from '../../examples/avatar';
 import Badge from '../../examples/badge';
 import Kbd from '../../examples/kbd';
 import Table from '../../examples/table';
+import SortableHeader from '../../examples/sortable-header';
+import MetricCard from '../../examples/metric-card';
+import TimeSeriesChart from '../../examples/time-series-chart';
 import Typography from '../../examples/typography';
 import Alert from '../../examples/alert';
 import Empty from '../../examples/empty';
@@ -212,6 +215,9 @@ export const previews: Record<string, React.ComponentType> = {
   badge: Badge,
   kbd: Kbd,
   table: Table,
+  'sortable-header': SortableHeader,
+  'metric-card': MetricCard,
+  'time-series-chart': TimeSeriesChart,
   typography: Typography,
   alert: Alert,
   empty: Empty,

@@ -1,0 +1,14 @@
+---
+title: TimeSeriesChart
+description: "Inspect a time series, compare periods and read the exact values in a table."
+---
+
+## Props
+
+Pass a series `label` and `points: readonly TimeSeriesPoint[]` in chronological order. Each point has a `label`, a `value: number | null` and an optional `comparison` with its own label and value. The chart spaces points evenly. Keep the interval label and set `value: null` for a missing reading so the line breaks without shifting the following dates.
+
+Set `comparisonLabel` to name the dashed series. Hiding it keeps the scale fixed. Use `formatValue` to format numbers on both series and the axis. Amounts must share a unit. The table distinguishes zero from missing or non-finite readings.
+
+## Keyboard
+
+Tab to the plot. Use Left and Right to step through readings, Home and End to jump, and Escape to dismiss the details. Activate the comparison button to hide or restore it. Choose **View table** for the same periods and values in reading order.

@@ -1,0 +1,14 @@
+---
+title: SortableHeader
+description: "Sort a table by a column and show the current direction."
+---
+
+## Props
+
+Use `SortableHeader` in a header row instead of a `th`. Supply the column name as `children`. Set `direction` to `ascending` or `descending` only on the sorted column. Omit it on the others. Only the sorted column announces `aria-sort`.
+
+`onSort(next: SortDirection)` requests ascending order first, then alternates. The parent owns the active column and row order. Set `align="end"` for a numeric heading or `disabled` to prevent activation.
+
+## Keyboard
+
+Tab to an enabled column button. Enter or Space requests a sort and leaves focus on that button.

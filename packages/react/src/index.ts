@@ -31,3 +31,5 @@ export * from './feedback.js';
 export * from './interactions.js';
 export * from './event-calendar.js';
 export * from './photo-cropper.js';
+export * from './dashboard.js';
+export * from './time-series-chart.js';

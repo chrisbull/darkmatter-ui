@@ -86,6 +86,7 @@ apps/docs/content/docs/live-time.mdx
 apps/docs/content/docs/loading-line.mdx
 apps/docs/content/docs/members.mdx
 apps/docs/content/docs/meter-row.mdx
+apps/docs/content/docs/metric-card.mdx
 apps/docs/content/docs/multi-select.mdx
 apps/docs/content/docs/nav-search.mdx
 apps/docs/content/docs/navigation-tabs.mdx
@@ -119,6 +120,7 @@ apps/docs/content/docs/sidebar-item.mdx
 apps/docs/content/docs/sidebar.mdx
 apps/docs/content/docs/skeleton.mdx
 apps/docs/content/docs/slider.mdx
+apps/docs/content/docs/sortable-header.mdx
 apps/docs/content/docs/spinner.mdx
 apps/docs/content/docs/split-pane.mdx
 apps/docs/content/docs/stat-group.mdx
@@ -135,6 +137,7 @@ apps/docs/content/docs/textarea.mdx
 apps/docs/content/docs/theme-switch.mdx
 apps/docs/content/docs/theme-toggle.mdx
 apps/docs/content/docs/thinking-steps.mdx
+apps/docs/content/docs/time-series-chart.mdx
 apps/docs/content/docs/toast.mdx
 apps/docs/content/docs/toggle-group.mdx
 apps/docs/content/docs/toggle.mdx
@@ -209,6 +212,7 @@ apps/docs/examples/live-time.tsx
 apps/docs/examples/loading-line.tsx
 apps/docs/examples/members.tsx
 apps/docs/examples/meter-row.tsx
+apps/docs/examples/metric-card.tsx
 apps/docs/examples/multi-select.tsx
 apps/docs/examples/nav-search.tsx
 apps/docs/examples/navigation-tabs.tsx
@@ -242,6 +246,7 @@ apps/docs/examples/sidebar-item.tsx
 apps/docs/examples/sidebar.tsx
 apps/docs/examples/skeleton.tsx
 apps/docs/examples/slider.tsx
+apps/docs/examples/sortable-header.tsx
 apps/docs/examples/spinner.tsx
 apps/docs/examples/split-pane.tsx
 apps/docs/examples/stat-group.tsx
@@ -258,6 +263,7 @@ apps/docs/examples/textarea.tsx
 apps/docs/examples/theme-switch.tsx
 apps/docs/examples/theme-toggle.tsx
 apps/docs/examples/thinking-steps.tsx
+apps/docs/examples/time-series-chart.tsx
 apps/docs/examples/toast.tsx
 apps/docs/examples/toggle-group.tsx
 apps/docs/examples/toggle.tsx
@@ -326,6 +332,7 @@ packages/react/src/checkbox.tsx
 packages/react/src/choices.tsx
 packages/react/src/commands.ts
 packages/react/src/controls.tsx
+packages/react/src/dashboard.tsx
 packages/react/src/dates.tsx
 packages/react/src/dialog.tsx
 packages/react/src/disclosure.tsx
@@ -356,6 +363,7 @@ packages/react/src/styles.css
 packages/react/src/styles.css.d.ts
 packages/react/src/tabs.tsx
 packages/react/src/theme.tsx
+packages/react/src/time-series-chart.tsx
 packages/react/src/tooltip.tsx
 packages/react/src/views.ts
 packages/react/tsconfig.json
@@ -406,6 +414,7 @@ release/source.txt
 release/tree.mjs
 tests/app.test.js
 tests/catalog.test.js
+tests/dashboard.test.js
 tests/distribution.test.js
 tests/react-package.test.js
 tests/release.test.js

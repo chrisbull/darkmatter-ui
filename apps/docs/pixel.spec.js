@@ -152,6 +152,50 @@ async function checkStates(page, scope, root, id, theme, touch, shot) {
       await shot('hover');
     }
   }
+  if (id === 'time-series-chart') {
+    const plot = root.getByRole('slider');
+    const tip = root.locator('.dm-series-tip');
+    await plot.press('End');
+    await expect(tip).toContainText('Jun 28: 42');
+    await expect(tip).toContainText('Jun 14: 32');
+    const bounds = await plot.boundingBox();
+    const box = await tip.boundingBox();
+    expect(box.x).toBeGreaterThanOrEqual(bounds.x - 1);
+    expect(box.x + box.width).toBeLessThanOrEqual(bounds.x + bounds.width + 1);
+    for (const dot of await plot.locator('.dm-series-dot').all()) {
+      const marker = await dot.boundingBox();
+      expect(box.y >= marker.y + marker.height || box.y + box.height <= marker.y, 'tooltip covers final readings').toBe(true);
+    }
+    await shot('inspect');
+    await plot.press('Escape');
+    await expect(tip).toHaveCount(0);
+    const broken = await page.addStyleTag({ content: '.dm-series-line > svg { width: 50% !important }' });
+    expect(await root.evaluate(measure, { theme })).toContainEqual(expect.stringContaining('not aligned with plot'));
+    await broken.evaluate(el => el.remove());
+    expect(await root.evaluate(measure, { theme })).toEqual([]);
+    await root.getByRole('button', { name: 'View table' }).click();
+    await expect(root.getByRole('row')).toHaveCount(15);
+    expect(await root.evaluate(measure, { theme })).toEqual([]);
+  } else if (id === 'metric-card') {
+    const distance = root.getByRole('button', { name: /Distance/ });
+    await distance.press('Space');
+    await distance.press('Enter');
+    await expect(distance).toHaveAttribute('aria-pressed', 'true');
+    await expect(root.locator('.dm-metric-card[aria-pressed=true]')).toHaveCount(1);
+    await expect(root.getByRole('slider', { name: 'Distance' })).toHaveAttribute('aria-valuetext', /76 mi/);
+    expect(await root.evaluate(measure, { theme })).toEqual([]);
+    await shot('selected');
+  } else if (id === 'sortable-header') {
+    const miles = root.getByRole('button', { name: 'Miles' });
+    await miles.click();
+    await expect(root.locator('tbody td:first-child')).toHaveText(['Summit', 'Ridge', 'Bay']);
+    await miles.press('Enter');
+    await expect(root.locator('tbody td:first-child')).toHaveText(['Bay', 'Ridge', 'Summit']);
+    await expect(root.locator('[aria-sort]')).toHaveText('Miles');
+    await expect(root.locator('[aria-sort]')).toHaveAttribute('aria-sort', 'descending');
+    await expect(miles).toBeFocused();
+    await shot('sorted');
+  }
   let panel = opened[id];
   if (id === 'sidebar') {
     if (await root.locator('.dm-sidebar-open').isVisible()) panel = '.dm-sidebar-drawer:has(nav.dm-app-sidebar:has-text("Maps"))';

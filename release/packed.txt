@@ -15,6 +15,8 @@ dist/commands.d.ts
 dist/commands.js
 dist/controls.d.ts
 dist/controls.js
+dist/dashboard.d.ts
+dist/dashboard.js
 dist/dates.d.ts
 dist/dates.js
 dist/dialog.d.ts
@@ -73,6 +75,8 @@ dist/tabs.d.ts
 dist/tabs.js
 dist/theme.d.ts
 dist/theme.js
+dist/time-series-chart.d.ts
+dist/time-series-chart.js
 dist/tooltip.d.ts
 dist/tooltip.js
 dist/views.d.ts

@@ -115,6 +115,36 @@ function ControlDetails() {
     </>
   );
 }
+function Dashboard({ theme }: { theme: 'light' | 'dark' }) {
+  const [short, select] = useState(false);
+  const [empty, setEmpty] = useState(false);
+  const [direction, sort] = useState<UI.SortDirection>();
+  const points: UI.TimeSeriesPoint[] = [
+    { label: 'Mon', value: -2, comparison: { label: 'Mar 2', value: 100 } },
+    { label: 'Tue', value: null, comparison: { label: 'Mar 3', value: 20 } },
+    { label: 'Wed', value: 0, comparison: { label: 'Mar 4', value: null } },
+  ];
+  return (
+    <UI.ThemeProvider theme={theme} role="region" aria-label={theme === 'light' ? 'Dashboard day' : 'Dashboard night'} style={{ padding: 12, minWidth: 0 }}>
+      <UI.StatGroup role="group" aria-label="Period">
+        <UI.MetricCard label="Week" value="−2" selected={!short} onClick={() => select(false)} />
+        <UI.MetricCard label="Monday" value="−2" selected={short} onClick={() => select(true)} />
+      </UI.StatGroup>
+      <UI.MetricCard label="Forecast" value="Pending" selected={false} disabled />
+      <UI.Button onClick={() => setEmpty(!empty)}>{empty ? 'Restore readings' : 'Clear readings'}</UI.Button>
+      <UI.TimeSeriesChart label="Change" points={empty ? [] : short ? points.slice(0, 1) : points}
+        comparisonLabel={short ? 'Previous interval, same reporting window in the preceding quarter' : 'Previous'}
+        formatValue={n => `${n} km`} />
+      <UI.Table aria-label="Routes">
+        <thead><tr>
+          <UI.SortableHeader direction={direction} onSort={sort}>Region</UI.SortableHeader>
+          <UI.SortableHeader align="end" disabled onSort={sort}>Rank</UI.SortableHeader>
+        </tr></thead>
+        <tbody><tr><td>West</td><td>1</td></tr></tbody>
+      </UI.Table>
+    </UI.ThemeProvider>
+  );
+}
 function Sample() {
   return (
     <>
@@ -147,6 +177,8 @@ export function Examples() {
       <UI.ThemeProvider theme="light" role="region" aria-label="Updates">
         <ChangingChoices />
       </UI.ThemeProvider>
+      <Dashboard theme="light" />
+      <Dashboard theme="dark" />
     </main>
   );
 }

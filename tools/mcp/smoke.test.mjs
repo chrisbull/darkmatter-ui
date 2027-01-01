@@ -48,10 +48,13 @@ test('catalog over stdio from outside the project root', async t => {
   }
   const search = async args => JSON.parse(await text('search_components', args));
   const all = await search({});
-  assert.equal(new Set(all.map(item => item.id)).size, 122);
-  assert.equal(all.filter(item => item.kind === 'control').length, 102);
+  assert.equal(new Set(all.map(item => item.id)).size, 125);
+  assert.equal(all.filter(item => item.kind === 'control').length, 105);
   assert.deepEqual(all.filter(item => item.kind === 'block').map(item => item.id).sort(), [...blocks].sort());
   assert.ok((await search({ query: ' Issue Board ' })).some(item => item.id === 'issue-board'));
+  for (const id of ['metric-card', 'sortable-header', 'time-series-chart']) {
+    assert.ok((await search({ query: id })).some(item => item.id === id && item.kind === 'control'));
+  }
   assert.deepEqual(await search({ query: 'absent-slug' }), []);
   for (const { id, kind } of all) {
     const detail = await text('get_component', { id });

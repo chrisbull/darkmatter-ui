@@ -9,7 +9,7 @@ const controls = [...inventory.matchAll(/const (?:foundations|product|shell) = `
 const slug = (name) => name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
 
 test('one guide per installed family and editable block plus quick start', () => {
-  expect(controls).toHaveLength(103);
+  expect(controls).toHaveLength(106);
   const expected = ['index', ...new Set([...controls.map(slug), ...blocks])];
   expect(readdirSync('apps/docs/content/docs').sort()).toEqual(expected.map((id) => `${id}.mdx`).sort());
   for (const id of expected) {

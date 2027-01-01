@@ -559,6 +559,69 @@ for (const name of ['Light', 'Dark', 'Standalone'])
     await expect(dismiss).toHaveCount(0);
   });
 
+test('@inventory dashboard controls hydrate with independent state and a stable shared scale', async ({ page }) => {
+  const host = scope(page, 'Dashboard day');
+  const plot = host.getByRole('slider', { name: 'Change' });
+  const tip = host.locator('.dm-series-tip');
+  const compare = button(host, 'Previous');
+  await expect(button(host, 'Forecast')).toBeDisabled();
+  await expect(button(host, 'Rank')).toBeDisabled();
+  await expect(button(host, 'Week')).toHaveAttribute('aria-pressed', 'true');
+  await button(host, 'Region').press('Enter');
+  await expect(host.locator('[aria-sort]')).toHaveAttribute('aria-sort', 'ascending');
+  await button(host, 'Region').press('Space');
+  await expect(host.locator('[aria-sort]')).toHaveAttribute('aria-sort', 'descending');
+  await expect(scope(page, 'Dashboard night').locator('[aria-sort]')).toHaveCount(0);
+
+  await plot.press('End');
+  await expect(plot).toHaveAttribute('aria-valuetext', 'Change, Wed: 0 km; Previous, Mar 4: Unavailable');
+  await plot.press('ArrowLeft');
+  await expect(tip).toContainText('Tue: Unavailable');
+  await plot.press('Home');
+  await expect(tip).toContainText('Mon: -2 km');
+  await plot.press('ArrowRight');
+  await expect(plot).toHaveAttribute('aria-valuenow', '2');
+  await plot.press('Escape');
+  await expect(tip).toHaveCount(0);
+  await plot.hover({ position: { x: 1, y: 20 } });
+  await expect(tip).toContainText('Mar 2: 100 km');
+  await compare.click();
+  await expect(compare).toHaveAttribute('aria-pressed', 'false');
+  await expect(host.locator('.dm-series-line[data-comparison]')).toHaveCount(0);
+  await expect(host.locator('.dm-series-scale')).toContainText('100 km');
+  await button(host, 'View table').click();
+  const table = host.getByRole('table', { name: 'Change' });
+  await expect(table.getByRole('columnheader')).toHaveCount(2);
+  await compare.click();
+  await expect(table.getByRole('columnheader')).toHaveCount(3);
+  await expect(table.getByRole('row').nth(2).getByRole('cell')).toHaveText(['Unavailable', 'Mar 3 20 km']);
+  await button(host, 'View chart').click();
+  await plot.press('End');
+  // A parent can replace data without taking focus from the chart.
+  await button(host, 'Monday').evaluate(el => el.click());
+  await expect(plot).toHaveAttribute('aria-valuenow', '1');
+  await expect(tip).toContainText('Mon: -2 km');
+  await expect(button(host, 'Monday')).toHaveAttribute('aria-pressed', 'true');
+  await expect(host.locator('path[d*="NaN"],path[d*="Infinity"]')).toHaveCount(0);
+  await button(host, 'Clear readings').evaluate(el => el.click());
+  await expect(host.getByText('No readings')).toBeVisible();
+  await expect(plot).toHaveCount(0);
+  await button(host, 'Restore readings').evaluate(el => el.click());
+  await expect(plot).toBeVisible();
+  await expect(tip).toHaveCount(0);
+  await page.setViewportSize({ width: 320, height: 950 });
+  await plot.press('Home');
+  await expect(tip).toBeVisible();
+  const before = await plot.boundingBox();
+  await tip.evaluate(el => { el.style.fontSize = '2rem'; });
+  await expect.poll(async () => tip.evaluate(el => {
+    const periods = el.closest('figure').querySelector('.dm-series-periods');
+    return el.getBoundingClientRect().top >= periods.getBoundingClientRect().bottom;
+  })).toBe(true);
+  expect((await plot.boundingBox()).height).toBe(before.height);
+  expect(await host.evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(1);
+});
+
 test('@inventory packed styles reflow and keep focus visible', async ({ page }) => {
   const light = scope(page, 'Light');
   const dark = scope(page, 'Dark');
