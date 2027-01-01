@@ -9,13 +9,13 @@
 
 A React kit with [106 shared controls](packages/react/README.md), 14 editable [blocks](registry/blocks) and six [starter items](registry/templates). The demo opens on an issue list with fictional records. Use Board, Inbox or Docs to explore. No account or database is required.
 
-Released under the [MIT license](LICENSE). The published [npm package](https://www.npmjs.com/package/@darkmatter-ui/react) is 0.1.0. **0.2.0 is a local release candidate.** Use the loopback registry below for the new controls and templates.
+Released under the [MIT license](LICENSE). Install the 0.2.0 controls from [npm](https://www.npmjs.com/package/@darkmatter-ui/react). The local registry supplies editable blocks and starter templates.
 
-For dashboards, use [MetricCard](apps/docs/content/docs/metric-card.mdx) to select a measure, [TimeSeriesChart](apps/docs/content/docs/time-series-chart.mdx) to compare periods, and [SortableHeader](apps/docs/content/docs/sortable-header.mdx) to sort a table. All three are in the candidate only.
+For dashboards, use [MetricCard](apps/docs/content/docs/metric-card.mdx) to select a measure, [TimeSeriesChart](apps/docs/content/docs/time-series-chart.mdx) to compare periods, and [SortableHeader](apps/docs/content/docs/sortable-header.mdx) to sort a table.
 
 ## New app
 
-Start the kit locally. In a fresh Next.js 16 App Router project with React 19, TypeScript, pnpm and shadcn initialized, set the scope in the project’s `.npmrc` as shown under [Install locally](#install-locally). The starter targets a root `app/` directory. Review conflicts with any generated placeholder layout and page.
+Start the kit locally to serve the starter. Run the commands below in a fresh Next.js 16 App Router project with React 19, TypeScript, pnpm and shadcn initialized. The starter targets a root `app/` directory. Review conflicts with any generated placeholder layout and page. For other blocks, see [Install locally](#install-locally).
 
 ```sh
 pnpm add @darkmatter-ui/react@0.2.0
@@ -90,7 +90,9 @@ In Release blockers, select issues across statuses and drag any selected title t
 
 ## Install locally
 
-Start from an initialized Next.js 16 App Router project with React 19, TypeScript, Tailwind 4, pnpm and `components.json`. Keep the local app running. The 0.2.0 blocks require `@darkmatter-ui/react@^0.2.0` and `lucide-react@1.94.0`. Only blocks that include issue tools or DataTable also install `@dnd-kit/core@6.3.1` (MIT). In the consumer's project-level `.npmrc`, direct only this scope to the local package source:
+Start from an initialized Next.js 16 App Router project with React 19, TypeScript, Tailwind 4, pnpm and `components.json`. Keep the local app running. The 0.2.0 blocks require `@darkmatter-ui/react@^0.2.0` and `lucide-react@1.94.0`. Only blocks that include issue tools or DataTable also install `@dnd-kit/core@6.3.1` (MIT).
+
+The controls come from npm by default. If you want to test an unpublished build, add this line to the consuming project's `.npmrc`. Remove it to switch back to npm:
 
 ```ini
 @darkmatter-ui:registry=http://127.0.0.1:3040/local-npm/
@@ -124,7 +126,7 @@ Both methods copy editable blocks under the configured components directory. Sta
 
 Install `record-composer.json`, `record-inspector.json`, `view-toolbar.json` or `data-table.json` instead of `workspace.json` for standalone record tools. The table includes the toolbar; the workspace does not install the table. See [the independent TSX examples](apps/docs/examples) and [server paging example](fixtures/next/resources.tsx).
 
-See [the controlled example](fixtures/next/host.tsx), [release inventory and blockers](docs/release.md), [contributing](CONTRIBUTING.md), [security reporting](SECURITY.md) and [changes](CHANGELOG.md).
+See [the controlled example](fixtures/next/host.tsx), [release inventory and remaining checks](docs/release.md), [contributing](CONTRIBUTING.md), [security reporting](SECURITY.md) and [changes](CHANGELOG.md).
 
 For optional administration, replace `workspace.json` in the command with `workspace-setup.json`, `settings.json`, `members.json` or `audit-log.json`. Each guide includes a standalone page. Hosts own authorization, data and persistence; supply only sanitized audit fields. See [the admin example](fixtures/next/admin-host.tsx).
 
@@ -132,7 +134,7 @@ For optional administration, replace `workspace.json` in the command with `works
 
 | Immutable block version | Supported controls | Verified locally |
 | --- | --- | --- |
-| 0.2.0 candidate (14 blocks and six starter items) | `@darkmatter-ui/react@^0.2.0` | 0.2.0 with a fixture-only 0.2.1 patch |
+| 0.2.0 (14 blocks and six starter items) | `@darkmatter-ui/react@^0.2.0` | 0.2.0 with a fixture-only 0.2.1 patch |
 | 0.1.0 (all 14 blocks) | `@darkmatter-ui/react@^0.1.0` | 0.1.0; workspace also tested with a fixture-only 0.1.1 patch |
 
 Commit your edits first. With the compatible range above in `package.json`, update only the controls. To compare copied source, point the alias at the desired block version and preview changes separately:

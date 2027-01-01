@@ -1,6 +1,6 @@
 # Darkmatter UI: architecture
 
-Developers import controls from `@darkmatter-ui/react`. The 0.2.0 candidate exposes 106 control families. Fourteen editable blocks and six starter items use the same package as the private Next.js host. The [specification](SPEC.md) defines the intended product.
+Developers install `@darkmatter-ui/react` from npm. Version 0.2.0 exports 106 control families. The local registry serves fourteen editable blocks and six starter items that use the same package as the private Next.js host. The [specification](SPEC.md) defines the intended product.
 
 Theme roles live in `packages/react/src/styles.css`. The workspace and guides use `--dm-shell` for navigation, `--dm-surface` for the main panel and `--dm-panel` for raised surfaces. `--dm-action` and `--dm-on-action` pair primary fills with readable text independently of `--dm-accent` indicators and `--dm-danger` actions.
 

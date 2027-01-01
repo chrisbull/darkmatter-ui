@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0 — 2027-01-01
 
 - Added MetricCard, SortableHeader and TimeSeriesChart. Select a metric, compare readings with the pointer or keyboard, switch to a table and sort columns.
 

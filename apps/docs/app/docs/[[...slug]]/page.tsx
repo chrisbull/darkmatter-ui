@@ -62,8 +62,8 @@ export default async function Page({ params }: Props) {
       </div>
       <h2>Installation</h2>
       <p>
-        Run <code>pnpm dev</code> in the kit checkout. Keep it running on this machine. Add this private scope
-        to the consumer’s project <code>.npmrc</code> before installing.
+        Install controls from npm. For editable blocks and starters, run <code>pnpm dev</code> in the kit checkout.
+        Add the line below to your project’s <code>.npmrc</code> only to test an unpublished build.
       </p>
       <Code label=".npmrc" text={`@darkmatter-ui:registry=${host}/local-npm/`} />
       <Code label="Install" text={block ? install(id) : `pnpm add ${controls.name}@${controls.version}`} />
@@ -101,7 +101,7 @@ export default async function Page({ params }: Props) {
       </p>
       {!standalone && (
         <p>
-          This page uses the local 0.2.0 candidate. For npm 0.1.0,
+          This example uses {controls.name} {controls.version}. On 0.1.0,
           use the <a href="/docs/container">page layout fallback</a>.
         </p>
       )}
@@ -134,7 +134,7 @@ export default async function Page({ params }: Props) {
       {!block && (
         <details>
           <summary>
-            Included with the local build of {controls.name} {controls.version}
+            Included with {controls.name} {controls.version}
           </summary>
           <ul>
             {Object.entries(controls.dependencies).map(([name, v]) => (
