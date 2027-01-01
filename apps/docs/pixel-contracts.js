@@ -1,7 +1,7 @@
 // Require the actual example, not just a nonempty stage or its launcher. Each selector
 // must match visible content. The stage is the iframe document for the two app previews.
 export const examples = {
-  'app-shell': ['.dm-page-title:text-is("Overview")'],
+  'app-shell': ['.dm-page-title:text-is("Overview")', '.dm-status-bar :text-is("Online")', '.dm-app-header:has-text("Overview")'],
   'app-sidebar': ['.dm-app-header:has-text("Overview")'],
   'sidebar-header': ['.dm-sidebar-header button[aria-label="Atlas options"]:has-text("Atlas")', '.dm-app-mark[aria-hidden=true] svg'],
   'sidebar-footer': ['.dm-sidebar-footer button[aria-label^="Switch to"]'],
@@ -12,7 +12,7 @@ export const examples = {
   'theme-switch': ['[role=radiogroup]:has-text("System")'],
   'app-header': ['.dm-app-title:text-is("Maps")'],
   'header-action': ['a.dm-header-action:text-is("Report")'],
-  'status-bar': ['footer:has-text("Online")'],
+  'status-bar': ['.dm-status-bar .dm-status-chip:text-is("Online")', '.dm-status-bar a:text-is("Sync failed")'],
   'status-chip': ['span.dm-status-chip:text-is("Offline")'],
   'page-title': ['h1:text-is("Field notes")'],
   'stat-group': ['.dm-stat-group:has-text("Trails")'],
