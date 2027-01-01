@@ -5,6 +5,7 @@ LICENSE
 README.md
 SECURITY.md
 app.json
+apps/docs/app/api/health/route.ts
 apps/docs/app/appearance.tsx
 apps/docs/app/docs/[[...slug]]/page.tsx
 apps/docs/app/docs/catalog.css

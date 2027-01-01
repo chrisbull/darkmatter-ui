@@ -6,7 +6,13 @@ Theme roles live in `packages/react/src/styles.css`. The workspace and guides us
 
 ## Local entry point
 
-`app.json` is the app’s manifest. `./setup.sh` installs the pinned pnpm workspace from the lockfile. `./run.sh` starts `pnpm run dev`, which builds the controls and registry then starts the Next 16 App Router app in `apps/docs` on `127.0.0.1` and the manifest port. The docs host derives Next’s `allowedDevOrigins` from the launcher’s comma-separated `DEV_ORIGINS`, ignoring blanks, wildcards and malformed hostnames without changing authentication. `/` mounts the registry Workspace directly with a docs link and optional local preferences. `/docs` opens Quick start and indexes 105 control guides and 20 public registry items. `/docs/<slug>` renders a live preview, typed reference and local install instructions. Stop and status use the same script. Neither route uses backend services, secrets or remote assets.
+`app.json` is the app’s manifest. `./setup.sh` installs the pinned pnpm workspace from the lockfile. `./run.sh` starts `pnpm run dev`, which builds the controls and registry then starts the Next 16 App Router app in `apps/docs` on `127.0.0.1` and the manifest port. The docs host derives Next’s `allowedDevOrigins` from the launcher’s comma-separated `DEV_ORIGINS`, ignoring blanks, wildcards and malformed hostnames without changing authentication. `/` mounts the registry Workspace directly with a docs link and optional local preferences. `/docs` opens Quick start and indexes 105 control guides and 20 public registry items. `/docs/<slug>` renders a live preview, typed reference and local install instructions. Neither route uses backend services, secrets or remote assets.
+
+`app.json` reserves ten ports starting at `port` for the catalog workspace. The independent website uses `webPort` outside that range by default. `apps/web/serve.cjs` runs Next directly through Node, so `dev` and `start` support the same `PORT` and `--port` overrides across shells. `NEXT_PUBLIC_SITE_URL` or the deployment address takes precedence for site metadata.
+
+`./run.sh status` requires an affirmative response from `healthPath` (`/api/health`). The handler rechecks the quick-start guide, registry index, starter, package metadata and controls archive on each request. Missing or empty files or an unreadable index return 503.
+
+`./run.sh stop` signals only a process tree whose recorded PID and start time match. Both start and stop test whether the catalog port can be bound, even if no listener answers. The launcher locks PID file updates and checks the original marker before removing it, so a later start keeps its own marker. A changed marker, surviving process or unavailable port makes stop fail.
 
 ## Dashboard controls
 

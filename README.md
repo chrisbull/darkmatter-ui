@@ -41,9 +41,9 @@ For development behind a reverse proxy, set `DEV_ORIGINS` before starting to a c
 
 Search `/docs` by purpose or name. Enter opens a match. Escape clears the filter before closing mobile navigation. Use the header to return to the workspace or change the shared theme. The copy buttons need clipboard access; the code is selectable without it.
 
-The public website is separate and does not use the kit. Start it with `pnpm --filter @private/web dev`, then open http://localhost:3000/. See its [README](apps/web/README.md) for the build and settings. The source-only review copy omits it.
+The catalog needs no secrets or database. Press Ctrl+C to stop it. Restart after editing package or registry source to rebuild the install payloads. In a full checkout, `./setup.sh` installs dependencies and `./run.sh` starts the same dev server. `./run.sh status` checks `/api/health`. `./run.sh stop` stops only a copy started by the launcher and reports an error if the process or port stays active.
 
-Press Ctrl+C to stop the dev server. The local port comes from `app.json`. Restart after editing package or registry source to rebuild the install payloads. No secrets are needed.
+The independent website starts with `pnpm --filter @private/web dev` at http://localhost:4104/. See its [README](apps/web/README.md) for the build and settings. The source-only review copy omits the website and launchers.
 
 ## Where things are
 
@@ -151,6 +151,7 @@ Choose the smallest checks for the change and any affected consumers. For sideba
 The commands below are a reference, not a checklist. Run full suites only when explicitly requested. For full local CI, run `pnpm run ci` from a clean checkout with Node 26 and pnpm 12.21.0. It installs the frozen lockfile and Playwright’s Chromium, Firefox and WebKit, runs `pnpm turbo run lint typecheck test build`, checks the source selection, licenses, pack and registry with `node release/check.mjs`, then runs `pnpm exec playwright test` against those builds and finally the full distribution matrix. This is local only. Allow registry access or prefill the dependency and browser caches. No release credentials or hosted runner are needed.
 
 - `pnpm lint` checks maintained JavaScript and TypeScript with Oxlint. `pnpm exec vitest run` runs unit and metadata checks.
+- In a full checkout with Bash and Node.js 26.4 or later, `node --test tools/lifecycle.test.mjs` checks the launcher, catalog readiness, website ports and ignore rules with local fixtures.
 - `pnpm exec playwright test` builds and tests the catalog, [pixel audit](#pixel-audit) and both consumers. Use `pnpm test:next -g 'installed matrix'` with `MATRIX_SHOTS` set to an existing absolute directory for seven views in both themes at three widths. See [accessibility checks and manual checklist](docs/accessibility.md) for scope and limitations.
 
 - `pnpm typecheck` checks package, block and app TypeScript. `pnpm build` builds the controls, registry payloads, local tarball, Next documentation app and public website. The website build needs network access for its font.

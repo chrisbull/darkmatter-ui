@@ -1,6 +1,8 @@
+import manifest from '../../../app.json' with { type: 'json' }
+
 const host =
   process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : 'http://localhost:3000')
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : `http://localhost:${manifest.webPort}`)
 
 export const site = {
   name: 'Darkmatter UI',

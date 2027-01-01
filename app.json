@@ -3,6 +3,9 @@
   "description": "Reusable React controls and editable blocks for SaaS and admin workspaces.",
   "icon": "\ud83c\udf0c",
   "port": 3040,
+  "ports": 10,
+  "webPort": 4104,
+  "healthPath": "/api/health",
   "envFile": ".env",
   "commands": {
     "start": "./run.sh",

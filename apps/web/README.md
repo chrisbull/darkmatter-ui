@@ -14,8 +14,10 @@ Use the Node.js and pnpm versions in the [main README](../../README.md#run-dev-l
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm --filter @private/web dev        # http://localhost:3000
+pnpm --filter @private/web dev        # http://localhost:4104
 ```
+
+Both `dev` and `start` run through the same Node launcher on Windows, macOS and Linux. The default is `webPort` from the root `app.json`. Set `PORT` or pass `--port` to Next to override it. Set `NEXT_PUBLIC_SITE_URL` to change the local address in site metadata.
 
 ## Check and build it
 
