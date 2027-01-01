@@ -49,9 +49,9 @@ export default function Page() {
 
 `Container` accepts native div props and a ref. Use `<main className="dm-container">` instead when the page already has a wrapper. Outside the shell both use a 1240px maximum and responsive gutters. Inside AppShell the panel width drives the layout.
 
-Use AppSidebar, AppHeader and StatusBar for the frame. Pass a server-rendered initial preference to AppSidebar and defaultTheme to ThemeProvider. ThemeSwitch and ThemeToggle share that provider or accept theme and onThemeChange. Use a storageKey to remember local choices. Use asChild with a single anchor or router link for navigation and linked rows.
+Use AppSidebar, AppHeader and StatusBar for the frame. Place the Settings SidebarItem directly before ThemeToggle in SidebarFooter. StatusChip uses quiet text in StatusBar. Pass a complete server-rendered initial preference (width, pinned and folded) to AppSidebar and defaultTheme to ThemeProvider. ThemeSwitch and ThemeToggle share that provider or accept theme and onThemeChange. Use a storageKey to remember local choices. Use asChild with a single anchor or router link for navigation and linked rows.
 
-The app-starter registry item supplies an App Router layout and four routes. Follow the bundled `darkmatter.md` and run `npx darkmatter-ui check` in the consumer. The checker is a source scan. End an exceptional line with `// dm-ignore: reason` or `/* dm-ignore: reason */`.
+The app-starter registry item supplies an App Router layout and four routes. Follow the bundled `darkmatter.md` and run `npx darkmatter-ui check` in the consumer. The checker follows static JSX imports from layouts, including workspace packages and tsconfig paths. It cannot evaluate dynamically composed components. End an exceptional line with `// dm-ignore: reason` or `/* dm-ignore: reason */`.
 
 ## Composition
 

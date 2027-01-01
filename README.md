@@ -21,7 +21,7 @@ pnpm dlx shadcn@4.24.1 add http://127.0.0.1:3040/r/0.2.0/app-starter.json
 npx darkmatter-ui check
 ```
 
-Edit the name and links in `app/navigation.tsx`. The [New app guide](apps/docs/content/docs/app-starter.mdx) covers the layout, overview, list, detail and settings routes. The starter imports the stylesheet, reads saved preferences on the server and installs [darkmatter.md](packages/react/darkmatter.md). The package ships the same file. The checker reports likely shell copies, size overrides, missing rules or layout and nested containers by file and line. For a deliberate exception use `// dm-ignore: reason` or `/* dm-ignore: reason */` on that line. It scans source text and cannot resolve dynamically composed classes or components.
+Edit the name and links in `app/navigation.tsx`. Keep Settings beside the theme toggle in the sidebar footer. Account rows go above them. The status bar shows quiet text and reserves red for danger. The [New app guide](apps/docs/content/docs/app-starter.mdx) covers the layout, overview, list, detail and settings routes. The starter imports the stylesheet, reads saved preferences on the server and installs [darkmatter.md](packages/react/darkmatter.md). The package ships the same file. The checker reports likely shell copies, size overrides, missing rules or layout and nested containers by file and line. For a deliberate exception use `// dm-ignore: reason` or `/* dm-ignore: reason */` on that line. It follows JSX from a layout through static local imports, workspace packages and tsconfig path aliases. An unused import or an unrelated page does not supply a shell. The source scan cannot evaluate dynamic composition.
 
 ## Page layout
 
