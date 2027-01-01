@@ -1,5 +1,5 @@
 import { existsSync } from 'node:fs';
-import { expect, test } from 'vitest';
+import { expect, test, vi } from 'vitest';
 
 test('drag preview clamps independently of collapse; invalid persisted sizes reset', async () => {
   expect(existsSync('packages/react/src/sidebar.ts')).toBe(true);
@@ -23,4 +23,21 @@ test('drag preview clamps independently of collapse; invalid persisted sizes res
     pinned: false,
     folded: ['A'],
   });
+});
+
+test('starter navigation picks the closest whole-path match and keeps root exact', async () => {
+  vi.doMock('next/navigation', () => ({ usePathname: () => '/settings/profile', useRouter: () => ({}) }));
+  vi.doMock('next/link', () => ({ default: 'a' }));
+  const { matchDestination, Navigation, PageBar } = await import('../registry/templates/navigation.tsx');
+  const header = PageBar();
+  const settings = Navigation({}).props.footer.props.children[0].props;
+  expect(header.props.title).toBe('Settings');
+  expect(header.props.icon.type).toBe(settings.icon.type);
+  expect(settings.children.props['aria-current']).toBe('page');
+
+  const items = ['/', '/list', '/list/archive'].map((href) => ({ href }));
+  expect(matchDestination('/list/archive/42', items)).toBe(items[2]);
+  expect(matchDestination('/list/archive', items)).toBe(items[2]);
+  expect(matchDestination('/', items)).toBe(items[0]);
+  expect(matchDestination('/listing', items)).toBeUndefined();
 });

@@ -27,6 +27,18 @@ const links = [
 const settings = { href: '/settings', label: 'Settings', icon: Settings };
 const destinations = [...links, settings];
 
+export function matchDestination<T extends { href: string }>(path: string, items: readonly T[]) {
+  let parent: T | undefined;
+  for (const item of items) {
+    const { href } = item;
+    if (href === path) return item;
+    if (href !== '/' && path.startsWith(href + '/') && (!parent || href.length > parent.href.length)) {
+      parent = item;
+    }
+  }
+  return parent;
+}
+
 function save(key: string, value: string) {
   document.cookie = key + '=' + encodeURIComponent(value) + '; path=/; max-age=31536000; SameSite=Lax';
 }
@@ -45,6 +57,7 @@ export function Appearance({ initial, children }: { initial: Theme; children: Re
 
 export function Navigation({ saved }: { saved?: string }) {
   const path = usePathname();
+  const active = matchDestination(path, destinations);
   const router = useRouter();
   let initial: SidebarPreferences | null = null;
   try {
@@ -77,7 +90,7 @@ export function Navigation({ saved }: { saved?: string }) {
       footer={
         <SidebarFooter>
           <SidebarItem icon={<Settings aria-hidden />} asChild>
-            <Link href={settings.href} aria-current={path === settings.href ? 'page' : undefined}>
+            <Link href={settings.href} aria-current={active === settings ? 'page' : undefined}>
               {settings.label}
             </Link>
           </SidebarItem>
@@ -88,7 +101,7 @@ export function Navigation({ saved }: { saved?: string }) {
       <SidebarGroup label="Workspace">
         {links.map(({ href, label, icon: Icon }) => (
           <SidebarItem key={href} icon={<Icon aria-hidden />} asChild>
-            <Link href={href} aria-current={path === href ? 'page' : undefined}>
+            <Link href={href} aria-current={active?.href === href ? 'page' : undefined}>
               {label}
             </Link>
           </SidebarItem>
@@ -100,7 +113,7 @@ export function Navigation({ saved }: { saved?: string }) {
 
 export function PageBar() {
   const path = usePathname();
-  const active = destinations.find((link) => link.href === path);
+  const active = matchDestination(path, destinations);
   const Icon = active?.icon ?? List;
   return <AppHeader title={active?.label ?? 'Details'} icon={<Icon aria-hidden />} />;
 }
