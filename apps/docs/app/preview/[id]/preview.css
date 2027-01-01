@@ -6,7 +6,7 @@
     color-scheme: dark;
   }
 }
-.sidebar-preview > .dm-theme {
+.sidebar-preview > .dm-theme[data-dm-theme=system] {
   color-scheme: inherit;
   min-height: 100dvh;
 }

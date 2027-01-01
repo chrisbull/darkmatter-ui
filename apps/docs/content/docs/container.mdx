@@ -5,9 +5,9 @@ description: "Give every page the same centered content width and responsive sid
 
 Every new page uses exactly one `Container`. Put the title, text and blocks inside it. Never nest containers or set custom page max-widths or side padding. The host page owns the container. Editable blocks fill the space it gives them.
 
-Full-window app shells are the only exception. The Workspace demo at `/` and the isolated shells at `/preview/[id]` use the whole window.
+AppShell sizes the page. Put the shell in the layout and the container inside each page. The scroll area supplies the query width, so a side panel reduces the available room. The centered page uses up to `min(1216px + .65 * max(0px, 100cqi - 1200px), 1840px)` with `clamp(16px, 3cqi, 28px)` side gutters. Top and bottom padding are 16px and 60px, or 12px and 56px below 768px.
 
-This guide's article is the live container. Resize the window to see how the preview frame and code block stay aligned. Content stops growing at 1240px. Each side keeps at least `clamp(20px, 4vw, 60px)` free. The page controls vertical spacing.
+Outside the shell the maximum is 1240px with a gutter of at least `clamp(20px, 4vw, 60px)`. This guide uses the article as its container.
 
 ## Next.js
 

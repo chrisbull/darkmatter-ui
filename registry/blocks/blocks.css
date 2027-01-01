@@ -23,7 +23,6 @@
   outline-offset: -2px;
 }
 .dmx-root svg,
-.dmx-nav svg,
 .dmx-line svg {
   flex: none;
 }
@@ -37,7 +36,6 @@
 }
 .dmx-line,
 .dmx-strip,
-.dmx-footer,
 .dmx-header,
 .dmx-header .dmx-modes,
 .dmx-row,
@@ -61,71 +59,7 @@
   background: var(--dm-hover);
   border-radius: var(--dm-radius);
 }
-.dmx-desktop {
-  display: flex;
-  flex: none;
-  position: relative;
-  z-index: 3;
-}
-.dmx-desktop > .dm-divider::before {
-  background: none;
-}
-.dmx-desktop > .dm-divider:is(:focus-visible, :hover)::before {
-  background: linear-gradient(var(--dm-focus), var(--dm-focus)) center/2px 100% no-repeat;
-}
-.dmx-nav {
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
-  padding: 10px 12px 12px;
-  background: var(--dm-shell);
-  color: var(--dm-text);
-  height: 100%;
-  min-height: 0;
-}
-.dmx-nav[data-preview] {
-  position: absolute;
-  top: 6px;
-  left: 4px;
-  height: calc(100% - 12px);
-  border-radius: 10px;
-  box-shadow: var(--dm-shadow);
-  border: 1px solid var(--dm-stroke);
-}
-.dmx-edge {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  width: 7px;
-}
-.dm-icon.dmx-show,
-.dm-icon.dmx-nav-toggle {
-  position: absolute;
-  left: 16px;
-  top: 16px;
-  z-index: 1;
-}
-.dm-icon.dmx-nav-toggle {
-  display: none;
-}
-.dmx-nav[data-preview] {
-  z-index: 2;
-}
-.dmx-brand {
-  gap: 1px;
-  min-height: 40px;
-  margin-bottom: 14px;
-}
-.dmx-brand .dm-button:first-child {
-  padding: 0 4px;
-  min-width: 0;
-  margin-right: auto;
-  color: var(--dm-text);
-}
-.dmx-brand strong,
 .dmx-header h1,
-.dmx-link,
 .dmx-open span,
 .dmx-tag,
 .dmx-results [role='option'] span {
@@ -133,77 +67,8 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.dmx-logo {
-  width: 22px;
-  height: 22px;
-  flex: none;
-  display: grid;
-  place-items: center;
-  color: var(--dm-on-action);
-  background: var(--dm-action);
-  border-radius: 6px;
-}
-.dmx-groups {
-  flex: 1;
-  overflow: auto;
-  min-height: 0;
-}
-.dmx-group {
-  margin-bottom: 4px;
-}
-.dmx-group + .dmx-group {
-  margin-top: 22px;
-}
-.dmx-team {
-  justify-content: space-between;
-  margin-bottom: 3px;
-}
-.dmx-team .dm-button:first-child {
-  font-size: 0.75rem;
-  padding: 0 4px;
-  min-width: 0;
-  text-align: left;
-}
-.dmx-team .dm-button[aria-expanded='true']:not(:hover),
 .dmx-strip .dm-button[aria-expanded='true']:not(:hover) {
   background: none;
-}
-.dmx-link.dm-button[data-variant='ghost'] {
-  color: var(--dm-text);
-  width: 100%;
-  justify-content: flex-start;
-  padding: 0 0.5rem;
-  gap: 0.625rem;
-}
-.dmx-link svg {
-  color: var(--dm-muted);
-}
-.dmx-link span {
-  margin-left: auto;
-  font-size: 0.75rem;
-  color: var(--dm-muted);
-  font-variant-numeric: tabular-nums;
-}
-.dmx-nav .dm-button[data-variant='ghost']:not(:disabled, [aria-current='page']):hover {
-  background: var(--dm-nav-hover);
-}
-.dmx-link.dm-button[aria-current='page'] {
-  background: var(--dm-hover);
-  font-weight: 600;
-}
-.dmx-link[aria-current='page'] svg {
-  color: var(--dm-accent);
-}
-.dmx-footer {
-  gap: 2px;
-  flex-wrap: wrap;
-  padding-top: 0.5rem;
-}
-.dmx-footer .dm-button:not(.dm-icon) {
-  padding: 0 5px;
-}
-.dmx-footer .dm-icon {
-  margin-left: auto;
 }
 .dmx-docs {
   display: inline-flex;
@@ -217,41 +82,6 @@
 .dmx-docs:hover {
   background: var(--dm-hover);
   color: var(--dm-text);
-}
-.dm-dialog.dmx-drawer {
-  top: 0;
-  left: 0;
-  transform: none;
-  width: 19rem;
-  height: 100dvh;
-  max-height: 100dvh;
-  padding: 0;
-  border-radius: 0;
-}
-.dmx-panel {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  margin: 8px 8px 8px 0;
-  border-radius: 10px;
-  border: 1px solid var(--dm-line);
-  background: var(--dm-canvas);
-  overflow: hidden;
-}
-.dmx-root[data-pinned='false'] .dmx-panel {
-  margin-left: 8px;
-}
-.dmx-root[data-pinned='false'] .dmx-header {
-  padding-left: 46px;
-}
-.dmx-header {
-  box-sizing: border-box;
-  min-height: 44px;
-  flex: none;
-  border-bottom: 1px solid var(--dm-line);
-  padding: 0 14px 0 20px;
-  gap: 4px;
 }
 .dmx-header h1 {
   font-size: 0.875rem;
@@ -773,25 +603,6 @@
   }
 }
 @media (width < 768px) {
-  .dmx-desktop {
-    display: none;
-  }
-  .dm-icon.dmx-nav-toggle {
-    display: flex;
-    top: 8px;
-    left: 8px;
-  }
-  .dmx-panel,
-  .dmx-root[data-pinned='false'] .dmx-panel {
-    margin: 0;
-    border-radius: 0;
-    border: 0;
-  }
-  .dmx-header,
-  .dmx-root[data-pinned='false'] .dmx-header {
-    padding: 0 6px 0 44px;
-    gap: 2px;
-  }
   .dmx-header h1 {
     margin-right: 0;
   }
@@ -836,7 +647,7 @@
     max-width: 100%;
   }
   .dmx-root:has(.dmx-inspector) .dmx-panel,
-  .dmx-root:has(.dmx-inspector) .dmx-nav-toggle {
+  .dmx-root:has(.dmx-inspector) .dm-sidebar-open {
     visibility: hidden;
   }
   .dmx-reader {
@@ -844,16 +655,9 @@
   }
 }
 @media (pointer: coarse) {
-  .dmx-header {
-    min-height: 52px;
-  }
   .dmx-header .dm-button {
     min-height: 40px;
     min-width: 40px;
-  }
-  .dm-icon.dmx-nav-toggle {
-    top: 4px;
-    left: 1px;
   }
   .dmx-open {
     min-height: 44px;
@@ -974,4 +778,28 @@
   .dmx-scroll th, .dmx-scroll td { height: 44px; }
   .dmx-scroll td.dmx-actions-cell { padding-inline: 0; text-align: center; }
   .dmx-header .dm-button { min-width: 36px; }
+}
+
+.dmx-workspace-page {height:100%}
+.dmx-pin {margin-left:auto}
+@media (width < 768px) {.dmx-pin {display:none}}
+
+/* At phone widths the view controls occupy a toolbar below the title. */
+@media (width < 480px) {
+  .dmx-panel .dmx-header:has(.dmx-modes) {
+    display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:44px 44px;
+    gap:0;margin-bottom:44px;
+  }
+  .dmx-panel .dmx-header h1 {grid-column:span 2}
+  .dmx-panel .dmx-header .dmx-modes {grid-column:span 2;justify-self:end;margin:0}
+}
+@media (width < 768px) {
+  .dmx-panel .dmx-header .dm-button {min-width:44px;min-height:44px}
+}
+/* Embedded workspaces can be narrow even on a wide screen. */
+.dmx-panel {container:workspace-panel / inline-size}
+@container workspace-panel (max-width:610px) {
+  .dmx-header .dm-button span {display:none}
+  .dmx-header .dm-button {padding:0;min-width:30px}
+  .dmx-header .dm-button[data-variant=primary] {padding:0;margin:0}
 }

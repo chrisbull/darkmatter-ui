@@ -74,7 +74,101 @@ import WorkspaceSetup from '../../examples/workspace-setup';
 import Settings from '../../examples/settings';
 import Members from '../../examples/members';
 import AuditLog from '../../examples/audit-log';
+import AppShell from '../../examples/app-shell';
+import AppSidebar from '../../examples/app-sidebar';
+import SidebarHeader from '../../examples/sidebar-header';
+import SidebarFooter from '../../examples/sidebar-footer';
+import SidebarGroup from '../../examples/sidebar-group';
+import SidebarItem from '../../examples/sidebar-item';
+import AppSwitcher from '../../examples/app-switcher';
+import ThemeToggle from '../../examples/theme-toggle';
+import ThemeSwitch from '../../examples/theme-switch';
+import AppHeader from '../../examples/app-header';
+import HeaderAction from '../../examples/header-action';
+import StatusBar from '../../examples/status-bar';
+import StatusChip from '../../examples/status-chip';
+import PageTitle from '../../examples/page-title';
+import StatGroup from '../../examples/stat-group';
+import Stat from '../../examples/stat';
+import SectionCard from '../../examples/section-card';
+import SectionLabel from '../../examples/section-label';
+import Rows from '../../examples/rows';
+import ListRow from '../../examples/list-row';
+import KeyValueRow from '../../examples/key-value-row';
+import MeterRow from '../../examples/meter-row';
+import OverviewGrid from '../../examples/overview-grid';
+import Gauge from '../../examples/gauge';
+import IconStack from '../../examples/icon-stack';
+import PageSkeleton from '../../examples/page-skeleton';
+import LoadingLine from '../../examples/loading-line';
+import SaveStatus from '../../examples/save-status';
+import ApprovalCard from '../../examples/approval-card';
+import TaskRows from '../../examples/task-rows';
+import ThinkingSteps from '../../examples/thinking-steps';
+import TypingBubble from '../../examples/typing-bubble';
+import TextDiff from '../../examples/text-diff';
+import SubmitButton from '../../examples/submit-button';
+import CopyContent from '../../examples/copy-content';
+import LiveTime from '../../examples/live-time';
+import NavigationTabs from '../../examples/navigation-tabs';
+import WorkspaceSections from '../../examples/workspace-sections';
+import WorkspaceDialog from '../../examples/workspace-dialog';
+import NavSearch from '../../examples/nav-search';
+import PhotoCropper from '../../examples/photo-cropper';
+import EventCalendar from '../../examples/event-calendar';
+import AppStarter from '../../examples/app-starter';
+import OverviewPage from '../../examples/overview-page';
+import ListPage from '../../examples/list-page';
+import DetailPage from '../../examples/detail-page';
+import SettingsPage from '../../examples/settings-page';
 export const previews: Record<string, React.ComponentType> = {
+  'app-shell': AppShell,
+  'app-sidebar': AppSidebar,
+  'sidebar-header': SidebarHeader,
+  'sidebar-footer': SidebarFooter,
+  'sidebar-group': SidebarGroup,
+  'sidebar-item': SidebarItem,
+  'app-switcher': AppSwitcher,
+  'theme-toggle': ThemeToggle,
+  'theme-switch': ThemeSwitch,
+  'app-header': AppHeader,
+  'header-action': HeaderAction,
+  'status-bar': StatusBar,
+  'status-chip': StatusChip,
+  'page-title': PageTitle,
+  'stat-group': StatGroup,
+  'stat': Stat,
+  'section-card': SectionCard,
+  'section-label': SectionLabel,
+  'rows': Rows,
+  'list-row': ListRow,
+  'key-value-row': KeyValueRow,
+  'meter-row': MeterRow,
+  'overview-grid': OverviewGrid,
+  'gauge': Gauge,
+  'icon-stack': IconStack,
+  'page-skeleton': PageSkeleton,
+  'loading-line': LoadingLine,
+  'save-status': SaveStatus,
+  'approval-card': ApprovalCard,
+  'task-rows': TaskRows,
+  'thinking-steps': ThinkingSteps,
+  'typing-bubble': TypingBubble,
+  'text-diff': TextDiff,
+  'submit-button': SubmitButton,
+  'copy-content': CopyContent,
+  'live-time': LiveTime,
+  'navigation-tabs': NavigationTabs,
+  'workspace-sections': WorkspaceSections,
+  'workspace-dialog': WorkspaceDialog,
+  'nav-search': NavSearch,
+  'photo-cropper': PhotoCropper,
+  'event-calendar': EventCalendar,
+  'app-starter': AppStarter,
+  'overview-page': OverviewPage,
+  'list-page': ListPage,
+  'detail-page': DetailPage,
+  'settings-page': SettingsPage,
   index: Quickstart,
   button: Button,
   'icon-button': IconButton,

@@ -1,9 +1,12 @@
 'use client';
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { useId, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import {
   Button,
   DropdownMenu as Menu,
   ThemeProvider,
+  AppShell,
+  AppHeader,
+  Container,
   SelectionBar,
   usePageSelection,
   useBulkActions,
@@ -181,6 +184,7 @@ function Frame({
   const root = useRef<HTMLDivElement>(null);
   const previous = useRef<HTMLElement | null>(null);
   const detailTrigger = useRef<HTMLElement | null>(null);
+  const mainId=useId();
   const size = useSidebarSize(storageKey ? `${storageKey}:${host.space.id}` : undefined);
   const [drawer, setDrawer] = useState(false);
   const [palette, setPalette] = useState(false);
@@ -449,6 +453,7 @@ function Frame({
   return (
     <ThemeProvider
       theme={theme}
+      onThemeChange={value=>{setTheme(value);onThemeChange?.(value)}}
       ref={root}
       tabIndex={-1}
       className="dmx-root dm-ui"
@@ -480,17 +485,9 @@ function Frame({
           event.preventDefault();
           search();
         }
-        if (!event.ctrlKey && !event.metaKey && event.key === '[') {
-          event.preventDefault();
-          if (matchMedia('(width < 768px)').matches) setDrawer(true);
-          else {
-            size.toggle();
-            focus();
-          }
-        }
       }}
     >
-      <Sidebar
+      <AppShell mainId={mainId} mainClassName="dmx-panel" sidebar={<Sidebar
         key={host.space.id}
         items={host.navigation}
         current={results === undefined ? host.current : ''}
@@ -500,13 +497,12 @@ function Frame({
         onSpaceChange={(id) => host.onSpaceChange?.(id)}
         onSearch={search}
         onCreate={creatingAllowed ? create : undefined}
+        shortcuts={shortcuts && !editor && !palette}
         size={size}
         drawer={drawer}
         onDrawerChange={setDrawer}
         footer={footer}
-      />
-      <main className="dmx-panel">
-        {results === undefined && !inbox && valid ? (
+      />} header={results === undefined && !inbox && valid ? (
           <ViewToolbar
             key={identity}
             controller={controller}
@@ -558,7 +554,7 @@ function Frame({
             }
           />
         ) : (
-          <header className="dmx-header">
+          <AppHeader className="dmx-header">
             <h1 tabIndex={-1}>{location}</h1>
             {results !== undefined && (
               <Button
@@ -571,68 +567,70 @@ function Frame({
                 Back
               </Button>
             )}
-          </header>
-        )}
-        {!valid ? (
-          <div className="dmx-quiet" role="status">
-            {host.state === 'denied'
-              ? 'Access denied'
-              : host.state === 'loading'
-                ? 'Loading…'
-                : 'Could not load issues'}
-            {host.state === 'error' && host.onRetry && <Button onClick={host.onRetry}>Retry</Button>}
-          </div>
-        ) : results !== undefined ? (
-          <SearchResults key={results.session} {...searchProps} initialQuery={results.query} />
-        ) : inbox ? (
-          <Inbox key={identity} messages={host.messages!} onRead={host.onRead} onArchive={host.onArchive} />
-        ) : (
-          <>
-            {!visible.length && (!board || filtered) ? (
-              <div className="dmx-quiet">
-                <h2 tabIndex={-1}>{filtered ? 'No matches' : 'No issues yet'}</h2>
-                {filtered ? (
-                  <Button
-                    onClick={() => {
-                      controller.clear();
-                      focus();
-                    }}
-                  >
-                    Reset filters
-                  </Button>
-                ) : (
-                  creatingAllowed && <Button onClick={create}>Create the first issue</Button>
-                )}
-              </div>
-            ) : board ? (
-              <IssueBoard key={identity} {...view} />
-            ) : (
-              <IssueList key={identity} {...view} />
-            )}
-            {!!selected.length && (
-              <SelectionBar
-                count={selected.length}
-                busy={bulk.busy}
-                retry={bulk.retry?.origin === 'bulk' ? bulk.retry : undefined}
-                onClear={() => {
-                  select([]);
-                  focusIssue(selected[0]);
-                }}
-              >
-                {onStatus && !bulk.busy && (
-                  <StatusPicker statuses={host.statuses} onStatus={onStatus} ids={selected} />
-                )}
-              </SelectionBar>
-            )}
-          </>
-        )}
-        {bulk.retry?.origin === 'row' && (
-          <div role="alert" className="dmx-line">
-            Status change failed for {bulk.retry.ids[0]}.
-            <Button onClick={bulk.retry.run}>Retry 1 failed</Button>
-          </div>
-        )}
-      </main>
+          </AppHeader>
+        )}>
+        <Container className="dmx-workspace-page">
+          {!valid ? (
+            <div className="dmx-quiet" role="status">
+              {host.state === 'denied'
+                ? 'Access denied'
+                : host.state === 'loading'
+                  ? 'Loading…'
+                  : 'Could not load issues'}
+              {host.state === 'error' && host.onRetry && <Button onClick={host.onRetry}>Retry</Button>}
+            </div>
+          ) : results !== undefined ? (
+            <SearchResults key={results.session} {...searchProps} initialQuery={results.query} />
+          ) : inbox ? (
+            <Inbox key={identity} messages={host.messages!} onRead={host.onRead} onArchive={host.onArchive} />
+          ) : (
+            <>
+              {!visible.length && (!board || filtered) ? (
+                <div className="dmx-quiet">
+                  <h2 tabIndex={-1}>{filtered ? 'No matches' : 'No issues yet'}</h2>
+                  {filtered ? (
+                    <Button
+                      onClick={() => {
+                        controller.clear();
+                        focus();
+                      }}
+                    >
+                      Reset filters
+                    </Button>
+                  ) : (
+                    creatingAllowed && <Button onClick={create}>Create the first issue</Button>
+                  )}
+                </div>
+              ) : board ? (
+                <IssueBoard key={identity} {...view} />
+              ) : (
+                <IssueList key={identity} {...view} />
+              )}
+              {!!selected.length && (
+                <SelectionBar
+                  count={selected.length}
+                  busy={bulk.busy}
+                  retry={bulk.retry?.origin === 'bulk' ? bulk.retry : undefined}
+                  onClear={() => {
+                    select([]);
+                    focusIssue(selected[0]);
+                  }}
+                >
+                  {onStatus && !bulk.busy && (
+                    <StatusPicker statuses={host.statuses} onStatus={onStatus} ids={selected} />
+                  )}
+                </SelectionBar>
+              )}
+            </>
+          )}
+          {bulk.retry?.origin === 'row' && (
+            <div role="alert" className="dmx-line">
+              Status change failed for {bulk.retry.ids[0]}.
+              <Button onClick={bulk.retry.run}>Retry 1 failed</Button>
+            </div>
+          )}
+        </Container>
+      </AppShell>
       <CommandMenu
         key={JSON.stringify([scope, selected])}
         {...searchProps}

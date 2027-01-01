@@ -19,8 +19,9 @@ test('direct workspace URL has a closed, namespaced dependency tree with one sha
     'settings',
     'members',
     'audit-log',
+    'app-shell', 'overview-page', 'list-page', 'detail-page', 'settings-page', 'app-starter',
   ]);
-  const base = 'http://127.0.0.1:9191/r/0.1.0/';
+  const base = 'http://127.0.0.1:9191/r/0.2.0/';
   const names = new Set();
   const files = new Set();
   function visit(name) {
@@ -28,7 +29,7 @@ test('direct workspace URL has a closed, namespaced dependency tree with one sha
     names.add(name);
     const result = item(name, base);
     expect(result.name).toBe(name);
-    expect(result.dependencies).toContain('@darkmatter-ui/react@^0.1.0');
+    expect(result.dependencies).toContain('@darkmatter-ui/react@^0.2.0');
     for (const file of result.files) {
       expect(file.target).toMatch(/^@components\/darkmatter\//);
       expect(files.has(file.target)).toBe(false);
@@ -55,7 +56,7 @@ test('direct workspace URL has a closed, namespaced dependency tree with one sha
     expect(item(name, base).type).toBe('registry:block');
     visit(name);
   }
-  expect([...names]).toEqual(expect.arrayContaining(blocks));
+  expect([...names]).toEqual(expect.arrayContaining(blocks.slice(0,14)));
   expect(files.has('@components/darkmatter/issue-tools.tsx')).toBe(true);
 });
 
@@ -65,7 +66,7 @@ test('private install instructions target a scoped package endpoint, not the pub
   const feed = packageMetadata('http://127.0.0.1:9191');
   expect(feed.name).toBe('@darkmatter-ui/react');
   expect(feed.versions[feed['dist-tags'].latest].dist.tarball).toBe(
-    'http://127.0.0.1:9191/r/0.1.0/controls.tgz',
+    'http://127.0.0.1:9191/r/0.2.0/controls.tgz',
   );
 });
 

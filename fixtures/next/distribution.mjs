@@ -6,7 +6,7 @@ import { lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync 
 import { diagnostics } from './diagnostics.mjs';
 import { verifyChanges } from './changes.mjs';
 import { snippet } from '../../apps/docs/snippet.mjs';
-import { blocks, compatible } from '../../registry/items.mjs';
+import { blocks, compatible, templates } from '../../registry/items.mjs';
 import {
   cli,
   initialize,
@@ -71,8 +71,11 @@ async function install(cwd, release, directory, alias, block) {
   const { paths, files } = closure(items, block, directory);
   initialize(cwd, origin, directory, alias);
   writeFileSync(join(cwd, 'next-env.d.ts'), '/// <reference types="next" />\n');
-  const source = readFileSync(join(root, 'apps/docs/examples', `${block}.tsx`), 'utf8');
-  writeFileSync(join(cwd, 'app/page.tsx'), snippet(source, directory));
+  if(files.has('app/layout.tsx')) rmSync(join(cwd,'app/layout.tsx'));
+  if (!templates[block]) {
+    const source = readFileSync(join(root, 'apps/docs/examples', `${block}.tsx`), 'utf8');
+    writeFileSync(join(cwd, 'app/page.tsx'), snippet(source, directory));
+  }
   await run('pnpm', ['install', '--ignore-scripts', '--prefer-offline'], cwd, { quiet: true });
   const before = snapshot(cwd);
   const address = alias ? `@darkmatter-ui/${block}` : `${origin}${prefix}${block}.json`;
@@ -94,6 +97,7 @@ async function install(cwd, release, directory, alias, block) {
   }
   const snapshots = verifyChanges(before, after, expected);
   for (const [file, content] of files) assert.equal(after[file], content, file);
+  if (block === 'app-starter') await run('npx',['--no-install','darkmatter-ui','check'],cwd);
   dependencies(cwd, metadata.versions[metadata['dist-tags'].latest], snapshots);
   const output = await run(join(cwd, 'node_modules/.bin/tsc'), ['--noEmit', '--listFiles'], cwd, {
     quiet: true,
@@ -132,6 +136,48 @@ async function patch(scratch, { metadata, archives, origin }) {
   metadata.versions[version] = { ...base, version, dist: { tarball: origin + path } };
   metadata['dist-tags'].latest = version;
   return metadata.versions[version];
+}
+
+async function starter(scratch, release) {
+  const cwd = join(scratch,'starter');
+  mkdirSync(cwd);
+  await install(cwd,release,'components',false,'app-starter');
+  await production(cwd,release.server,release.origin,async()=>{
+    const browser=await chromium.launch();
+    try {
+      const page=await browser.newPage({colorScheme:'light'});
+      const errors=diagnostics(page);
+      await page.goto(release.origin);
+      await page.getByRole('button',{name:'Switch to dark mode'}).click();
+      await page.getByRole('separator').press('ArrowLeft');
+      await page.getByRole('button',{name:'Workspace',exact:true}).click();
+      const html=await (await page.request.get(release.origin)).text();
+      assert.match(html,/data-dm-theme="dark"/);
+      assert.match(html,/width:236px/);
+      assert.match(html,/aria-expanded="false"[^>]*>Workspace/);
+      await page.reload();
+      await expect(page.locator('.dm-app-sidebar')).toHaveCSS('width','236px');
+      await expect(page.locator('.dm-app-shell')).toHaveCSS('color-scheme','dark');
+      await page.getByRole('button',{name:'Workspace',exact:true}).click();
+      await page.getByRole('link',{name:'Collection',exact:true}).click();
+      await page.getByRole('link',{name:/River bend/}).click();
+      await expect(page.getByRole('heading',{name:'River bend'})).toBeVisible();
+      await expect(page.locator('.dm-sidebar-groups')).not.toContainText('Settings');
+      await page.locator('.dm-sidebar-footer').getByRole('link',{name:'Settings'}).click();
+      await expect(page.locator('.dm-sidebar-footer a')).toHaveAttribute('aria-current','page');
+      await page.getByLabel('System').check();
+      await expect(page.locator('.dm-app-shell')).toHaveCSS('color-scheme','light');
+      for (const invalid of [null, [], 'text', {width: 288}, {pinned:false}, {width:'210',pinned:true,folded:[]},
+        {width:331,pinned:false,folded:['Workspace']}]) {
+        await page.context().addCookies([{url:release.origin,name:'dm-sidebar',value:encodeURIComponent(JSON.stringify(invalid))}]);
+        await page.reload();
+        await expect(page.locator('.dm-app-sidebar')).toHaveCSS('width','244px');
+        await expect(page.getByRole('button',{name:'Workspace',exact:true})).toHaveAttribute('aria-expanded','true');
+      }
+      assert.deepEqual(errors,[]);
+      console.log('PASS starter server preferences and four routes');
+    } finally {await browser.close()}
+  });
 }
 
 async function upgrade(scratch, release) {
@@ -191,5 +237,8 @@ async function upgrade(scratch, release) {
   );
 }
 
-if (!process.argv.includes('--upgrade-only')) await withConsumer(matrix);
-await withConsumer(upgrade);
+if (!process.argv.includes('--upgrade-only')) {
+  await withConsumer(starter);
+  if (!process.argv.includes('--starter-only')) await withConsumer(matrix);
+}
+if (!process.argv.includes('--starter-only')) await withConsumer(upgrade);

@@ -3,14 +3,14 @@ import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { blocks } from '../registry/items.mjs';
 
 const inventory = readFileSync('fixtures/react/inventory.mjs', 'utf8');
-const controls = [...inventory.matchAll(/const (?:foundations|product) = `([^`]+)`/g)].flatMap((m) =>
+const controls = [...inventory.matchAll(/const (?:foundations|product|shell) = `([^`]+)`/g)].flatMap((m) =>
   m[1].trim().split(/\s+/),
 );
 const slug = (name) => name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase();
 
 test('one guide per installed family and editable block plus quick start', () => {
-  expect(controls).toHaveLength(61);
-  const expected = ['index', ...controls.map(slug), ...blocks];
+  expect(controls).toHaveLength(103);
+  const expected = ['index', ...new Set([...controls.map(slug), ...blocks])];
   expect(readdirSync('apps/docs/content/docs').sort()).toEqual(expected.map((id) => `${id}.mdx`).sort());
   for (const id of expected) {
     const page = readFileSync(`apps/docs/content/docs/${id}.mdx`, 'utf8');
@@ -23,7 +23,7 @@ test('one guide per installed family and editable block plus quick start', () =>
 
 test('the catalog index and preview map cover the guide set exactly once', async () => {
   const { groups } = await import('../apps/docs/app/docs/catalog');
-  expect(Object.values(groups).flat().sort()).toEqual(['index', ...controls.map(slug), ...blocks].sort());
+  expect(Object.values(groups).flat().sort()).toEqual(['index', ...new Set([...controls.map(slug), ...blocks])].sort());
   const examples = readFileSync('apps/docs/app/docs/previews.ts', 'utf8');
   for (const key of Object.values(groups).flat()) expect(examples).toContain(`../../examples/${key}'`);
   expect(readFileSync('apps/docs/app/docs/[[...slug]]/page.tsx', 'utf8')).toContain('source.getPage');

@@ -63,13 +63,13 @@ test.describe('narrow touch workspace', () => {
     const title = page.getByRole('heading', { name: 'All issues', exact: true });
     await expect(title).toBeVisible();
     const header = root.locator('.dmx-header');
-    await expect(header).toHaveCSS('height', '52px');
+    await expect(header).toHaveCSS('height', '44px');
     expect(await title.evaluate(el => el.scrollWidth <= el.clientWidth && el.scrollHeight <= el.clientHeight)).toBe(true);
     const actions = await header.getByRole('button').evaluateAll(items =>
-      items.map(el => el.getBoundingClientRect().width),
+      items.map(el => Math.min(el.getBoundingClientRect().width, el.getBoundingClientRect().height)),
     );
     expect(actions).toHaveLength(6);
-    expect(Math.min(...actions)).toBeGreaterThanOrEqual(36);
+    expect(Math.min(...actions)).toBeGreaterThanOrEqual(44);
     expect(await header.evaluate(el => el.scrollWidth <= el.clientWidth)).toBe(true);
   });
 });

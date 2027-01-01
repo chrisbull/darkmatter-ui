@@ -18,17 +18,17 @@ export function measure(root, { theme, overlay = false }) {
   for (const el of [root, ...root.querySelectorAll('*')]) {
     if (el instanceof SVGElement && el.localName !== 'svg') continue;
     const box = el.getBoundingClientRect();
-    if (!box.width || !box.height || el.matches('option, [hidden], .dmx-sr')) continue;
+    if (!box.width || !box.height || el.matches('option, [hidden], .dmx-sr, .dm-visually-hidden')) continue;
     const css = getComputedStyle(el);
     const issue = message => issues.push(`${el.localName}.${el.classList[0] ?? ''} ${el.ariaLabel ?? el.textContent.trim().slice(0, 30)}: ${message}`);
     const size = parseFloat(css.fontSize);
     const line = parseFloat(css.lineHeight);
     // Check the shared tokens against approved examples, not against themselves.
     // Full-bleed sheets, drawers and block-specific dialogs override the corners.
-    const panel = el.matches('.dm-popover, .dm-menu, .dm-tooltip, .dm-dialog:not([class*="dmx-"], .dm-drawer, .dm-sheet)');
+    const panel = el.matches('.dm-popover, .dm-menu, .dm-tooltip, .dm-dialog:not([class*="dmx-"], .dm-drawer, .dm-sidebar-drawer, .dm-sheet)');
     if (panel || el.matches('.guide-stage > .dm-button, select.dm-input, .dm-card')) {
       const rounded = el.matches('.dm-card') || (panel && !el.matches('.dm-tooltip'));
-      if (css.borderRadius !== (rounded ? '10px' : '6px')) issue(`corner radius ${css.borderRadius}`);
+      if (css.borderRadius !== (el.matches('.dm-theme-toggle') ? '50%' : rounded ? '10px' : '6px')) issue(`corner radius ${css.borderRadius}`);
       // A 1px hairline may be snapped down to the nearest physical pixel.
       const min = Math.floor(devicePixelRatio) / devicePixelRatio - 0.01;
       for (const edge of ['Top', 'Right', 'Bottom', 'Left']) {
@@ -52,14 +52,16 @@ export function measure(root, { theme, overlay = false }) {
       const padding = el.matches('.dm-card') ? 16 : el.matches('.dm-alert') ? 8 : 12;
       if (css.padding !== `${padding}px`) issue(`padding ${css.padding}, expected ${padding}px`);
     }
-    if (el.matches('.dm-skeleton, .dm-progress, .dm-badge, .dm-kbd, .dm-avatar') &&
+    if (el.matches('.dm-status-bar .dm-status-chip')) {
+      if (css.backgroundColor !== 'rgba(0, 0, 0, 0)' || css.padding !== '0px 4px') issue('expected quiet status text');
+    } else if (el.matches('.dm-skeleton, .dm-progress, .dm-badge, .dm-kbd, .dm-avatar') &&
         (box.height < 5 || css.backgroundColor === 'rgba(0, 0, 0, 0)')) issue('missing fill');
     if (el.matches('.dm-button[data-variant=primary], .dm-input:not(.dmx-editor-title), .dm-menu, .dm-popover, .dm-dialog') &&
         (css.color === css.backgroundColor || css.backgroundColor === 'rgba(0, 0, 0, 0)')) issue('missing contrast or fill');
     const control = el.matches('.dm-button, .dm-tab, .dm-input, .dm-checkbox, .dm-switch, .dm-menu-item, .dm-label');
     if (el.matches('.dm-ui') && css.colorScheme !== theme) issue(`theme ${css.colorScheme}, expected ${theme}`);
     if (control) {
-      if (size < 12 || size > 19 || Math.abs(line - 1.5 * size) > 0.5 || !css.fontFamily.includes('Segoe UI'))
+      if (size < 12 || size > 19 || Math.abs(line - (el.matches('.dm-app-options .dm-menu-item') ? 18 : 1.5 * size)) > 0.5 || !css.fontFamily.includes('Segoe UI'))
         issue(`type ${css.fontFamily} ${size}/${line}`);
       const revealedOnHover = el.matches(':is(.dmx-row,.dmx-card):not(:hover,:focus-within) :is(.dm-checkbox,.dmx-actions)');
       if (css.visibility !== 'visible' || (!revealedOnHover && Number(css.opacity) < 0.25) || css.color === 'rgba(0, 0, 0, 0)') issue('invisible');
@@ -97,9 +99,10 @@ export function measure(root, { theme, overlay = false }) {
         !el.matches('.dm-checkbox') && el.scrollWidth > el.clientWidth + 1) issue(`local overflow ${el.scrollWidth} > ${el.clientWidth}`);
     if (el.matches('svg, .dm-icon > span')) {
       const button = el.closest('button, .dm-drop-target, .dm-swatches label');
-      if (el.matches('svg') && (box.width < 10 || box.height < 10 || Math.abs(box.width - box.height) > 1 || !el.getBBox().width)) issue(`icon ${box.width}×${box.height}`);
+      if (el.matches('svg:not(.dm-gauge svg)') && (box.width < 10 || box.height < 10 || Math.abs(box.width - box.height) > 1 || !el.getBBox().width)) issue(`icon ${box.width}×${box.height}`);
       if (el.matches('svg.lucide')) {
-        const stroke = el.closest('.dm-checkbox') ? 3 : el.matches('.dmx-glyph') ? 2.3 : 2;
+        const stroke = el.matches('.dm-sidebar-item svg') ? 2.15 : el.matches('.dm-app-switcher > svg') ? 2.5 :
+          el.matches('.dm-app-header > svg,.dm-header-action svg') ? 1.72 : el.closest('.dm-checkbox') ? 3 : el.matches('.dmx-glyph') ? 2.3 : 2;
         if (css.stroke === 'none' || Math.abs(parseFloat(css.strokeWidth) - stroke) > 0.01)
           issue(`Lucide stroke ${css.strokeWidth}, expected ${stroke}`);
       }

@@ -16,7 +16,7 @@ export const env = {
   ...process.env,
   NEXT_TELEMETRY_DISABLED: '1',
   SHADCN_TELEMETRY_DISABLED: '1',
-  GOMAXPROCS: '4',
+  GOMAXPROCS: '2',
 };
 delete env.NODE_PATH;
 export const json = (path) => JSON.parse(readFileSync(path, 'utf8'));
@@ -89,7 +89,7 @@ export function initialize(cwd, origin, directory = 'widgets', alias = false) {
   writeFileSync(join(cwd, 'postcss.config.mjs'), `export default {plugins:{'@tailwindcss/postcss':{}}};`);
   writeFileSync(
     join(cwd, 'next.config.mjs'),
-    `export default {experimental:{cpus:4},outputFileTracingRoot:import.meta.dirname};`,
+    `export default {experimental:{cpus:1},outputFileTracingRoot:import.meta.dirname};`,
   );
 }
 

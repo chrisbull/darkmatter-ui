@@ -29,10 +29,10 @@ if (process.platform === 'darwin') test.use({
 // Compare the independent package + registry inventories with both the navigation
 // and the visual contracts at collection time, even on a focused (-g) run.
 const inventory = readFileSync(new URL('../../fixtures/react/inventory.mjs', import.meta.url), 'utf8');
-const controls = [...inventory.matchAll(/const (?:foundations|product) = `([^`]+)`/g)]
+const controls = [...inventory.matchAll(/const (?:foundations|product|shell) = `([^`]+)`/g)]
   .flatMap(([, names]) => names.trim().split(/\s+/))
   .map(name => name.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase());
-const ids = [...controls, ...blocks].sort();
+const ids = [...new Set([...controls, ...blocks])].sort();
 assert.deepEqual(Object.values(groups).flat().sort(), ['index', ...ids].sort(), 'catalog inventory');
 for (const id of ids) {
   assert.ok(examples[id]?.some(selector => /\[|:has-text|:text-is/.test(selector)),
@@ -84,7 +84,7 @@ for (const { name, width, height, scale, touch } of profiles) {
             await expect(page.locator('.guide')).toHaveAttribute('data-dm-theme', theme);
             const stage = page.locator(`[data-example="${id}"] .guide-stage`);
             await stage.evaluate(el => el.scrollIntoView({ block: 'center' }));
-            const frame = ['workspace', 'sidebar'].includes(id);
+            const frame = ['workspace', 'sidebar', 'app-shell', 'app-sidebar', 'app-starter'].includes(id);
             const scope = frame ? stage.frameLocator('iframe') : page;
             const root = frame ? scope.locator('body') : stage;
             if (frame) await expect(stage.locator(`iframe[src="/preview/${id}"]`)).toBeVisible();
@@ -154,8 +154,8 @@ async function checkStates(page, scope, root, id, theme, touch, shot) {
   }
   let panel = opened[id];
   if (id === 'sidebar') {
-    if (await root.locator('.dmx-nav-toggle').isVisible()) panel = '.dmx-drawer:has(nav.dmx-nav:has-text("Maps"))';
-    else await expect(root.locator('nav.dmx-nav')).toContainText('Maps');
+    if (await root.locator('.dm-sidebar-open').isVisible()) panel = '.dm-sidebar-drawer:has(nav.dm-app-sidebar:has-text("Maps"))';
+    else await expect(root.locator('nav.dm-app-sidebar')).toContainText('Maps');
   }
   if (panel) {
     if (id === 'context-menu') await trigger.click({ button: 'right' });

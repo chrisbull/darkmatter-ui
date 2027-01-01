@@ -25,6 +25,7 @@ test('keyboard: resize, collapse, find, update, verify the board, read inbox and
     }
     await expect(target).toBeFocused();
   };
+  await expect(page.locator('.dm-app-scroll .dm-container')).toHaveCount(1);
   await shot(page, 'list');
   await expect(page.getByRole('navigation')).toHaveCSS('width', '244px');
   await tabTo(divider);
@@ -34,6 +35,7 @@ test('keyboard: resize, collapse, find, update, verify the board, read inbox and
   await expect(page.getByRole('navigation')).toBeHidden();
   await key('[');
   await expect(divider).toHaveAttribute('aria-valuenow', '236');
+  await expect(divider).toBeFocused();
   await key('Control+k');
   const input = page.getByRole('combobox');
   await expect(input).toBeFocused();
@@ -714,7 +716,13 @@ for (const [width, colorScheme] of [[1440, 'dark'], [320, 'light']]) {
     expect(empty.x - box.x).toBe(20);
     expect(empty.y - box.y).toBe(20);
     expect(empty.x).toBe(first.x);
-    if (width === 1440) expect(empty.x).toBe(header.x);
+    if (width === 1440) {
+      // The header belongs to the panel. Inbox rows start inside the page gutter.
+      const panel = await page.locator('.dm-app-scroll').boundingBox();
+      expect(header.x - panel.x).toBe(20);
+      expect(box.x - panel.x).toBe(28);
+      expect(empty.x - box.x).toBe(header.x - panel.x);
+    }
     expect(empty.x + empty.width).toBeLessThanOrEqual(box.x + box.width - 20);
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(width);
   });
@@ -731,10 +739,10 @@ test('palette: workspace and Inbox distinguish shell, canvas, panels and navigat
     await page.emulateMedia({ colorScheme: theme });
     const dark = theme === 'dark';
     const shell = dark ? 'rgb(9, 9, 10)' : 'rgb(249, 249, 250)';
-    const canvas = dark ? 'rgb(18, 18, 19)' : 'rgb(255, 255, 255)';
+    const canvas = dark ? 'rgb(18, 18, 19)' : 'rgb(249, 249, 250)';
     const raised = dark ? 'rgb(28, 28, 28)' : 'rgb(255, 255, 255)';
-    const selected = dark ? 'rgb(35, 35, 37)' : 'rgb(235, 235, 236)';
-    const accent = dark ? 'rgb(166, 165, 255)' : 'rgb(86, 84, 203)';
+    const selected = dark ? 'rgb(35, 35, 37)' : 'rgb(225, 225, 226)';
+    const active = dark ? 'rgb(255, 255, 255)' : 'rgb(27, 27, 27)';
     await expect(root).toHaveCSS('color-scheme', theme);
     await page.mouse.move(0, 0);
     const background = locator => locator.evaluate(el => getComputedStyle(el).backgroundColor);
@@ -743,11 +751,11 @@ test('palette: workspace and Inbox distinguish shell, canvas, panels and navigat
     expect.soft(await background(main)).toBe(canvas);
     expect.soft(await main.evaluate(el => getComputedStyle(el).borderTopColor)).toBe(dark ? 'rgb(33, 34, 36)' : 'rgb(226, 226, 226)');
     expect.soft(await background(current)).toBe(selected);
-    await expect(current).toHaveCSS('font-weight', '600');
-    await expect(current.locator('svg')).toHaveCSS('color', accent);
+    await expect(current).toHaveCSS('font-weight', '500');
+    await expect(current.locator('svg')).toHaveCSS('color', active);
     await shot(page, `palette-workspace-${theme}`);
     await inbox.hover();
-    expect.soft(await background(inbox)).toBe(dark ? 'rgb(25, 25, 27)' : selected);
+    expect.soft(await background(inbox)).toBe(dark ? 'rgb(25, 25, 27)' : 'rgb(235, 235, 236)');
     await page.getByRole('button', { name: 'Filter', exact: true }).click();
     const menu = page.getByRole('dialog');
     await expect(menu).toHaveCSS('background-color', raised);

@@ -1,0 +1,14 @@
+---
+title: AppShell
+description: "Frame a signed-in page with navigation, a header and a scrolling main panel."
+---
+
+## Props
+
+Pass `sidebar`, `header`, `status`, `banner` and `sidePanel` as React nodes. `mainId` sets the skip target. Put one `Container` in each page. The app-shell registry item also supplies the root layout and navigation file.
+
+Keep Settings in `SidebarFooter` just before `ThemeToggle`. Put ordinary destinations in `SidebarGroup`.
+
+## Keyboard
+
+Tab to the skip link and press Enter. Press [ or Command or Control + B to pin or hide navigation. On phones open the drawer from the header and press Escape to close it.

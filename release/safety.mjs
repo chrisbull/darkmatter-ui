@@ -3,6 +3,8 @@ import { join } from 'node:path';
 
 // Untrusted paths are never passed back in diagnostics, even for decoding errors.
 export function safePath(path) {
+  // The catalog's exact KeyValueRow sources describe a label/value pair.
+  if (path === 'apps/docs/content/docs/key-value-row.mdx' || path === 'apps/docs/examples/key-value-row.tsx') return true;
   if (path === '.gitignore') return true;
   return path.split('/').every(part => /^[a-z0-9_[\]-][a-z0-9_.[\]-]*$/i.test(part) &&
     !part.endsWith('.') && !/secret|credential|password|(?:api|private)[-_]?key|token/i.test(part) &&

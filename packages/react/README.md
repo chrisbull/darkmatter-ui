@@ -1,6 +1,6 @@
 # @darkmatter-ui/react
 
-61 React controls with scoped light and dark themes, for SaaS and admin workspaces. [MIT licensed](https://github.com/chrisbull/darkmatter-ui/blob/main/LICENSE).
+103 React controls with scoped light and dark themes, for SaaS and admin workspaces. MIT licensed.
 
 ```sh
 npm install @darkmatter-ui/react react@19 react-dom@19
@@ -32,7 +32,7 @@ export function Preferences() {
 
 ## Page layout
 
-Use exactly one `Container` per page, except for full-window app shells. The host wraps editable blocks. Never nest containers or add page max-widths or side padding. Set vertical spacing separately.
+Every page has one `Container`. `AppShell` sizes it. Never nest containers or add page widths or gutters. Use the local registry for the 0.2.0 candidate until publication.
 
 ```tsx
 import { Container } from '@darkmatter-ui/react';
@@ -47,9 +47,11 @@ export default function Page() {
 }
 ```
 
-`Container` accepts native div props and a ref. Use `<main className="dm-container">` instead when the page already has a wrapper. Both use `--dm-page-width` (1240px) and `--dm-page-gutter` (each side gets at least `clamp(20px, 4vw, 60px)`).
+`Container` accepts native div props and a ref. Use `<main className="dm-container">` instead when the page already has a wrapper. Outside the shell both use a 1240px maximum and responsive gutters. Inside AppShell the panel width drives the layout.
 
-This is the next release's 61st control. The npm 0.1.0 package has 60 controls and lacks both the component and class. See the [0.1.0 CSS fallback](https://github.com/chrisbull/darkmatter-ui/blob/main/apps/docs/content/docs/container.mdx).
+Use AppSidebar, AppHeader and StatusBar for the frame. Place the Settings SidebarItem directly before ThemeToggle in SidebarFooter. StatusChip uses quiet text in StatusBar. Pass a complete server-rendered initial preference (width, pinned and folded) to AppSidebar and defaultTheme to ThemeProvider. ThemeSwitch and ThemeToggle share that provider or accept theme and onThemeChange. Use a storageKey to remember local choices. Use asChild with a single anchor or router link for navigation and linked rows.
+
+The app-starter registry item supplies an App Router layout and four routes. Follow the bundled `darkmatter.md` and run `npx darkmatter-ui check` in the consumer. The checker follows static JSX imports from layouts, including workspace packages and tsconfig paths. It cannot evaluate dynamically composed components. End an exceptional line with `// dm-ignore: reason` or `/* dm-ignore: reason */`.
 
 ## Composition
 

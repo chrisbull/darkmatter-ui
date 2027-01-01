@@ -7,17 +7,25 @@
   <img src=".github/readme-wide-light.png" alt="Darkmatter UI: an issue board, command menu, date picker and issue inspector, with a round lens showing the same screen in the opposite theme.">
 </picture>
 
-A React kit with [61 shared controls](packages/react/README.md) and 14 editable [workspace and admin blocks](registry/blocks). The local app opens on a working issue list. Switch to Board, read the inbox or follow **Docs** for installation. All records are fictional and reset on reload. No account, database or sibling checkout is required.
+A React kit with [103 shared controls](packages/react/README.md), 14 editable [blocks](registry/blocks) and six [starter items](registry/templates). The demo opens on an issue list with fictional records. Use Board, Inbox or Docs to explore. No account or database is required.
 
-Released under the [MIT license](LICENSE). The npm 0.1.0 release includes 60 controls. Install it as [`@darkmatter-ui/react`](https://www.npmjs.com/package/@darkmatter-ui/react): `npm install @darkmatter-ui/react`. The blocks install from the local app.
+Released under the [MIT license](LICENSE). The published [npm package](https://www.npmjs.com/package/@darkmatter-ui/react) is 0.1.0. **0.2.0 is a local release candidate.** Use the loopback registry below for the new controls and templates.
 
-The workspace and catalog share a theme. In dark mode, the navigation is darker than the canvas, panels are raised, and primary actions use a deeper violet than links and focus rings.
+## New app
+
+Start the kit locally. In a fresh Next.js 16 App Router project with React 19, TypeScript, pnpm and shadcn initialized, set the scope in the project’s `.npmrc` as shown under [Install locally](#install-locally). The starter targets a root `app/` directory. Review conflicts with any generated placeholder layout and page.
+
+```sh
+pnpm add @darkmatter-ui/react@0.2.0
+pnpm dlx shadcn@4.24.1 add http://127.0.0.1:3040/r/0.2.0/app-starter.json
+npx darkmatter-ui check
+```
+
+Edit the name and links in `app/navigation.tsx`. Keep Settings beside the theme toggle in the sidebar footer. Account rows go above them. The status bar shows quiet text and reserves red for danger. The [New app guide](apps/docs/content/docs/app-starter.mdx) covers the layout, overview, list, detail and settings routes. The starter imports the stylesheet, reads saved preferences on the server and installs [darkmatter.md](packages/react/darkmatter.md). The package ships the same file. The checker reports likely shell copies, size overrides, missing rules or layout and nested containers by file and line. For a deliberate exception use `// dm-ignore: reason` or `/* dm-ignore: reason */` on that line. It follows JSX from a layout through static local imports, workspace packages and tsconfig path aliases. An unused import or an unrelated page does not supply a shell. The source scan cannot evaluate dynamic composition.
 
 ## Page layout
 
-Use exactly one [Container](apps/docs/content/docs/container.mdx) for every page. It centers content up to 1240px wide with a responsive gutter on each side. Use `<main className="dm-container">` on an existing wrapper. Never nest containers, set custom page max-widths or add page side padding. The host wraps editable blocks and owns vertical spacing.
-
-Full-window shells such as the Workspace at `/` and `/preview/[id]` stay full width. The local build includes Container. It ships on npm with the next release. See the [guide and CSS fallback for 0.1.0](http://127.0.0.1:3040/docs/container).
+Every page has exactly one [Container](apps/docs/content/docs/container.mdx). AppShell sizes it. Use `dm-container` on an existing wrapper. Never nest containers, add page widths or add side padding. Outside the shell the maximum width stays 1240px. Shell pages grow with the available panel up to 1840px.
 
 ## Run dev locally
 
@@ -80,14 +88,14 @@ In Release blockers, select issues across statuses and drag any selected title t
 
 ## Install locally
 
-Start from an initialized Next.js 16 App Router project with React 19, TypeScript, Tailwind 4, pnpm and `components.json`. Keep the local app running. The 0.1.0 blocks require `@darkmatter-ui/react@^0.1.0` and `lucide-react@1.94.0`. Only blocks that include issue tools or DataTable also install `@dnd-kit/core@6.3.1` (MIT). In the consumer's project-level `.npmrc`, direct only this scope to the local package source:
+Start from an initialized Next.js 16 App Router project with React 19, TypeScript, Tailwind 4, pnpm and `components.json`. Keep the local app running. The 0.2.0 blocks require `@darkmatter-ui/react@^0.2.0` and `lucide-react@1.94.0`. Only blocks that include issue tools or DataTable also install `@dnd-kit/core@6.3.1` (MIT). In the consumer's project-level `.npmrc`, direct only this scope to the local package source:
 
 ```ini
 @darkmatter-ui:registry=http://127.0.0.1:3040/local-npm/
 ```
 
 ```sh
-pnpm dlx shadcn@4.24.1 add http://127.0.0.1:3040/r/0.1.0/workspace.json
+pnpm dlx shadcn@4.24.1 add http://127.0.0.1:3040/r/0.2.0/workspace.json
 ```
 
 Import `@darkmatter-ui/react/styles.css` once in your layout. Adjust the component path for your aliases:
@@ -103,14 +111,14 @@ export default function Page() {
 The URL needs no shadcn alias. To use names instead, merge this entry into `components.json` (the npm scope does not register a shadcn namespace):
 
 ```json
-{ "registries": { "@darkmatter-ui": "http://127.0.0.1:3040/r/0.1.0/{name}.json" } }
+{ "registries": { "@darkmatter-ui": "http://127.0.0.1:3040/r/0.2.0/{name}.json" } }
 ```
 
 ```sh
 pnpm dlx shadcn@4.24.1 add @darkmatter-ui/workspace
 ```
 
-Both methods copy source under the configured components directory, never a page. See the [local index](http://127.0.0.1:3040/registry.json). Do not distribute lockfiles pointing at your loopback server.
+Both methods copy editable blocks under the configured components directory. Starter items target app routes and the project rules file. See the [local index](http://127.0.0.1:3040/registry.json). Do not distribute lockfiles pointing at your loopback server.
 
 Install `record-composer.json`, `record-inspector.json`, `view-toolbar.json` or `data-table.json` instead of `workspace.json` for standalone record tools. The table includes the toolbar; the workspace does not install the table. See [the independent TSX examples](apps/docs/examples) and [server paging example](fixtures/next/resources.tsx).
 
@@ -122,6 +130,7 @@ For optional administration, replace `workspace.json` in the command with `works
 
 | Immutable block version | Supported controls | Verified locally |
 | --- | --- | --- |
+| 0.2.0 candidate (14 blocks and six starter items) | `@darkmatter-ui/react@^0.2.0` | 0.2.0 with a fixture-only 0.2.1 patch |
 | 0.1.0 (all 14 blocks) | `@darkmatter-ui/react@^0.1.0` | 0.1.0; workspace also tested with a fixture-only 0.1.1 patch |
 
 Commit your edits first. With the compatible range above in `package.json`, update only the controls. To compare copied source, point the alias at the desired block version and preview changes separately:
@@ -131,7 +140,7 @@ pnpm update @darkmatter-ui/react
 pnpm dlx shadcn@4.24.1 add @darkmatter-ui/workspace --diff components/darkmatter/sidebar.tsx
 ```
 
-Substitute your configured path (for example `widgets/darkmatter/sidebar.tsx`). Decline overwrite prompts. Apply selected changes by hand, inspect the lockfile and source diff, then rebuild and test. Never use `--overwrite` on customized blocks. Only the listed range is supported. Before 1.0 a minor version can break compatibility; after 1.0 that requires a major version. For a breaking change, follow the new version’s migration notes on a branch, update imports and props together, and keep the old pair until tests pass. No breaking migration is needed for this patch.
+Substitute your configured path (for example `widgets/darkmatter/sidebar.tsx`). Decline overwrite prompts. Apply selected changes by hand, inspect the lockfile and source diff, then rebuild and test. Never use `--overwrite` on customized blocks. Only the listed range is supported. Before 1.0 a minor version can break compatibility; after 1.0 that requires a major version. For a breaking change, follow the new version’s migration notes on a branch, update imports and props together, and keep the old pair until tests pass. To migrate from 0.1.0, upgrade the package and refresh the sidebar, toolbar, workspace and block stylesheet together. Their public props are unchanged.
 
 ## Check the workspace
 

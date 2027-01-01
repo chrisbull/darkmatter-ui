@@ -119,7 +119,7 @@ export function Shell({ pages, children }: { pages: Pages; children: React.React
     return () => media.removeEventListener('change', resize);
   }, []);
   return (
-    <ThemeProvider theme={theme} className="dm-ui guide">
+    <ThemeProvider theme={theme} onThemeChange={onThemeChange} className="dm-ui guide">
       <a href="#guide-main" className="guide-skip">
         Skip to guide
       </a>

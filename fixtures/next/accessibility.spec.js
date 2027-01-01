@@ -42,7 +42,7 @@ for (const width of [375, 1024, 1440]) {
       await expect(page.locator('.dmx-header')).toHaveCSS('height', '44px');
       if (width > 768) {
         await expect(page.getByRole('navigation')).toHaveCSS('width', '244px');
-        await expect(page.locator('.dmx-link').first()).toHaveCSS('height', '28px');
+        await expect(page.locator('.dm-sidebar-item').first()).toHaveCSS('height', '28px');
       }
       await capture('workspace', root);
       await page.keyboard.press('Control+k');
@@ -244,6 +244,8 @@ for (const [width, colorScheme] of [[320, 'dark'], [1280, 'light']]) {
       const editor = await page.getByLabel('View name').boundingBox();
       expect(entry.y + entry.height).toBeLessThan(editor.y);
       await page.keyboard.press('Escape');
+      await expect(panel).toHaveCount(0);
+      await expect(views).toBeFocused();
       await button(page, 'Filter').press('Enter');
       await page.getByLabel('Filter issues').fill(name);
       await page.keyboard.press('Escape');

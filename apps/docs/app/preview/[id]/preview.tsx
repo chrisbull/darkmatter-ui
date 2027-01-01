@@ -3,6 +3,9 @@ import { useEffect, useState } from 'react';
 import type { Theme } from '@darkmatter-ui/react';
 import { Workspace } from '../../../../../registry/blocks/workspace';
 import { useAppearance } from '../../appearance';
+import AppShell from '../../../examples/app-shell';
+import AppSidebar from '../../../examples/app-sidebar';
+import AppStarter from '../../../examples/app-starter';
 import Sidebar from '../../../examples/sidebar';
 import './preview.css';
 
@@ -29,11 +32,12 @@ export default function FullPreview({ id }: { id: string }) {
     if (frame) frame.dispatchEvent(new CustomEvent('preview-theme', { detail: next, bubbles: true }));
     else appearance.onThemeChange(next);
   }
+  const Demo= id==='app-shell'?AppShell:id==='app-sidebar'?AppSidebar:id==='app-starter'?AppStarter:Sidebar;
   return id === 'workspace' ? (
     <Workspace theme={theme} onThemeChange={change} />
   ) : (
     <div className="sidebar-preview" style={{ colorScheme: theme === 'system' ? undefined : theme }}>
-      <Sidebar />
+      <Demo />
     </div>
   );
 }

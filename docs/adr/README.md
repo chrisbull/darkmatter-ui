@@ -20,3 +20,4 @@ Each record has four parts:
 - [0009. Make the repository public from one fresh commit](0009-public-repository.md)
 - [0010. Publish only the controls package to npm](0010-npm-controls.md)
 - [0011. Use one page container](0011-page-container.md)
+- [0012. The shell lives in the package](0012-package-shell.md)

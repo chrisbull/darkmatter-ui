@@ -1,9 +1,10 @@
 # Changelog
 
-## Unreleased
+## 0.2.0 (unreleased)
 
-- Added Container, the 61st React control, and the equivalent `dm-container` class. Guides, copyable pages and website sections share responsive gutters and a 1240px maximum width.
-- Documented the full-window shell exception and the CSS fallback for npm 0.1.0. Editable blocks remain unchanged.
+- Added Container and 42 shell, page, navigation and feedback components. AppShell adapts the page to its own scroll area. Standalone pages keep a 1240px maximum.
+- Rebuilt Sidebar and Workspace on shared components. Update their source, ViewToolbar and the stylesheet together with the package. Existing public props remain available.
+- Added six registry items including app-starter, the shared darkmatter.md rules, a dependency-free check command and guides with rendered examples.
 
 ## 0.1.0 — 2026-12-31
 

@@ -14,7 +14,7 @@
     "test:pixels": "DM_SUITES=docs pnpm exec playwright test 'pixel.*spec.js'",
     "test:next": "DM_SUITES=next pnpm exec playwright test",
     "test:distribution": "pnpm turbo run build --filter=@private/blocks && node fixtures/next/distribution.mjs",
-    "lint": "oxlint --threads=4 --ignore-pattern=apps/web/ --deny-warnings .",
+    "lint": "oxlint --threads=2 --ignore-pattern=apps/web/ --deny-warnings .",
     "release": "node release/publish.mjs",
     "ci": "pnpm install --frozen-lockfile && pnpm exec playwright install chromium firefox webkit && pnpm turbo run lint typecheck test build && node release/check.mjs && DM_BUILT=1 DM_SUITES=react,next,docs pnpm exec playwright test && node fixtures/next/distribution.mjs"
   },

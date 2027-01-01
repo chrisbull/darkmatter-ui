@@ -1,0 +1,12 @@
+---
+title: AppSidebar
+description: "Resize, pin and preview navigation without moving the page during hover."
+---
+
+## Props
+
+Supply `header`, `footer` and groups. `initial` requires an integer `width` from 192 to 330, a boolean `pinned` and an array of string group IDs in `folded`. Invalid or incomplete values reset to 244px, pinned and expanded. Pass `null` to use these defaults even if local storage has a value. Save the preferences from `onPreferencesChange` for server rendering or set `storageKey` for local preferences.
+
+## Keyboard
+
+Press [ or Command or Control + B. Focus the separator and use Left or Right in 8px steps, Home or End for bounds and Enter to reset. Escape cancels a drag.

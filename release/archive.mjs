@@ -16,7 +16,7 @@ export function unpack(bytes) {
     const size = header.toString('latin1', 124, 135);
     const checksum = header.reduce((sum, byte, i) => sum + (i >= 148 && i < 156 ? 32 : byte), 0);
     if (end >= 100 || !path.startsWith('package/') || !safePath(path) || files.has(path.slice(8)) ||
-        header.subarray(end, 100).some(Boolean) || header.toString('latin1', 100, 108) !== '0000644\0' ||
+        header.subarray(end, 100).some(Boolean) || header.toString('latin1', 100, 108) !== (path === 'package/check.mjs' ? '0000755\0' : '0000644\0') ||
         !/^[0-7]{11}$/.test(size) || header[135] !== 0 || header[156] !== 48 ||
         header.toString('latin1', 148, 156) !== checksum.toString(8).padStart(7, '0') + '\0' ||
         header.subarray(157, 257).some(Boolean) || header.toString('latin1', 257, 265) !== 'ustar\x0000' ||
