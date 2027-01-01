@@ -131,8 +131,17 @@ async function checkStates(page, scope, root, id, theme, touch, shot) {
   const first = root.locator(`:is(button, input, select, textarea, .dm-link, .dm-scroll):not(:disabled):visible`).first();
   const trigger = filter ? root.locator('button[aria-label=Filter]') :
     ['multi-select', 'combobox'].includes(id) ? root.locator('[role=combobox]') : first;
+  const opensOnFocus = ['tooltip', 'icon-button', 'hover-card'].includes(id);
   if (await trigger.count()) {
     await page.keyboard.press('Tab');
+    if (opensOnFocus) {
+      // A pending preview scroll closes a newly focused tooltip in Firefox.
+      // Finish positioning the target before testing the first focus event.
+      await trigger.evaluate(el => {
+        el.scrollIntoView({ block: 'center' });
+        return new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve())));
+      });
+    }
     await trigger.focus();
     await expect(trigger).toBeFocused();
     const ring = await trigger.evaluate(el => {
@@ -203,7 +212,7 @@ async function checkStates(page, scope, root, id, theme, touch, shot) {
   }
   if (panel) {
     if (id === 'context-menu') await trigger.click({ button: 'right' });
-    else if (!['tooltip', 'icon-button', 'hover-card'].includes(id)) {
+    else if (!opensOnFocus) {
       if (touch) await trigger.tap();
       else await trigger.click();
     }
